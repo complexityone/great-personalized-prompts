@@ -4552,11 +4552,21 @@
       return hashSaltedDigest(`${u}:${p}`, 'iv-gate-v1') === GATE_EXPECTED_DIGEST;
     }
     function isSessionAuthenticated() {
-      return safeSessionGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN;
+      if (safeStorageGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN) return true;
+      if (safeSessionGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN) {
+        safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
+        return true;
+      }
+      return false;
     }
     function setSessionAuthenticated(on) {
-      if (on) safeSessionSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
-      else safeSessionRemove(STORAGE_KEY_AUTH_SESSION);
+      if (on) {
+        safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
+        safeSessionSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
+      } else {
+        safeStorageRemove(STORAGE_KEY_AUTH_SESSION);
+        safeSessionRemove(STORAGE_KEY_AUTH_SESSION);
+      }
     }
 
     function hashPlannerPasscode(raw) {

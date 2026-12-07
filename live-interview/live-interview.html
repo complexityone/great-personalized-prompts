@@ -707,9 +707,26 @@
       max-width: 1120px;
       margin: 0 auto;
       padding: 18px 18px 42px;
+      min-height: calc(100vh - var(--sticky-top, 58px) + 16px);
+      min-height: calc(100dvh - var(--sticky-top, 58px) + 16px);
       font-size: calc(1rem * var(--content-scale));
     }
-    body.view-live #page-live { display: block; }
+    body.view-live #page-live {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+      width: 100%;
+      padding: 12px clamp(16px, 2.4vw, 36px) 28px;
+      min-height: calc(100vh - var(--sticky-total, 132px) + 24px);
+      min-height: calc(100dvh - var(--sticky-total, 132px) + 24px);
+    }
+    body.view-live #page-live.is-deck-mode #live-stage-list {
+      display: flex;
+      flex-direction: column;
+    }
+    body.view-live #page-live.is-deck-mode .stage-card.is-core-stage.is-deck-active {
+      max-height: none;
+    }
     body.view-overview #page-overview { display: block; }
     body.view-planner #page-planner { display: block; }
 
@@ -731,17 +748,6 @@
     .hero-sub { margin: 4px 0 0; font-size: 0.87rem; color: var(--ink-secondary); }
     .hero-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    /* Pre-Interview Probes Strip inside Live View */
-    .probes-strip {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--accent-indigo);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 14px;
-    }
-    .probes-strip summary { cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--accent-indigo-text); }
-    .probes-strip-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .probe-check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.83rem; }
     .probe-check-row.is-checked span { text-decoration: line-through; color: var(--ink-muted); }
 
@@ -758,7 +764,7 @@
     }
     body.focus-mode .stage-card:not(.is-active-stage) { opacity: 0.56; }
     body.focus-mode .stage-card:hover { opacity: 1; }
-    .stage-card.is-active-stage { border-color: color-mix(in srgb, var(--accent-blue) 55%, var(--border-subtle)); }
+    .stage-card.is-active-stage { border-color: color-mix(in srgb, var(--accent-green) 50%, var(--border-subtle)); }
     .stage-card.is-covered .stage-head { background: color-mix(in srgb, var(--accent-green-soft) 50%, var(--bg-card-head)); }
     .stage-card.is-folded .stage-body { display: none; }
 
@@ -1346,14 +1352,18 @@
     /* Footer & Toast */
     .site-footer {
       max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px 18px 28px;
+      margin: 28px auto 0;
+      padding: 18px 18px 28px;
       border-top: 1px solid var(--border-subtle);
       color: var(--ink-muted);
       font-size: 0.78rem;
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+    body.view-live .site-footer {
+      max-width: 100%;
+      padding: 18px clamp(16px, 2.4vw, 36px) 28px;
     }
     .footer-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .footer-link-btn {
@@ -1623,9 +1633,9 @@
     }
     .stage-shortcut-chip:hover, .stage-shortcut-chip.is-active {
       border-style: solid;
-      border-color: var(--accent-blue);
-      background: var(--accent-blue-soft);
-      color: var(--accent-blue-text);
+      border-color: var(--accent-green);
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
     }
 
     /* Sticky Deck Navigator (#live-deck-nav) */
@@ -1640,9 +1650,9 @@
     }
     body.view-live .live-deck-nav { display: block; }
     .live-deck-nav-inner {
-      max-width: 1120px;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 8px 18px;
+      padding: 8px clamp(16px, 2.4vw, 36px);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1659,28 +1669,49 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      padding: 2px 3px;
+    }
+    .deck-tabs-sep {
+      width: 1px;
+      height: 18px;
+      margin: 0 2px;
+      background: var(--border-strong);
+      opacity: 0.7;
+      flex-shrink: 0;
     }
     .deck-cat-tab {
       position: relative;
       overflow: hidden;
       isolation: isolate;
       --pill-fill: 0%;
-      --pill-fill-tint: var(--accent-green);
+      --tab-ring: var(--border-subtle);
+      --tab-ring-w: 1px;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
+      border: none;
+      box-shadow: inset 0 0 0 var(--tab-ring-w) var(--tab-ring);
       background: var(--bg-surface-alt);
       color: var(--ink-secondary);
       font-family: inherit;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 500;
+      line-height: 1.25;
       cursor: pointer;
-      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
     }
     .deck-cat-tab > * { position: relative; z-index: 1; }
+    .deck-cat-tab .cat-pill-count {
+      color: var(--ink-muted);
+      font-weight: 500;
+      opacity: 1;
+    }
+    .deck-cat-tab:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 2px;
+    }
     .deck-cat-tab::before {
       content: "";
       position: absolute;
@@ -1688,74 +1719,234 @@
       width: var(--pill-fill, 0%);
       z-index: 0;
       pointer-events: none;
-      background: color-mix(in srgb, var(--pill-fill-tint) 19%, transparent);
-      border-right: 1px solid color-mix(in srgb, var(--pill-fill-tint) 38%, transparent);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      background: var(--accent-green-soft);
+      border-right: 1px solid color-mix(in srgb, var(--sig-strong-border) 62%, transparent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
     }
+    /* Proportional wrap-around progress border (matches Next .btn-green): fills left + top + bottom, closes right at 100% */
     .deck-cat-tab::after {
       content: "";
       position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2px;
-      width: var(--pill-fill, 0%);
-      z-index: 0;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid var(--sig-strong-border);
+      box-sizing: border-box;
+      background: transparent;
+      z-index: 2;
       pointer-events: none;
-      background: color-mix(in srgb, var(--pill-fill-tint) 64%, transparent);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+      clip-path: inset(0 calc(100% - var(--pill-fill, 0%)) 0 0);
+      transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease;
     }
     .deck-cat-tab:not(.is-partial):not(.is-complete)::before {
       border-right-color: transparent;
     }
-    html[data-theme="dark"] .deck-cat-tab::before {
-      background: color-mix(in srgb, var(--pill-fill-tint) 27%, transparent);
-      border-right-color: color-mix(in srgb, var(--pill-fill-tint) 48%, transparent);
+    .deck-cat-tab:not(.is-partial):not(.is-complete)::after {
+      opacity: 0;
     }
-    html[data-theme="dark"] .deck-cat-tab:not(.is-partial):not(.is-complete)::before {
-      border-right-color: transparent;
-    }
-    .deck-cat-tab[data-cat-color="blue"] { --pill-fill-tint: var(--beat-blue-accent, #1a73e8); }
-    .deck-cat-tab[data-cat-color="emerald"] { --pill-fill-tint: var(--beat-emerald-accent, #137333); }
-    .deck-cat-tab[data-cat-color="amber"] { --pill-fill-tint: var(--beat-amber-accent, #b06000); }
-    .deck-cat-tab[data-cat-color="violet"] { --pill-fill-tint: var(--beat-violet-accent, #673ab7); }
-    .deck-cat-tab[data-cat-color="teal"] { --pill-fill-tint: var(--beat-teal-accent, #007b83); }
-    .deck-cat-tab[data-cat-color="rose"] { --pill-fill-tint: var(--beat-rose-accent, #c5221f); }
-    .deck-cat-tab[data-cat-color="all"] { --pill-fill-tint: var(--accent-green); }
-    .deck-cat-tab:hover { background: var(--bg-tonal); color: var(--ink-primary); border-color: var(--border-strong); }
-    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete) {
-      background: var(--bg-surface);
-      border-color: color-mix(in srgb, var(--pill-fill-tint) 45%, var(--border-subtle));
+    .deck-cat-tab:hover:not(.is-active) {
+      --tab-ring: var(--border-strong);
+      background: var(--bg-tonal);
       color: var(--ink-primary);
     }
-    .deck-cat-tab.is-active:not(.is-complete) {
-      background: color-mix(in srgb, var(--accent-blue-soft) 55%, var(--bg-surface));
-      border-color: var(--accent-blue);
-      color: var(--accent-blue-text);
-      font-weight: 700;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-blue) 28%, transparent);
+    /* Partial unfocused (1..N-1 asked): crisp surface + proportional soft-green fill + wrap-around green border */
+    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete) {
+      --tab-ring: var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 600;
     }
-    .deck-cat-tab.is-active.is-partial::before {
-      background: color-mix(in srgb, var(--pill-fill-tint) 24%, transparent);
-      border-right-color: color-mix(in srgb, var(--pill-fill-tint) 46%, transparent);
+    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete) .cat-pill-count {
+      color: var(--accent-green-text);
+      font-weight: 600;
     }
-    .deck-cat-tab.is-complete {
-      background: color-mix(in srgb, var(--accent-green) 88%, var(--bg-surface));
-      border-color: var(--accent-green);
-      color: #ffffff;
-      font-weight: 700;
+    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete):hover {
+      --tab-ring: var(--border-strong);
+      background: var(--bg-surface-alt);
     }
-    .deck-cat-tab.is-complete::before {
+    /* Relaxed "All" pill when locked onto a single category tab */
+    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope) {
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-surface-alt);
+    }
+    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope) .cat-pill-count {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    /* Completed unfocused (N/N asked): calm muted-sage tint at full opacity (WCAG AA+, visually recedes below partial/active) */
+    .deck-cat-tab.is-complete:not(.is-active) {
+      --tab-ring: transparent;
+      background: var(--bg-surface-alt);
+      color: color-mix(in srgb, var(--accent-green-text) 80%, var(--ink-muted));
+      font-weight: 500;
+    }
+    .deck-cat-tab.is-complete:not(.is-active) .cat-pill-count {
+      color: color-mix(in srgb, var(--accent-green-text) 82%, var(--ink-muted));
+      font-weight: 600;
+    }
+    .deck-cat-tab.is-complete:not(.is-active)::before {
       width: 100%;
-      background: var(--accent-green);
+      background: color-mix(in srgb, var(--accent-green-soft) 72%, var(--bg-surface-alt));
       border-right-color: transparent;
     }
-    .deck-cat-tab.is-complete::after {
-      width: 100%;
-      background: transparent;
+    .deck-cat-tab.is-complete:not(.is-active)::after {
+      clip-path: inset(0 0 0 0);
+      border-color: color-mix(in srgb, var(--sig-strong-border) 66%, var(--border-subtle));
+      opacity: 1;
     }
-    .deck-cat-tab.is-complete .cat-dot { background: #ffffff !important; }
-    .deck-cat-tab.is-complete.is-active {
-      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent-green);
+    .deck-cat-tab.is-complete:not(.is-active):hover,
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active) {
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover .cat-pill-count,
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active) .cat-pill-count {
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover::before,
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::before {
+      background: var(--accent-green-soft);
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover::after,
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::after {
+      border-color: var(--sig-strong-border);
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-complete:not(.is-active) {
+      color: color-mix(in srgb, var(--accent-green-text) 76%, var(--ink-muted));
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-complete:not(.is-active)::before {
+      background: color-mix(in srgb, var(--accent-green-soft) 76%, var(--bg-surface-alt));
+    }
+    /* Bidirectional cross-highlight when hovering/focusing matching pagination group (wins over uncovered/partial/complete) */
+    .deck-cat-tab.is-linked-hover:not(.is-active),
+    .deck-cat-tab.is-partial.is-linked-hover:not(.is-active):not(.is-complete) {
+      --tab-ring: var(--accent-green);
+      --tab-ring-w: 1.5px;
+      background: color-mix(in srgb, var(--accent-green-soft) 50%, var(--bg-surface));
+      color: var(--ink-primary);
+    }
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::after {
+      border-width: 1.5px;
+      border-color: var(--accent-green);
+    }
+    /* Distinct "All" scope pill (separated by | divider): crisp neutral outline so it never mimics a partial category pill */
+    .deck-cat-tab.is-all-scope:not(.is-active) {
+      --tab-ring: var(--ink-secondary);
+      --tab-ring-w: 1.5px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-all-scope:not(.is-active) {
+      --tab-ring: color-mix(in srgb, var(--ink-secondary) 78%, var(--border-strong));
+    }
+    .deck-cat-tab.is-all-scope:not(.is-active) .cat-pill-count {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .deck-cat-tab.is-all-scope.is-partial:not(.is-active) .cat-pill-count,
+    .deck-cat-tab.is-all-scope.is-complete:not(.is-active) .cat-pill-count {
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab.is-all-scope:not(.is-active)::after {
+      opacity: 0;
+    }
+    .deck-cat-tab.is-all-scope:not(.is-active):hover {
+      --tab-ring: var(--ink-secondary);
+      background: var(--bg-surface-alt);
+    }
+    /* Single focused category pill: THE ONLY solid green pill in the top row, with high-contrast progress sweep + sleek bottom track */
+    .deck-cat-tab.is-active {
+      --tab-ring: transparent;
+      background: var(--accent-green);
+      color: #ffffff;
+      font-weight: 700;
+      transform: scale(1.02);
+      z-index: 2;
+      box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-green) 32%, transparent);
+    }
+    .deck-cat-tab.is-active .cat-pill-count {
+      color: inherit;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+    .deck-cat-tab.is-active::before {
+      background: rgba(0, 24, 10, 0.20);
+      border-right-color: rgba(255, 255, 255, 0.34);
+    }
+    .deck-cat-tab.is-active:not(.is-partial)::before {
+      background: transparent;
+      border-right-color: transparent;
+    }
+    .deck-cat-tab.is-active::after {
+      inset: auto 0 0 0;
+      width: var(--pill-fill, 0%);
+      height: 2.5px;
+      border: none;
+      border-radius: 0;
+      clip-path: none;
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .deck-cat-tab.is-active.is-complete::after {
+      width: 100%;
+      opacity: 0.85;
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-active {
+      color: #061c0f;
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-active::before {
+      background: rgba(6, 28, 15, 0.14);
+      border-right-color: rgba(6, 28, 15, 0.28);
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-active:not(.is-partial)::before {
+      background: transparent;
+      border-right-color: transparent;
+    }
+    html[data-theme="dark"] .deck-cat-tab.is-active::after {
+      background: rgba(6, 28, 15, 0.45);
+    }
+    @keyframes catTabPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: inset 0 0 0 var(--tab-ring-w) var(--tab-ring), 0 0 0 0 color-mix(in srgb, var(--accent-green) 42%, transparent);
+      }
+      45% {
+        transform: scale(1.05);
+        box-shadow: inset 0 0 0 var(--tab-ring-w) var(--sig-strong-border), 0 0 0 4px color-mix(in srgb, var(--accent-green) 18%, transparent);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: inset 0 0 0 var(--tab-ring-w) var(--tab-ring), 0 0 0 0 transparent;
+      }
+    }
+    @keyframes catTabPulseActive {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-green) 48%, transparent);
+      }
+      45% {
+        transform: scale(1.06);
+        box-shadow: 0 4px 13px color-mix(in srgb, var(--accent-green) 36%, transparent);
+      }
+      100% {
+        transform: scale(1.02);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-green) 32%, transparent);
+      }
+    }
+    .deck-cat-tab.is-just-activated {
+      animation: catTabPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .deck-cat-tab.is-active.is-just-activated {
+      animation: catTabPulseActive 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deck-cat-tab,
+      .deck-cat-tab::before,
+      .deck-cat-tab::after,
+      .deck-cat-group,
+      .deck-cat-group::after,
+      .deck-jump-chip { transition: none; }
+      .deck-cat-tab.is-just-activated,
+      .deck-cat-tab.is-active.is-just-activated { animation: none; }
     }
     .deck-nav-controls {
       display: flex;
@@ -1766,94 +1957,238 @@
     .deck-prev-pills-next {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: nowrap;
       overflow-x: auto;
       width: 100%;
+      padding: 4px 6px 2px;
       scrollbar-width: none;
     }
     .deck-prev-pills-next::-webkit-scrollbar { display: none; }
-    .deck-pos-badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-tonal);
-      font-variant-numeric: tabular-nums;
-      margin-left: auto;
-      white-space: nowrap;
+    .deck-prev-pills-next > .btn {
       flex-shrink: 0;
+      margin-bottom: 5px;
     }
     .deck-jump-chips {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex-wrap: nowrap;
+      flex: 0 1 auto;
+      min-width: 0;
     }
-    .deck-ellipsis {
-      color: var(--ink-muted);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0 3px;
-      user-select: none;
-    }
-    .deck-jump-chip {
+    /* Category cluster: zero outer box borders; uniform vertical baseline across focused & unfocused groups */
+    .deck-cat-group {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 3px 8px;
+      padding: 4px 2px 9px;
+      border-radius: 9px;
+      background: transparent;
+      flex-shrink: 0;
+      transition: background 0.16s ease, padding 0.16s ease;
+    }
+    /* Subtle bottom rail indicator: hidden at rest on unfocused groups, muted on hover, crisp solid green on focused group */
+    .deck-cat-group::after {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 1px;
+      height: 2.5px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface-alt);
-      color: var(--ink-secondary);
-      font-family: inherit;
+      background: color-mix(in srgb, var(--sig-strong-border) 82%, var(--border-strong));
+      opacity: 0;
+      transform: scaleX(0.7);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
+    }
+    .deck-cat-group:not(.is-focused-group):hover,
+    .deck-cat-group.is-linked-hover:not(.is-focused-group) {
+      background: color-mix(in srgb, var(--bg-tonal) 56%, transparent);
+    }
+    .deck-cat-group:not(.is-focused-group):hover::after,
+    .deck-cat-group.is-linked-hover:not(.is-focused-group)::after {
+      opacity: 0.78;
+      transform: scaleX(1);
+    }
+    /* Single focused category range: whisper-soft tinted cradle + crisp solid green bottom rail (no heavy box border) */
+    .deck-cat-group.is-focused-group {
+      gap: 3.5px;
+      padding: 4px 6px 9px;
+      background: color-mix(in srgb, var(--accent-green) 7%, var(--bg-surface-2));
+    }
+    html[data-theme="dark"] .deck-cat-group.is-focused-group {
+      background: color-mix(in srgb, var(--accent-green) 10%, var(--bg-surface-2));
+    }
+    .deck-cat-group.is-focused-group::after {
+      left: 6px;
+      right: 6px;
+      background: var(--accent-green);
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .deck-group-sep {
+      width: 1px;
+      height: 14px;
+      margin: 0 3px 5px;
+      background: var(--border-strong);
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: background 0.16s ease, opacity 0.16s ease;
+    }
+    .deck-group-sep.is-focus-edge {
+      height: 16px;
+      margin: 0 4px 5px;
+      background: var(--sig-strong-border);
+      opacity: 0.72;
+    }
+    .deck-ellipsis {
+      color: var(--ink-muted);
       font-size: 0.72rem;
       font-weight: 700;
+      padding: 0 2px 5px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    /* Base (Unfocused Unasked) chip: quiet flat recessed neutral pill with >= 6.5:1 WCAG contrast */
+    .deck-jump-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 3px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.12s ease;
+      flex-shrink: 0;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
-    .deck-jump-chip:hover { border-color: var(--accent-blue); color: var(--ink-primary); }
-    .deck-jump-chip.is-active {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #ffffff;
-      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent-blue);
+    .deck-chip-check {
+      font-size: 0.86em;
+      font-weight: 700;
+      line-height: 1;
     }
-    .deck-jump-chip.is-active .cat-dot { background: #ffffff !important; }
-    .deck-jump-chip.is-asked {
+    .deck-jump-chip:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 2px;
+    }
+    /* Unfocused Asked chip: soft ghost-tinted green + checkmark (>= 6.8:1 Light, >= 9.8:1 Dark) */
+    .deck-jump-chip.is-asked:not(.is-active) {
+      background: color-mix(in srgb, var(--accent-green-soft) 55%, var(--bg-surface));
+      border-color: color-mix(in srgb, var(--sig-strong-border) 52%, var(--border-subtle));
+      color: color-mix(in srgb, var(--accent-green-text) 78%, var(--ink-muted));
+      font-weight: 500;
+    }
+    html[data-theme="dark"] .deck-jump-chip.is-asked:not(.is-active) {
+      background: color-mix(in srgb, var(--accent-green-soft) 58%, var(--bg-surface));
+      color: color-mix(in srgb, var(--accent-green-text) 74%, var(--ink-muted));
+    }
+    /* Hover / linked-hover on unfocused group lifts all siblings toward full legibility */
+    .deck-cat-group:not(.is-focused-group):hover .deck-jump-chip:not(.is-active):not(.is-asked),
+    .deck-cat-group.is-linked-hover:not(.is-focused-group) .deck-jump-chip:not(.is-active):not(.is-asked) {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    html[data-theme="dark"] .deck-cat-group:not(.is-focused-group):hover .deck-jump-chip:not(.is-active):not(.is-asked),
+    html[data-theme="dark"] .deck-cat-group.is-linked-hover:not(.is-focused-group) .deck-jump-chip:not(.is-active):not(.is-asked) {
+      background: var(--bg-surface-2);
+    }
+    .deck-cat-group:not(.is-focused-group):hover .deck-jump-chip.is-asked:not(.is-active),
+    .deck-cat-group.is-linked-hover:not(.is-focused-group) .deck-jump-chip.is-asked:not(.is-active) {
+      background: var(--accent-green-soft);
+      border-color: var(--sig-strong-border);
+      color: var(--accent-green-text);
+    }
+    /* Focused group — Unasked sibling: crisp elevated neutral card, strong green-tinted border, bold primary ink (16.5:1 Light / 14.0:1 Dark) */
+    .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active):not(.is-asked) {
+      background: var(--bg-surface);
+      border-color: color-mix(in srgb, var(--accent-green) 42%, var(--border-strong));
+      color: var(--ink-primary);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(32, 33, 36, 0.06);
+    }
+    html[data-theme="dark"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active):not(.is-asked) {
+      background: var(--bg-surface-2);
+      border-color: color-mix(in srgb, var(--accent-green) 44%, var(--border-strong));
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    /* Focused group — Asked sibling: full tonal soft green matching .btn-green (6.3:1 Light / 10.9:1 Dark) */
+    .deck-cat-group.is-focused-group .deck-jump-chip.is-asked:not(.is-active) {
+      background: var(--accent-green-soft);
+      border-color: var(--sig-strong-border);
+      color: var(--accent-green-text);
+      font-weight: 700;
+    }
+    /* Individual chip hover (both focused and unfocused) */
+    .deck-jump-chip:hover:not(.is-active),
+    .deck-cat-group.is-focused-group .deck-jump-chip:hover:not(.is-active) {
+      border-color: var(--accent-green);
+      color: var(--accent-green-text);
+      background: color-mix(in srgb, var(--accent-green-soft) 72%, var(--bg-surface));
+    }
+    .deck-cat-group.is-focused-group .deck-jump-chip.is-asked:hover:not(.is-active) {
+      background: var(--accent-green-soft);
+      border-color: var(--accent-green);
+      color: var(--accent-green-text);
+    }
+    /* Single active question chip: THE ONLY solid green chip in the pagination bar, crisp halo ring */
+    .deck-jump-chip.is-active,
+    .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
       background: var(--accent-green);
       border-color: var(--accent-green);
       color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3.5px 9px;
+      margin: 0 2px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 3px var(--accent-green), 0 2px 7px color-mix(in srgb, var(--accent-green) 34%, transparent);
     }
-    .deck-jump-chip.is-asked .cat-dot { background: #ffffff !important; }
-    .deck-jump-chip.is-asked.is-active {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-      color: #ffffff;
-      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent-green);
-    }
-    .deck-jump-chip[data-pill-color="blue"] { background: var(--beat-blue-accent); border-color: var(--beat-blue-accent); color: #ffffff; }
-    .deck-jump-chip[data-pill-color="emerald"] { background: var(--beat-emerald-accent); border-color: var(--beat-emerald-accent); color: #ffffff; }
-    .deck-jump-chip[data-pill-color="amber"] { background: var(--beat-amber-accent); border-color: var(--beat-amber-accent); color: #ffffff; }
-    .deck-jump-chip[data-pill-color="violet"] { background: var(--beat-violet-accent); border-color: var(--beat-violet-accent); color: #ffffff; }
-    .deck-jump-chip[data-pill-color="rose"] { background: var(--beat-rose-accent); border-color: var(--beat-rose-accent); color: #ffffff; }
-    .deck-jump-chip[data-pill-color] .cat-dot { background: #ffffff !important; }
-    .deck-jump-chip[data-pill-color].is-active {
-      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--ink-primary);
-    }
-    html[data-theme="dark"] .deck-jump-chip.is-asked,
     html[data-theme="dark"] .deck-jump-chip.is-active,
-    html[data-theme="dark"] .deck-jump-chip[data-pill-color],
-    html[data-theme="dark"] .deck-cat-tab.is-complete {
-      color: #0b141a;
+    html[data-theme="dark"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+      color: #061c0f;
     }
-    html[data-theme="dark"] .deck-jump-chip.is-asked .cat-dot,
-    html[data-theme="dark"] .deck-jump-chip.is-active .cat-dot,
-    html[data-theme="dark"] .deck-jump-chip[data-pill-color] .cat-dot,
-    html[data-theme="dark"] .deck-cat-tab.is-complete .cat-dot {
-      background: #0b141a !important;
+    /* Progressive single-line density tiers (set by fitDeckJumpChips before ever truncating with ellipses) */
+    .deck-jump-chips[data-density="compact"] { gap: 2px; }
+    .deck-jump-chips[data-density="compact"] .deck-cat-group { gap: 2px; padding: 4px 1px 9px; }
+    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group { gap: 2.5px; padding: 4px 4px 9px; }
+    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group::after { left: 4px; right: 4px; }
+    .deck-jump-chips[data-density="compact"] .deck-group-sep { height: 13px; margin: 0 2px 5px; }
+    .deck-jump-chips[data-density="compact"] .deck-group-sep.is-focus-edge { height: 15px; margin: 0 2.5px 5px; }
+    .deck-jump-chips[data-density="compact"] .deck-jump-chip { padding: 2.5px 5px; font-size: 0.67rem; gap: 1px; }
+    .deck-jump-chips[data-density="compact"] .deck-jump-chip.is-active,
+    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+      padding: 3px 7px; font-size: 0.72rem; margin: 0 1.5px;
+    }
+    .deck-jump-chips[data-density="dense"] { gap: 0.5px; }
+    .deck-jump-chips[data-density="dense"] .deck-cat-group { gap: 1px; padding: 4px 0.5px 9px; }
+    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group { gap: 1.5px; padding: 4px 2.5px 9px; }
+    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group::after { left: 2.5px; right: 2.5px; height: 2px; }
+    .deck-jump-chips[data-density="dense"] .deck-group-sep { height: 12px; margin: 0 1px 5px; }
+    .deck-jump-chips[data-density="dense"] .deck-group-sep.is-focus-edge { height: 14px; margin: 0 1.5px 5px; }
+    .deck-jump-chips[data-density="dense"] .deck-jump-chip {
+      padding: 2px 2.5px; font-size: 0.605rem; letter-spacing: -0.025em; gap: 0.5px;
+    }
+    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
+      padding: 2px 3.5px; font-size: 0.635rem;
+    }
+    .deck-jump-chips[data-density="dense"] .deck-chip-check { font-size: 0.75em; }
+    .deck-jump-chips[data-density="dense"] .deck-jump-chip.is-active,
+    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+      padding: 2.5px 5.5px; font-size: 0.68rem; margin: 0 1.5px;
+      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 2.5px var(--accent-green), 0 2px 6px color-mix(in srgb, var(--accent-green) 30%, transparent);
     }
     .deck-view-controls {
       display: flex;
@@ -2075,24 +2410,29 @@
 
     /* Human-Speed Inline Color-Phrased Read & Pause Typography */
     .spoken-question-flow {
-      margin: 2px 0 0;
-      font-size: 1.12rem;
-      line-height: 1.78;
+      margin: 0;
+      font-size: calc(clamp(1.26rem, 1.8vw, 1.62rem) * var(--content-scale, 1));
+      line-height: 1.58;
       font-weight: 500;
       max-width: 100%;
-      letter-spacing: -0.005em;
+      letter-spacing: -0.007em;
     }
     .spoken-question-flow.is-followup {
-      font-size: 0.96rem;
-      line-height: 1.66;
+      font-size: calc(clamp(1.02rem, 1.28vw, 1.22rem) * var(--content-scale, 1));
+      line-height: 1.54;
+      letter-spacing: -0.004em;
       margin: 0;
     }
     .spoken-chunk {
       display: inline;
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
+    }
+    .spoken-question-flow.is-followup .spoken-chunk {
+      padding: 2px 6px;
+      border-radius: 5px;
     }
     .spoken-chunk[data-chunk-color="blue"] { background: var(--beat-blue-bg); color: var(--beat-blue-ink); }
     .spoken-chunk[data-chunk-color="emerald"] { background: var(--beat-emerald-bg); color: var(--beat-emerald-ink); }
@@ -2101,21 +2441,21 @@
     .spoken-chunk[data-chunk-color="teal"] { background: var(--beat-teal-bg); color: var(--beat-teal-ink); }
     .spoken-pause {
       display: inline-block;
-      margin: 0 1px 0 5px;
+      margin: 0 2px 0 6px;
       color: var(--ink-muted);
       font-weight: 800;
-      font-size: 0.9em;
+      font-size: 0.88em;
       opacity: 0.62;
       user-select: none;
     }
     .spoken-pause.is-strong {
-      margin: 0 2px 0 6px;
+      margin: 0 3px 0 7px;
       padding: 0 1px;
-      font-size: 0.85em;
+      font-size: 0.84em;
       opacity: 0.78;
     }
     .stage-card.is-core-stage > .stage-body {
-      padding: 10px 14px;
+      padding: 12px clamp(16px, 2.4vw, 30px) 18px;
       gap: 8px;
     }
     .prompt-box.is-core-flat {
@@ -2124,30 +2464,135 @@
       background: transparent;
       padding: 0;
       overflow: visible;
-    }
-    .prompt-box.is-core-flat .prompt-bar {
-      padding: 0 0 6px;
-      margin-bottom: 4px;
-      background: transparent;
-      border-bottom: 1px solid var(--border-subtle);
-      gap: 6px;
-    }
-    .core-followup-list {
-      margin-top: 8px;
-      padding-top: 7px;
-      border-top: 1px dashed var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 5px;
     }
-    .core-followup-label {
+    .prompt-box.is-core-flat .prompt-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 0 8px;
+      margin-bottom: 2px;
+      background: transparent;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 8px;
+    }
+    .prompt-box.is-core-flat .prompt-bar .beat-toolbar-controls {
+      justify-self: end;
+    }
+    .core-cat-context {
+      justify-self: center;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+    .core-cat-context strong {
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .core-main-question {
+      padding: clamp(10px, 1.6vh, 20px) 2px clamp(12px, 1.8vh, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .core-main-kicker {
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
       color: var(--ink-muted);
-      margin-right: 4px;
-      white-space: nowrap;
+    }
+    .core-followup-list {
+      margin-top: clamp(6px, 1.1vh, 14px);
+      padding-top: clamp(12px, 1.8vh, 22px);
+      border-top: 2px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.3vh, 16px);
+    }
+    .core-followup-item {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--sig-strong-border);
+      border-radius: var(--radius-md);
+      padding: clamp(10px, 1.3vh, 15px) clamp(14px, 1.8vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .core-followup-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .core-followup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+    }
+    .core-followup-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-green-soft);
+      border: 1px solid var(--sig-strong-border);
+      color: var(--accent-green-text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .core-followup-tier {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tonal);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 680px) {
+      .prompt-box.is-core-flat .prompt-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .core-cat-context {
+        order: 3;
+        width: 100%;
+        padding-top: 2px;
+      }
+      .spoken-question-flow {
+        font-size: calc(1.18rem * var(--content-scale, 1));
+        line-height: 1.66;
+      }
+      .spoken-question-flow.is-followup {
+        font-size: calc(0.98rem * var(--content-scale, 1));
+        line-height: 1.6;
+      }
+      .core-main-question { padding: 14px 0 16px; }
+      .core-followup-list { margin-top: 8px; padding-top: 16px; gap: 12px; }
+      .core-followup-item { padding: 12px 14px; gap: 8px; }
     }
     .stage-card.is-core-stage .stage-foot {
       padding-top: 7px;
@@ -2605,8 +3050,7 @@
       body.print-interviewer-guide #page-overview,
       body.print-interviewer-guide #page-planner,
       body.print-interviewer-guide #live-progress-pie-card,
-      body.print-interviewer-guide .iv-evidence-panel,
-      body.print-interviewer-guide #live-probes-banner { display: none !important; }
+      body.print-interviewer-guide .iv-evidence-panel { display: none !important; }
       body.print-interviewer-guide .iv-accordion { display: block !important; }
       body.print-interviewer-guide .iv-accordion-body { display: block !important; }
 
@@ -2617,7 +3061,6 @@
       body.print-candidate-prompt #live-progress-pie-card,
       body.print-candidate-prompt .iv-private-only,
       body.print-candidate-prompt .iv-evidence-panel,
-      body.print-candidate-prompt #live-probes-banner,
       body.print-candidate-prompt .stage-warmup-only,
       body.print-candidate-prompt .stage-wrapup-only { display: none !important; }
       body.print-candidate-prompt .stage-card[data-card-color] { border-left: 1px solid var(--border-subtle) !important; }
@@ -2831,7 +3274,6 @@
   <!-- TAB 1: LIVE INTERVIEW COCKPIT -->
   <main class="page-shell" id="page-live" aria-label="Live Interview Panel">
     <section class="hero-card" id="live-hero"></section>
-    <div id="live-probes-banner"></div>
     <div class="stage-stack" id="live-stage-list"></div>
   </main>
 
@@ -4935,7 +5377,6 @@
       // V2.1 Live Cockpit state
       activeCategoryId: 'all', // 'all' | category.id | 'stage:warmup' | 'stage:qa' | 'stage:wrapup'
       liveViewMode: 'deck',
-      unaskedOnly: false,
       deckCursorByCategory: {},
       openFollowupStages: {},
       openNotesStages: {},
@@ -5067,7 +5508,6 @@
       sessionState = createEmptySessionState(fp);
       uiState.planSwitchNotice = null;
       uiState.activeCategoryId = 'all';
-      uiState.unaskedOnly = false;
       uiState.deckCursorByCategory = {};
       persistSessionState({ immediate: true });
     }
@@ -6342,6 +6782,268 @@
       `;
     }
 
+    function getAdjacentCategoryTab(bp, currentCatId, delta, { preferUnasked = false, wrap = true } = {}) {
+      const stats = computeCategoryProgress(bp).filter(c => c.total > 0);
+      if (!stats.length) return null;
+      const step = delta >= 0 ? 1 : -1;
+      const curIdx = stats.findIndex(c => c.id === currentCatId);
+      const total = stats.length;
+      if (curIdx === -1) {
+        // From 'all', move into first (forward) or last (backward) category tab
+        const startOrder = step > 0 ? stats : [...stats].reverse();
+        if (preferUnasked) {
+          const hit = startOrder.find(c => c.remaining > 0);
+          if (hit) return { cat: hit, hasUnasked: true };
+        }
+        return { cat: startOrder[0], hasUnasked: startOrder[0].remaining > 0 };
+      }
+      if (total <= 1) return null;
+      const candidates = [];
+      for (let off = 1; off < total; off++) {
+        const raw = curIdx + step * off;
+        if (!wrap && (raw < 0 || raw >= total)) break;
+        const wrapped = ((raw % total) + total) % total;
+        candidates.push(stats[wrapped]);
+      }
+      if (!candidates.length) return null;
+      if (preferUnasked) {
+        const unaskedHit = candidates.find(c => c.remaining > 0);
+        if (unaskedHit) return { cat: unaskedHit, hasUnasked: true };
+      }
+      return { cat: candidates[0], hasUnasked: candidates[0].remaining > 0 };
+    }
+
+    let _lastDeckJumpCtx = null;
+    let _deckJumpFitRaf = null;
+    function buildDeckJumpIndices(totalN, actPos, maxChips, focusRange = null) {
+      if (totalN <= 0) return [];
+      const limit = Math.max(1, Math.floor(Number(maxChips) || 1));
+      if (limit >= totalN) {
+        const all = [];
+        for (let i = 0; i < totalN; i++) all.push(i);
+        return all;
+      }
+      const safeAct = Math.max(0, Math.min(totalN - 1, actPos));
+      if (limit === 1) return [safeAct];
+
+      const hasValidRange = Array.isArray(focusRange) && focusRange.length === 2
+        && focusRange[0] >= 0 && focusRange[1] >= focusRange[0] && focusRange[1] < totalN;
+      const pick = new Set();
+
+      if (hasValidRange) {
+        const [fStart, fEnd] = focusRange;
+        const focusLen = fEnd - fStart + 1;
+        if (focusLen <= limit) {
+          // Priority 1: keep 100% of the focused category's chips visible
+          for (let i = fStart; i <= fEnd; i++) pick.add(i);
+          // Priority 2: anchor Q1 and QN if budget permits
+          if (pick.size < limit && !pick.has(0)) pick.add(0);
+          if (pick.size < limit && !pick.has(totalN - 1)) pick.add(totalN - 1);
+          // Priority 3: expand outward symmetrically around the focused category range
+          let left = fStart - 1;
+          let right = fEnd + 1;
+          let takeLeft = true;
+          while (pick.size < limit && (left >= 0 || right < totalN)) {
+            if (takeLeft && left >= 0) {
+              pick.add(left--);
+            } else if (!takeLeft && right < totalN) {
+              pick.add(right++);
+            } else if (left >= 0) {
+              pick.add(left--);
+            } else if (right < totalN) {
+              pick.add(right++);
+            }
+            takeLeft = !takeLeft;
+          }
+        } else {
+          // Ultra-narrow viewport: keep active question centered inside its category
+          let s = safeAct - Math.floor(limit / 2);
+          let e = s + limit - 1;
+          if (s < fStart) { s = fStart; e = Math.min(fEnd, s + limit - 1); }
+          if (e > fEnd) { e = fEnd; s = Math.max(fStart, e - limit + 1); }
+          for (let i = s; i <= e; i++) pick.add(i);
+        }
+      } else {
+        if (limit === 2) {
+          if (safeAct === 0 || safeAct === totalN - 1) return totalN > 2 ? [0, -1, totalN - 1] : [0, totalN - 1];
+          return [safeAct, ...(safeAct < totalN - 2 ? [-1] : []), totalN - 1];
+        }
+        pick.add(0);
+        pick.add(totalN - 1);
+        const inner = limit - 2;
+        let startW = safeAct - Math.floor(inner / 2);
+        let endW = startW + inner - 1;
+        if (startW < 1) { startW = 1; endW = Math.min(totalN - 2, startW + inner - 1); }
+        if (endW > totalN - 2) { endW = totalN - 2; startW = Math.max(1, endW - inner + 1); }
+        for (let i = startW; i <= endW; i++) pick.add(i);
+      }
+
+      const sorted = Array.from(pick).sort((a, b) => a - b);
+      const out = [];
+      for (let k = 0; k < sorted.length; k++) {
+        if (k > 0 && sorted[k] - sorted[k - 1] > 1) out.push(-1);
+        out.push(sorted[k]);
+      }
+      return out;
+    }
+
+    function renderDeckJumpChipsHtml(allItems, actPos, activeDeckKey, maxChips, focusedCatId = '', catLabelMap = {}) {
+      if (!allItems || !allItems.length) return '';
+      const catRangeMap = {};
+      let focusRange = null;
+      allItems.forEach((st, i) => {
+        const cid = st.question?.categoryId || '';
+        if (!catRangeMap[cid]) {
+          catRangeMap[cid] = { startIdx: i, endIdx: i, firstBadge: st.badge, lastBadge: st.badge };
+        } else {
+          catRangeMap[cid].endIdx = i;
+          catRangeMap[cid].lastBadge = st.badge;
+        }
+      });
+      if (focusedCatId && catRangeMap[focusedCatId]) {
+        focusRange = [catRangeMap[focusedCatId].startIdx, catRangeMap[focusedCatId].endIdx];
+      }
+
+      const indices = buildDeckJumpIndices(allItems.length, actPos, maxChips, focusRange);
+      const renderChip = (st) => {
+        const sd = getStageSession(st.key);
+        const isActivePill = activeDeckKey === st.key && uiState.liveViewMode === 'deck';
+        const cid = st.question?.categoryId || '';
+        const catLabel = catLabelMap[cid] || cid || 'Question';
+        return `
+          <button class="deck-jump-chip ${isActivePill ? 'is-active' : ''} ${sd.asked ? 'is-asked' : ''}"
+                  type="button" data-deck-jump-key="${esc(st.key)}"${isActivePill ? ' aria-current="step"' : ''}
+                  aria-label="${esc(st.badge)}, ${esc(catLabel)}${sd.asked ? ', asked' : ', unasked'}${isActivePill ? ', current question' : ''}"
+                  title="${esc(st.badge)} (${esc(catLabel)}): ${esc(st.label)}${sd.asked ? ' · Asked' : ' · Unasked'}">
+            <span class="deck-chip-num">${esc(st.badge)}</span>${sd.asked ? '<span class="deck-chip-check" aria-hidden="true">✓</span>' : ''}
+          </button>`;
+      };
+
+      // Group adjacent tokens into category clusters (<span class="deck-cat-group">) separated by subtle hairlines / ellipses
+      const parts = [];
+      let openCat = null;
+      let groupBuf = [];
+      const flushGroup = () => {
+        if (openCat === null) return;
+        const isFocused = Boolean(focusedCatId && openCat === focusedCatId);
+        const r = catRangeMap[openCat];
+        const label = catLabelMap[openCat] || openCat || 'Questions';
+        const rangeTxt = r ? (r.firstBadge === r.lastBadge ? r.firstBadge : `${r.firstBadge}–${r.lastBadge}`) : '';
+        parts.push(
+          `<span class="deck-cat-group ${isFocused ? 'is-focused-group' : 'is-unfocused-group'}" data-group-cat="${esc(openCat)}" title="${esc(label)}${rangeTxt ? ` (${esc(rangeTxt)})` : ''}">${groupBuf.join('')}</span>`
+        );
+        openCat = null;
+        groupBuf = [];
+      };
+
+      for (let t = 0; t < indices.length; t++) {
+        const idx = indices[t];
+        if (idx === -1) {
+          const prevIdx = t > 0 ? indices[t - 1] : -1;
+          const nextIdx = t + 1 < indices.length ? indices[t + 1] : -1;
+          const prevCat = prevIdx >= 0 ? (allItems[prevIdx].question?.categoryId || '') : null;
+          const nextCat = nextIdx >= 0 ? (allItems[nextIdx].question?.categoryId || '') : null;
+          if (openCat !== null && prevCat !== null && prevCat === nextCat) {
+            // Keep intra-category ellipsis inside the same cluster
+            groupBuf.push('<span class="deck-ellipsis" aria-hidden="true">…</span>');
+          } else {
+            flushGroup();
+            parts.push('<span class="deck-ellipsis" aria-hidden="true">…</span>');
+          }
+          continue;
+        }
+        const st = allItems[idx];
+        const cid = st.question?.categoryId || '';
+        if (openCat !== null && openCat !== cid) {
+          const isFocusEdge = Boolean(focusedCatId && (openCat === focusedCatId || cid === focusedCatId));
+          flushGroup();
+          parts.push(`<span class="deck-group-sep${isFocusEdge ? ' is-focus-edge' : ''}" aria-hidden="true"></span>`);
+        }
+        openCat = cid;
+        groupBuf.push(renderChip(st));
+      }
+      flushGroup();
+      return parts.join('');
+    }
+
+    function estimateDeckJumpChipBudget(deckNavEl) {
+      const containerW = (deckNavEl && deckNavEl.clientWidth > 0)
+        ? deckNavEl.clientWidth - 48
+        : Math.max(320, (window.innerWidth || 1280) - 48);
+      const estAvail = Math.max(120, containerW - 220);
+      return Math.max(3, Math.floor(estAvail / 34));
+    }
+
+    function fitDeckJumpChips() {
+      const ctx = _lastDeckJumpCtx;
+      if (!ctx || !ctx.items.length) return;
+      const rowEl = document.querySelector('#live-deck-nav-inner .deck-prev-pills-next');
+      const chipsEl = rowEl?.querySelector('.deck-jump-chips');
+      if (!rowEl || !chipsEl) return;
+      const rowW = rowEl.clientWidth || 0;
+      if (rowW <= 0) return;
+      const rowStyle = getComputedStyle(rowEl);
+      const padX = (parseFloat(rowStyle.paddingLeft) || 0) + (parseFloat(rowStyle.paddingRight) || 0);
+      const gapX = parseFloat(rowStyle.columnGap || rowStyle.gap) || 8;
+      const prevBtn = rowEl.querySelector('[data-deck-step="-1"]');
+      const nextBtn = rowEl.querySelector('[data-deck-step="1"]');
+      const fixedW = (prevBtn?.offsetWidth || 0) + (nextBtn?.offsetWidth || 0) + padX + (gapX * 2) + 8;
+      const availW = Math.floor(rowW - fixedW);
+      if (availW <= 40) return;
+
+      const totalN = ctx.items.length;
+      const prevHtml = chipsEl.innerHTML;
+      const prevDensity = chipsEl.getAttribute('data-density');
+      const paint = (k) => renderDeckJumpChipsHtml(ctx.items, ctx.actPos, ctx.activeKey, k, ctx.focusedCatId, ctx.catLabelMap);
+      const setDensity = (tier) => {
+        if (tier) chipsEl.setAttribute('data-density', tier);
+        else chipsEl.removeAttribute('data-density');
+      };
+
+      // Step 1: keep 100% of Q1..QN visible by stepping through progressive density tiers before truncating
+      const densityTiers = ['', 'compact', 'dense'];
+      for (const tier of densityTiers) {
+        setDensity(tier);
+        chipsEl.innerHTML = paint(totalN);
+        const fullW = chipsEl.scrollWidth || 0;
+        if (fullW <= 0) {
+          setDensity(prevDensity);
+          chipsEl.innerHTML = prevHtml;
+          return;
+        }
+        if (fullW <= availW) return;
+      }
+
+      // Step 2: ultra-narrow viewports — use legible compact density and binary-search max chips (preserving focused category first)
+      setDensity('compact');
+      let lo = 1;
+      let hi = totalN - 1;
+      let best = 1;
+      let lastRendered = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        chipsEl.innerHTML = paint(mid);
+        lastRendered = mid;
+        if ((chipsEl.scrollWidth || 0) <= availW) {
+          best = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
+      }
+      if (lastRendered !== best) {
+        chipsEl.innerHTML = paint(best);
+      }
+    }
+
+    function scheduleFitDeckJumpChips() {
+      if (_deckJumpFitRaf) cancelAnimationFrame(_deckJumpFitRaf);
+      _deckJumpFitRaf = requestAnimationFrame(() => {
+        _deckJumpFitRaf = null;
+        fitDeckJumpChips();
+      });
+    }
+
     function getDeckFilterState(bp) {
       const stages = getStageListForBlueprint(bp);
       const coreStages = stages.filter(s => s.kind === 'core');
@@ -6357,9 +7059,7 @@
       uiState.activeCategoryId = catId;
 
       const categoryAllList = catId === 'all' ? coreStages : coreStages.filter(s => s.question?.categoryId === catId);
-      let list = uiState.unaskedOnly
-        ? categoryAllList.filter(s => !getStageSession(s.key).asked)
-        : categoryAllList;
+      const list = categoryAllList;
       const rawIdx = Number(uiState.deckCursorByCategory[catId]) || 0;
       const currentIdx = list.length ? Math.max(0, Math.min(list.length - 1, rawIdx)) : 0;
       uiState.deckCursorByCategory[catId] = currentIdx;
@@ -6374,6 +7074,77 @@
         currentIdx,
         activeStage
       };
+    }
+
+    function resolveDeckStepTarget(bp, deck, delta, { fromIdx = null, excludeKey = '' } = {}) {
+      if (!deck || deck.isSpecialStage || !delta) return null;
+      const list = deck.categoryAllList || [];
+      if (!list.length) return null;
+      const step = delta >= 0 ? 1 : -1;
+      const curIdx = Number.isInteger(fromIdx) && fromIdx >= 0 && fromIdx < list.length ? fromIdx : deck.currentIdx;
+      const isUnasked = (st) => Boolean(st && st.key !== excludeKey && !getStageSession(st.key).asked);
+
+      // 1. Next/previous unasked question inside the current tab (skipping asked without hiding them)
+      for (let i = curIdx + step; i >= 0 && i < list.length; i += step) {
+        if (isUnasked(list[i])) {
+          return { kind: 'same', catId: deck.activeCatId, idx: i, stage: list[i], isUnasked: true };
+        }
+      }
+
+      // 2. From a category tab, advance to the next/previous category tab that still has an unasked question
+      const coreStages = getStageListForBlueprint(bp).filter(s => s.kind === 'core');
+      const stats = computeCategoryProgress(bp).filter(c => c.total > 0);
+      if (deck.activeCatId !== 'all' && stats.length > 1) {
+        const catIdx = stats.findIndex(c => c.id === deck.activeCatId);
+        if (catIdx >= 0) {
+          for (let off = 1; off < stats.length; off++) {
+            const wrapped = ((catIdx + step * off) % stats.length + stats.length) % stats.length;
+            const cat = stats[wrapped];
+            const catStages = coreStages.filter(s => s.question?.categoryId === cat.id);
+            let targetIdx = -1;
+            if (step > 0) {
+              targetIdx = catStages.findIndex(isUnasked);
+            } else {
+              for (let k = catStages.length - 1; k >= 0; k--) {
+                if (isUnasked(catStages[k])) { targetIdx = k; break; }
+              }
+            }
+            if (targetIdx >= 0) {
+              return { kind: 'tab', cat, catId: cat.id, idx: targetIdx, stage: catStages[targetIdx], isUnasked: true };
+            }
+          }
+        }
+      }
+
+      // 3. Wrap within the current tab if unasked questions remain on the other side
+      if (step > 0) {
+        for (let i = 0; i < curIdx; i++) {
+          if (isUnasked(list[i])) {
+            return { kind: 'same', catId: deck.activeCatId, idx: i, stage: list[i], isUnasked: true, wrapped: true };
+          }
+        }
+      } else {
+        for (let i = list.length - 1; i > curIdx; i--) {
+          if (isUnasked(list[i])) {
+            return { kind: 'same', catId: deck.activeCatId, idx: i, stage: list[i], isUnasked: true, wrapped: true };
+          }
+        }
+      }
+
+      // 4. All questions across every tab are already asked -> keep Next/Prev navigable without dead-ending
+      const rawNext = curIdx + step;
+      if (rawNext >= 0 && rawNext < list.length) {
+        return { kind: 'same', catId: deck.activeCatId, idx: rawNext, stage: list[rawNext], isUnasked: false, allAskedFallback: true };
+      }
+      const adj = getAdjacentCategoryTab(bp, deck.activeCatId, delta, { preferUnasked: false, wrap: true });
+      if (adj && adj.cat) {
+        const catStages = coreStages.filter(s => s.question?.categoryId === adj.cat.id);
+        if (catStages.length) {
+          const targetIdx = step > 0 ? 0 : catStages.length - 1;
+          return { kind: 'tab', cat: adj.cat, catId: adj.cat.id, idx: targetIdx, stage: catStages[targetIdx], isUnasked: false, allAskedFallback: true };
+        }
+      }
+      return null;
     }
 
     function parseTaggedLinesFromNotes(notesText, stageKey, stageBadge) {
@@ -7314,7 +8085,6 @@
       const catStats = computeCategoryProgress(bp);
       const deck = getDeckFilterState(bp);
       const activeDeckKey = deck.activeStage ? deck.activeStage.key : '';
-      const unaskedTotal = Math.max(0, summary.totalCore - summary.coveredCore);
 
       // Keep active pacing stage aligned with focused deck card if none set or invalid
       if (activeDeckKey && !stages.some(s => s.key === sessionState.timer.activeStageKey)) {
@@ -7369,162 +8139,104 @@
         `;
       }
 
-      // 2. Sticky Deck Navigator (#live-deck-nav-inner: Category Tabs + [← Prev] [Ticked Q Pills] [Next →] + View Controls)
+      // 2. Sticky Deck Navigator (#live-deck-nav-inner: Category Tabs + [← Prev] [All Q Pills] [Next →])
       const deckNavEl = document.getElementById('live-deck-nav-inner');
+      const navNextTarget = !deck.isSpecialStage ? resolveDeckStepTarget(bp, deck, 1) : null;
+      const navPrevTarget = !deck.isSpecialStage ? resolveDeckStepTarget(bp, deck, -1) : null;
       if (deckNavEl) {
-        const hasPrev = !deck.isSpecialStage && deck.list.length > 1 && deck.currentIdx > 0;
-        const hasNext = !deck.isSpecialStage && deck.list.length > 1 && deck.currentIdx < deck.list.length - 1;
-        const catUnaskedCount = deck.isSpecialStage
-          ? 0
-          : deck.categoryAllList.filter(s => !getStageSession(s.key).asked).length;
-        const posLabel = deck.isSpecialStage
-          ? deck.activeCatLabel
-          : (deck.list.length
-              ? `${deck.activeStage.badge} · ${deck.currentIdx + 1}/${deck.list.length}${uiState.unaskedOnly ? ' unasked' : ''} in ${deck.activeCatLabel}`
-              : `0 unasked left in ${deck.activeCatLabel}`);
-
+        const hasPrev = Boolean(navPrevTarget);
+        const hasNext = Boolean(navNextTarget);
+        const prevTitle = !navPrevTarget
+          ? 'No previous question'
+          : (navPrevTarget.kind === 'tab'
+              ? `Previous tab: ${navPrevTarget.cat.label} (${navPrevTarget.stage.badge}) (Alt+←)`
+              : `Previous ${navPrevTarget.isUnasked ? 'unasked ' : ''}question (${navPrevTarget.stage.badge}) in ${deck.activeCatLabel} (Alt+←)`);
+        const nextTitle = !navNextTarget
+          ? 'No next question'
+          : (navNextTarget.kind === 'tab'
+              ? `Next tab: ${navNextTarget.cat.label} (${navNextTarget.stage.badge}) (Alt+→)`
+              : `Next ${navNextTarget.isUnasked ? 'unasked ' : ''}question (${navNextTarget.stage.badge}) in ${deck.activeCatLabel} (Alt+→)`);
         deckNavEl.innerHTML = `
           <div class="deck-top-row">
             <div class="deck-cat-tabs" role="tablist" aria-label="Question Category Pills">
               <span style="font-size:0.7rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;margin-right:2px">Categories:</span>
               ${(() => {
+                const openQCatId = (!deck.isSpecialStage && deck.activeCatId === 'all') ? (deck.activeStage?.question?.categoryId || '') : '';
                 const allPct = summary.totalCore > 0 ? Math.min(100, Math.round((summary.coveredCore / summary.totalCore) * 100)) : 0;
                 const allDone = summary.totalCore > 0 && summary.coveredCore === summary.totalCore;
                 const allPart = !allDone && summary.coveredCore > 0;
-                return `
-                  <button class="deck-cat-tab ${deck.activeCatId === 'all' ? 'is-active' : ''} ${allDone ? 'is-complete' : (allPart ? 'is-partial' : '')}"
+                const allSolid = deck.activeCatId === 'all' && !openQCatId;
+                const allScope = deck.activeCatId === 'all' && Boolean(openQCatId);
+                const allBtnHtml = `
+                  <button class="deck-cat-tab ${allSolid ? 'is-active' : ''} ${allScope ? 'is-all-scope' : ''} ${allDone ? 'is-complete' : (allPart ? 'is-partial' : '')}"
                           type="button" role="tab" aria-selected="${deck.activeCatId === 'all'}"
-                          data-select-cat="all" data-cat-color="all"
+                          data-select-cat="all"
                           style="--pill-fill:${allPct}%"
-                          title="All Categories (${summary.coveredCore}/${summary.totalCore} asked · ${allPct}%)">
-                    <span class="cat-dot" data-color="all"></span>
+                          title="All Categories${allScope ? ' — active deck scope' : ''} (${summary.coveredCore}/${summary.totalCore} asked · ${allPct}%)">
                     <span>All</span>
                     <span class="cat-pill-count">${summary.coveredCore}/${summary.totalCore}${allDone ? ' ✓' : ''}</span>
-                  </button>`;
+                  </button>
+                  ${catStats.length ? '<span class="deck-tabs-sep" aria-hidden="true"></span>' : ''}`;
+                const catBtnsHtml = catStats.map(cat => {
+                  const isSelectedTab = deck.activeCatId === cat.id;
+                  const isCurrentInAll = !isSelectedTab && openQCatId === cat.id;
+                  const isFocused = isSelectedTab || isCurrentInAll;
+                  const isDone = cat.total > 0 && cat.asked === cat.total;
+                  const isPart = !isDone && cat.asked > 0;
+                  const pct = cat.total > 0 ? Math.min(100, Math.round((cat.asked / cat.total) * 100)) : 0;
+                  return `
+                    <button class="deck-cat-tab ${isFocused ? 'is-active' : ''} ${isDone ? 'is-complete' : ''} ${isPart ? 'is-partial' : ''}"
+                            type="button" role="tab" aria-selected="${isSelectedTab}"${isCurrentInAll ? ' aria-current="location"' : ''}
+                            data-select-cat="${esc(cat.id)}"
+                            style="--pill-fill:${pct}%"
+                            title="${esc(cat.label)} (${cat.asked}/${cat.total} asked · ${pct}%${isCurrentInAll ? ' · Current question' : ''})">
+                      <span>${esc(cat.label)}</span>
+                      <span class="cat-pill-count">${cat.asked}/${cat.total}${isDone ? ' ✓' : ''}</span>
+                    </button>`;
+                }).join('');
+                return allBtnHtml + catBtnsHtml;
               })()}
-              ${catStats.map(cat => {
-                const isAct = deck.activeCatId === cat.id;
-                const isDone = cat.total > 0 && cat.asked === cat.total;
-                const isPart = !isDone && cat.asked > 0;
-                const pct = cat.total > 0 ? Math.min(100, Math.round((cat.asked / cat.total) * 100)) : 0;
-                return `
-                  <button class="deck-cat-tab ${isAct ? 'is-active' : ''} ${isDone ? 'is-complete' : ''} ${isPart ? 'is-partial' : ''}"
-                          type="button" role="tab" aria-selected="${isAct}"
-                          data-select-cat="${esc(cat.id)}" data-cat-color="${esc(cat.color)}"
-                          style="--pill-fill:${pct}%"
-                          title="${esc(cat.label)} (${cat.asked}/${cat.total} asked · ${pct}% · Click for unasked)">
-                    <span class="cat-dot" data-color="${esc(cat.color)}"></span>
-                    <span>${esc(cat.label)}</span>
-                    <span class="cat-pill-count">${cat.asked}/${cat.total}${isDone ? ' ✓' : ''}</span>
-                  </button>`;
-              }).join('')}
-            </div>
-
-            <div class="deck-view-controls">
-              <button class="btn btn-sm ${uiState.unaskedOnly ? 'btn-tonal' : ''} iv-private-only" type="button" id="btn-toggle-unasked" aria-pressed="${uiState.unaskedOnly}">
-                ${uiState.unaskedOnly ? `✓ Unasked Only (${deck.activeCatId === 'all' ? unaskedTotal : catUnaskedCount})` : `Unasked Only (${deck.activeCatId === 'all' ? unaskedTotal : catUnaskedCount})`}
-              </button>
             </div>
           </div>
 
           <div class="deck-prev-pills-next">
             ${deck.isSpecialStage
-              ? `<button class="btn btn-primary btn-sm" type="button" data-select-cat="all">← Back to Core Questions</button>`
-              : (uiState.unaskedOnly && deck.list.length === 0
-                  ? `<span class="deck-pos-badge" style="margin-left:0">${esc(posLabel)}</span>`
-                  : `
-                    <button class="btn btn-sm" type="button" data-deck-step="-1" ${hasPrev ? '' : 'disabled'} title="Previous question in ${esc(deck.activeCatLabel)} (Alt+←)">← Prev</button>
-                    <div class="deck-jump-chips" aria-label="Questions in ${esc(deck.activeCatLabel)}">
-                      ${(() => {
-                        const allItems = uiState.unaskedOnly ? deck.list : deck.categoryAllList;
-                        const totalN = allItems.length;
-                        const actPos = Math.max(0, allItems.findIndex(s => s.key === activeDeckKey));
-                        const indices = [];
-                        if (totalN <= 7) {
-                          for (let i = 0; i < totalN; i++) indices.push(i);
-                        } else {
-                          const pick = new Set([0, totalN - 1]);
-                          const startW = actPos <= 2 ? 1 : (actPos >= totalN - 3 ? totalN - 5 : actPos - 1);
-                          const endW = actPos <= 2 ? 4 : (actPos >= totalN - 3 ? totalN - 2 : actPos + 1);
-                          for (let i = Math.max(1, startW); i <= Math.min(totalN - 2, endW); i++) pick.add(i);
-                          const sorted = Array.from(pick).sort((a, b) => a - b);
-                          for (let k = 0; k < sorted.length; k++) {
-                            if (k > 0 && sorted[k] - sorted[k - 1] > 1) indices.push(-1);
-                            indices.push(sorted[k]);
-                          }
-                        }
-                        return indices.map(idx => {
-                          if (idx === -1) return '<span class="deck-ellipsis" aria-hidden="true">…</span>';
-                          const st = allItems[idx];
-                          const sd = getStageSession(st.key);
-                          const customCol = sd.cardColor && sd.cardColor !== 'none' ? sd.cardColor : '';
-                          const dotColor = customCol || (st.question?.categoryColor || '');
-                          const isActivePill = activeDeckKey === st.key && uiState.liveViewMode === 'deck';
-                          return `
-                            <button class="deck-jump-chip ${isActivePill ? 'is-active' : ''} ${sd.asked ? 'is-asked' : ''}"
-                                    ${customCol ? `data-pill-color="${esc(customCol)}"` : ''}
-                                    type="button" data-deck-jump-key="${esc(st.key)}" title="${esc(st.badge)}: ${esc(st.label)}${sd.asked ? ' (Asked)' : ' (Unasked)'}">
-                              ${dotColor ? `<span class="cat-dot" data-color="${esc(dotColor)}" style="width:6px;height:6px"></span>` : ''}
-                              <span>${esc(st.badge)}${sd.asked ? ' ✓' : ''}</span>
-                            </button>`;
-                        }).join('');
-                      })()}
-                    </div>
-                    <button class="btn btn-primary btn-sm" type="button" data-deck-step="1" ${hasNext ? '' : 'disabled'} title="Next question in ${esc(deck.activeCatLabel)} (Alt+→)">Next →</button>
-                    <span class="deck-pos-badge">${esc(posLabel)}</span>
-                  `)}
+              ? `<button class="btn btn-green btn-sm" type="button" data-select-cat="all">← Back to Core Questions</button>`
+              : `
+                <button class="btn btn-sm" type="button" data-deck-step="-1" ${hasPrev ? '' : 'disabled'} title="${esc(prevTitle)}">← Prev</button>
+                <div class="deck-jump-chips" aria-label="All questions grouped by category">
+                  ${(() => {
+                    const allCoreItems = stages.filter(s => s.kind === 'core');
+                    const actPos = Math.max(0, allCoreItems.findIndex(s => s.key === activeDeckKey));
+                    const focusedCatId = deck.activeCatId !== 'all'
+                      ? deck.activeCatId
+                      : (deck.activeStage?.question?.categoryId || '');
+                    const catLabelMap = {};
+                    catStats.forEach(c => { catLabelMap[c.id] = c.label; });
+                    const initBudget = estimateDeckJumpChipBudget(deckNavEl);
+                    _lastDeckJumpCtx = { items: allCoreItems, actPos, activeKey: activeDeckKey, focusedCatId, catLabelMap };
+                    return renderDeckJumpChipsHtml(allCoreItems, actPos, activeDeckKey, initBudget, focusedCatId, catLabelMap);
+                  })()}
+                </div>
+                <button class="btn btn-green btn-sm" type="button" data-deck-step="1" ${hasNext ? '' : 'disabled'} title="${esc(nextTitle)}">${navNextTarget?.kind === 'tab' ? `Next: ${esc(navNextTarget.cat.label)} →` : 'Next →'}</button>
+              `}
           </div>
         `;
-      }
-
-      // 3. Pre-Interview Probes Banner (synced from Candidate Overview / Resume)
-      const probesRoot = document.getElementById('live-probes-banner');
-      if (probesRoot) {
-        const claims = sessionState.candidate.claimsToProbe || [];
-        if (claims.length) {
-          const checkedCount = claims.filter(c => c.checked).length;
-          probesRoot.innerHTML = `
-            <details class="probes-strip iv-private-only">
-              <summary>Pre-Interview Claims / Projects to Probe (${checkedCount}/${claims.length} verified)</summary>
-              <div class="probes-strip-list">
-                ${claims.map(cl => `
-                  <label class="probe-check-row ${cl.checked ? 'is-checked' : ''}">
-                    <input type="checkbox" data-toggle-claim="${esc(cl.id)}" ${cl.checked ? 'checked' : ''}>
-                    <span>${esc(cl.text)}</span>
-                  </label>
-                `).join('')}
-              </div>
-            </details>`;
+        if (deck.isSpecialStage) {
+          _lastDeckJumpCtx = null;
         } else {
-          probesRoot.innerHTML = '';
+          scheduleFitDeckJumpChips();
         }
       }
 
-      // 4. Numbered Stage & Question Cards (All mounted in DOM; Deck/Category visibility driven by print-safe CSS classes)
+      // 3. Numbered Stage & Question Cards (All mounted in DOM; Deck/Category visibility driven by print-safe CSS classes)
       const listEl = document.getElementById('live-stage-list');
       if (listEl) {
         const visibleKeySet = new Set(deck.list.map(s => s.key));
-        const emptyUnaskedBanner = (!deck.isSpecialStage && uiState.unaskedOnly && deck.list.length === 0)
-          ? (() => {
-              const nextCat = catStats.find(c => c.remaining > 0 && c.id !== deck.activeCatId);
-              return `
-                <section class="section-card no-print" style="text-align:center;padding:24px">
-                  <h2 style="margin:0 0 6px;font-size:1.05rem">All questions in ${esc(deck.activeCatLabel)} are marked Asked!</h2>
-                  <p style="margin:0 0 14px;font-size:0.85rem;color:var(--ink-secondary)">You have covered every question in this filter.</p>
-                  <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-                    <button class="btn btn-sm" type="button" id="btn-show-all-in-cat">Show Asked Questions</button>
-                    ${nextCat
-                      ? `<button class="btn btn-primary btn-sm" type="button" data-select-cat="${esc(nextCat.id)}">Next Category: ${esc(nextCat.label)} (${nextCat.remaining} left) →</button>`
-                      : `<button class="btn btn-primary btn-sm" type="button" id="btn-dec-open-overview">Open Candidate Overview →</button>`}
-                  </div>
-                </section>`;
-            })()
-          : '';
-
         const stagesToRender = renderAllStages
           ? stages
           : (activeDeckKey ? stages.filter(s => s.key === activeDeckKey) : []);
-        listEl.innerHTML = emptyUnaskedBanner + stagesToRender.map((st) => {
+        listEl.innerHTML = stagesToRender.map((st) => {
           const sData = getStageSession(st.key);
           const isDeckActive = st.key === activeDeckKey;
           const isCatHidden = !visibleKeySet.has(st.key);
@@ -7532,8 +8244,9 @@
           const stElapsedStr = formatMmSs((sessionState.timer.stageElapsedMs || {})[st.key] || 0);
           const extraClass = st.kind === 'warmup' ? 'stage-warmup-only' : (st.kind === 'wrapup' ? 'stage-wrapup-only' : '');
           const deckPosInList = deck.list.findIndex(x => x.key === st.key);
-          const hasCatPrev = !deck.isSpecialStage && deckPosInList > 0;
-          const hasCatNext = !deck.isSpecialStage && deckPosInList >= 0 && deckPosInList < deck.list.length - 1;
+          const cardPrevTarget = st.kind === 'core' && deckPosInList >= 0 ? resolveDeckStepTarget(bp, deck, -1, { fromIdx: deckPosInList }) : null;
+          const cardNextTarget = st.kind === 'core' && deckPosInList >= 0 ? resolveDeckStepTarget(bp, deck, 1, { fromIdx: deckPosInList }) : null;
+          const cardAskNextTarget = st.kind === 'core' && deckPosInList >= 0 ? resolveDeckStepTarget(bp, deck, 1, { fromIdx: deckPosInList, excludeKey: st.key }) : null;
 
           let bodyInner = '';
           if (st.kind === 'warmup') {
@@ -7555,42 +8268,56 @@
               </div>`;
           } else if (st.kind === 'core' && st.question) {
             const q = st.question;
-            const hasGeneralized = Boolean((q.generalizedPrompt || '').trim());
-            const showingGen = hasGeneralized && Boolean(sData.useGeneralized);
-            const activePromptText = showingGen ? q.generalizedPrompt : q.candidatePrompt;
             const probeList = Array.isArray(q.probes) && q.probes.length ? q.probes : [];
+            const catObj = (bp.categories || []).find(c => c.id === q.categoryId);
+            const catLabel = catObj ? catObj.label : (q.categoryId || 'Core');
+            const catSiblings = stages.filter(x => x.kind === 'core' && x.question?.categoryId === q.categoryId);
+            const posInCat = Math.max(1, catSiblings.findIndex(x => x.key === st.key) + 1);
+            const totalInCat = Math.max(1, catSiblings.length);
+            const mod100 = posInCat % 100;
+            const ordPos = (mod100 >= 11 && mod100 <= 13)
+              ? `${posInCat}th`
+              : (posInCat % 10 === 1 ? `${posInCat}st` : (posInCat % 10 === 2 ? `${posInCat}nd` : (posInCat % 10 === 3 ? `${posInCat}rd` : `${posInCat}th`)));
 
             bodyInner = `
               <div class="prompt-box is-core-flat" data-prompt-stage="${esc(st.key)}">
                 <div class="prompt-bar no-print">
-                  <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    ${showingGen ? `<span class="chip chip-blue" style="padding:1px 7px;font-size:0.68rem">Generalized</span>` : ''}
+                  <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-self:start">
+                    ${cardPrevTarget ? `<button class="btn btn-sm" type="button" data-deck-step="-1" title="${esc(cardPrevTarget.kind === 'tab' ? `Previous tab: ${cardPrevTarget.cat.label} (${cardPrevTarget.stage.badge})` : `Previous ${cardPrevTarget.isUnasked ? 'unasked ' : ''}question (${cardPrevTarget.stage.badge})`)}">${cardPrevTarget.kind === 'tab' ? `← ${esc(cardPrevTarget.cat.label)}` : '← Prev'}</button>` : ''}
                     ${q.resumeClaimTag ? `<span class="chip chip-amber iv-private-only" style="padding:1px 7px;font-size:0.68rem">${esc(q.resumeClaimTag)}</span>` : ''}
                   </span>
+                  <span class="core-cat-context" aria-label="${esc(catLabel)}, ${esc(ordPos)} of ${totalInCat}">
+                    <strong>${esc(catLabel)}</strong> · ${esc(ordPos)} of ${totalInCat}
+                  </span>
                   <div class="beat-toolbar-controls">
-                    ${hasGeneralized ? `
-                      <button class="btn btn-sm ${showingGen ? 'btn-primary' : 'btn-tonal'}" type="button" data-toggle-generalized="${esc(st.key)}" aria-pressed="${showingGen}">
-                        ${showingGen ? '← Resume' : 'Generalized'}
-                      </button>
-                    ` : ''}
-                    <button class="btn btn-sm btn-mark-asked ${sData.asked ? 'is-asked' : ''} iv-private-only"
-                            type="button" data-toggle-asked="${esc(st.key)}" aria-pressed="${sData.asked}">
-                      ${sData.asked ? `✓ Asked${sData.askedAtLabel ? ` (${esc(sData.askedAtLabel)})` : ''}` : '☐ Mark Asked'}
+                    ${cardNextTarget ? `<button class="btn btn-sm" type="button" data-deck-step="1" title="${esc(cardNextTarget.kind === 'tab' ? `Jump to next tab: ${cardNextTarget.cat.label} (${cardNextTarget.stage.badge})` : `Go to next ${cardNextTarget.isUnasked ? 'unasked ' : ''}question (${cardNextTarget.stage.badge}) without marking asked`)}">${cardNextTarget.kind === 'tab' ? `Next: ${esc(cardNextTarget.cat.label)} →` : 'Next →'}</button>` : ''}
+                    <button class="btn btn-green btn-sm btn-ask-next iv-private-only" type="button" data-ask-and-next="${esc(st.key)}">
+                      ${cardAskNextTarget ? (cardAskNextTarget.kind === 'tab' ? `✓ Mark Asked &amp; ${esc(cardAskNextTarget.cat.label)} →` : '✓ Mark Asked &amp; Next →') : (sData.asked ? '✓ Asked · Candidate Overview →' : '✓ Mark Asked &amp; Overview →')}
                     </button>
                   </div>
                 </div>
-                <p class="spoken-question-flow">${renderHumanSpokenHtml(activePromptText, showingGen ? ['teal', 'blue', 'emerald', 'amber'] : ['blue', 'emerald', 'amber', 'violet'])}</p>
+                <div class="core-main-question">
+                  <span class="core-main-kicker no-print">Main Question</span>
+                  <p class="spoken-question-flow">${renderHumanSpokenHtml(q.candidatePrompt, ['blue', 'emerald', 'amber', 'violet'])}</p>
+                </div>
                 ${probeList.length ? `
-                  <div class="iv-private-only core-followup-list">
+                  <div class="iv-private-only core-followup-list" aria-label="Follow-up questions">
                     ${probeList.map((pr, idx) => {
                       const rawDepth = String(pr.depth || '').trim();
                       const tierMatch = rawDepth.includes('·') ? rawDepth.split('·').slice(1).join('·').trim() : '';
-                      const baseLbl = probeList.length > 1 ? `Follow-up ${idx + 1}` : 'Follow-up';
-                      const fullLbl = tierMatch ? `${baseLbl} · ${tierMatch} →` : `${baseLbl} →`;
+                      const fuNum = idx + 1;
+                      const fuTitle = probeList.length > 1 ? `Follow-up ${fuNum}` : 'Follow-up';
                       return `
-                      <p class="spoken-question-flow is-followup">
-                        <span class="core-followup-label">${esc(fullLbl)}</span> ${renderHumanSpokenHtml(pr.question)}
-                      </p>
+                      <div class="core-followup-item">
+                        <div class="core-followup-head">
+                          <span class="core-followup-badge">
+                            <span class="core-followup-num">${fuNum}</span>
+                            <span>${esc(fuTitle)}</span>
+                          </span>
+                          ${tierMatch ? `<span class="core-followup-tier">${esc(tierMatch)}</span>` : ''}
+                        </div>
+                        <p class="spoken-question-flow is-followup">${renderHumanSpokenHtml(pr.question)}</p>
+                      </div>
                     `;
                     }).join('')}
                   </div>
@@ -7632,19 +8359,14 @@
               ` : ''}
               <div class="stage-body">
                 ${bodyInner}
-                <div class="stage-foot">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    ${st.kind === 'core' && hasCatPrev ? `<button class="btn btn-sm" type="button" data-deck-step="-1">← Prev</button>` : ''}
+                ${st.kind !== 'core' ? `
+                  <div class="stage-foot">
+                    <div></div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <button class="btn btn-green btn-sm" type="button" data-select-cat="all">Return to Core Questions →</button>
+                    </div>
                   </div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                    ${st.kind === 'core' ? `
-                      ${hasCatNext ? `<button class="btn btn-sm" type="button" data-deck-step="1" title="Go to next question without marking asked">Next →</button>` : ''}
-                      <button class="btn btn-green btn-sm btn-ask-next" type="button" data-ask-and-next="${esc(st.key)}">
-                        ${hasCatNext ? `✓ Mark Asked &amp; Next →` : (sData.asked ? '✓ Asked · Candidate Overview →' : '✓ Mark Asked &amp; Overview →')}
-                      </button>
-                    ` : `<button class="btn btn-primary btn-sm" type="button" data-select-cat="all">Return to Core Questions →</button>`}
-                  </div>
-                </div>
+                ` : ''}
               </div>
             </article>`;
         }).join('');
@@ -8343,6 +9065,25 @@
       }
     }
 
+    let _catTabAnimTimer = null;
+    function animateCategoryTab(catId = '') {
+      if (!catId) return;
+      requestAnimationFrame(() => {
+        const tabs = document.querySelectorAll('#live-deck-nav-inner .deck-cat-tab');
+        let target = null;
+        tabs.forEach(t => {
+          t.classList.remove('is-just-activated');
+          if (t.getAttribute('data-select-cat') === catId) target = t;
+        });
+        if (!target) return;
+        void target.offsetWidth;
+        target.classList.add('is-just-activated');
+        try { target.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }); } catch { /* ignore */ }
+        clearTimeout(_catTabAnimTimer);
+        _catTabAnimTimer = setTimeout(() => target.classList.remove('is-just-activated'), 560);
+      });
+    }
+
     let _focusFlashTimer = null;
     function focusActiveLiveQuestion(stageKey = '') {
       requestAnimationFrame(() => {
@@ -8350,7 +9091,7 @@
           || document.querySelector('#live-stage-list .stage-card.is-deck-active')
           || document.querySelector('#live-stage-list .stage-card');
         if (!card) {
-          const emptyCta = document.querySelector('#live-stage-list .btn-primary');
+          const emptyCta = document.querySelector('#live-stage-list .btn-green, #live-stage-list .btn-primary');
           if (emptyCta) { try { emptyCta.focus({ preventScroll: false }); } catch { /* ignore */ } }
           return;
         }
@@ -8995,7 +9736,6 @@
         sessionState.candidate.resumeRaw = prevResumeRaw;
         uiState.planSwitchNotice = null;
         uiState.activeCategoryId = 'all';
-        uiState.unaskedOnly = false;
         uiState.deckCursorByCategory = {};
         uiState.openFollowupStages = {};
         uiState.openNotesStages = {};
@@ -9304,22 +10044,60 @@
       bindInspectorHover(document.getElementById('planner-root'));
       bindInspectorHover(document.getElementById('page-live'));
 
+      // Bidirectional Category Pill <-> Pagination Group Cross-Highlight (Hover & Keyboard Focus)
+      const bindDeckNavCrossHighlight = (navEl) => {
+        if (!navEl) return;
+        const setLinkedCat = (catId) => {
+          const next = (catId && catId !== 'all') ? catId : '';
+          navEl.querySelectorAll('.deck-cat-tab[data-select-cat]').forEach(el => {
+            el.classList.toggle('is-linked-hover', Boolean(next) && el.getAttribute('data-select-cat') === next);
+          });
+          navEl.querySelectorAll('.deck-cat-group[data-group-cat]').forEach(el => {
+            el.classList.toggle('is-linked-hover', Boolean(next) && el.getAttribute('data-group-cat') === next);
+          });
+        };
+        const readCatFromEl = (target) => {
+          const tab = target?.closest?.('.deck-cat-tab[data-select-cat]');
+          if (tab) return tab.getAttribute('data-select-cat') || '';
+          const grp = target?.closest?.('.deck-cat-group[data-group-cat]');
+          if (grp) return grp.getAttribute('data-group-cat') || '';
+          return '';
+        };
+        navEl.addEventListener('pointerover', e => {
+          if (e.pointerType === 'touch') return;
+          setLinkedCat(readCatFromEl(e.target));
+        });
+        navEl.addEventListener('pointerout', e => {
+          if (e.pointerType === 'touch') return;
+          const nextCat = navEl.contains(e.relatedTarget) ? readCatFromEl(e.relatedTarget) : '';
+          setLinkedCat(nextCat);
+        });
+        navEl.addEventListener('focusin', e => {
+          setLinkedCat(readCatFromEl(e.target));
+        });
+        navEl.addEventListener('focusout', e => {
+          const nextCat = navEl.contains(e.relatedTarget) ? readCatFromEl(e.relatedTarget) : '';
+          setLinkedCat(nextCat);
+        });
+      };
+      bindDeckNavCrossHighlight(document.getElementById('live-deck-nav'));
+
       // Live Cockpit Navigation & Marking Helpers
       const selectCategoryPill = (catId) => {
         const bp = getActiveBlueprint();
         uiState.activeCategoryId = catId;
         if (!['stage:warmup', 'stage:qa', 'stage:wrapup'].includes(catId)) {
+          const coreStages = getStageListForBlueprint(bp).filter(s => s.kind === 'core');
           if (catId === 'all') {
-            uiState.unaskedOnly = false;
-            const stages = getStageListForBlueprint(bp).filter(s => s.kind === 'core');
-            if (!Object.hasOwn(uiState.deckCursorByCategory, 'all') && stages.length) {
-              const firstUnasked = stages.findIndex(s => !getStageSession(s.key).asked);
+            if (!Object.hasOwn(uiState.deckCursorByCategory, 'all') && coreStages.length) {
+              const firstUnasked = coreStages.findIndex(s => !getStageSession(s.key).asked);
               uiState.deckCursorByCategory['all'] = firstUnasked >= 0 ? firstUnasked : 0;
             }
           } else {
-            // Clicking any category slice/row/tab focuses ONLY that category's UNASKED questions
-            uiState.unaskedOnly = true;
-            uiState.deckCursorByCategory[catId] = 0;
+            // Keep all questions visible, and focus the first unasked question in this category (or Q1 if all asked)
+            const catStages = coreStages.filter(s => s.question?.categoryId === catId);
+            const firstUnasked = catStages.findIndex(s => !getStageSession(s.key).asked);
+            uiState.deckCursorByCategory[catId] = firstUnasked >= 0 ? firstUnasked : 0;
           }
           const nextDeck = getDeckFilterState(bp);
           if (nextDeck.activeStage) {
@@ -9333,23 +10111,37 @@
           persistSessionState();
         }
         renderAll();
+        animateCategoryTab(catId);
+      };
+
+      const applyDeckStepTarget = (target, prevQCat = '') => {
+        if (!target || !target.stage) return false;
+        uiState.activeCategoryId = target.catId;
+        uiState.deckCursorByCategory[target.catId] = target.idx;
+        flushActiveStageElapsed();
+        sessionState.timer.activeStageKey = target.stage.key;
+        persistSessionState();
+        renderAll();
+        if (target.kind === 'tab') {
+          animateCategoryTab(target.catId);
+        } else if (target.catId === 'all') {
+          const nextQCat = target.stage.question?.categoryId || '';
+          if (nextQCat && nextQCat !== prevQCat) {
+            animateCategoryTab(nextQCat);
+          }
+        }
+        focusActiveLiveQuestion(target.stage.key);
+        return true;
       };
 
       const stepDeckQuestion = (delta) => {
+        if (!delta) return;
         const bp = getActiveBlueprint();
         const deck = getDeckFilterState(bp);
-        if (deck.isSpecialStage || !deck.list.length) return;
-        const nextIdx = Math.max(0, Math.min(deck.list.length - 1, deck.currentIdx + delta));
-        if (nextIdx === deck.currentIdx) return;
-        uiState.deckCursorByCategory[deck.activeCatId] = nextIdx;
-        const target = deck.list[nextIdx];
-        if (target) {
-          flushActiveStageElapsed();
-          sessionState.timer.activeStageKey = target.key;
-          persistSessionState();
-        }
-        renderAll();
-        focusActiveLiveQuestion(target?.key || '');
+        if (deck.isSpecialStage) return;
+        const prevQCat = deck.activeStage?.question?.categoryId || '';
+        const target = resolveDeckStepTarget(bp, deck, delta);
+        applyDeckStepTarget(target, prevQCat);
       };
 
       const toggleQuestionAsked = (stageKey, forceVal = null) => {
@@ -9428,19 +10220,32 @@
         if (deckJumpKeyBtn) {
           const targetKey = deckJumpKeyBtn.getAttribute('data-deck-jump-key');
           const bp = getActiveBlueprint();
-          if (uiState.unaskedOnly && getStageSession(targetKey).asked) {
-            uiState.unaskedOnly = false;
-          }
           const deck = getDeckFilterState(bp);
-          const idx = deck.list.findIndex(s => s.key === targetKey);
-          if (idx >= 0 && deck.list[idx]) {
-            uiState.deckCursorByCategory[deck.activeCatId] = idx;
+          const allCore = getStageListForBlueprint(bp).filter(s => s.kind === 'core');
+          const targetStage = allCore.find(s => s.key === targetKey);
+          if (targetStage) {
+            const prevQCat = deck.activeStage?.question?.categoryId || '';
+            const nextQCat = targetStage.question?.categoryId || '';
+            if (deck.activeCatId === 'all') {
+              uiState.deckCursorByCategory['all'] = allCore.findIndex(s => s.key === targetKey);
+            } else {
+              if (nextQCat && nextQCat !== deck.activeCatId) {
+                uiState.activeCategoryId = nextQCat;
+              }
+              const targetCatId = uiState.activeCategoryId;
+              const catItems = allCore.filter(s => s.question?.categoryId === targetCatId);
+              const idxInCat = catItems.findIndex(s => s.key === targetKey);
+              uiState.deckCursorByCategory[targetCatId] = idxInCat >= 0 ? idxInCat : 0;
+            }
             flushActiveStageElapsed();
-            sessionState.timer.activeStageKey = deck.list[idx].key;
+            sessionState.timer.activeStageKey = targetStage.key;
             persistSessionState();
             renderAll();
+            if (nextQCat && nextQCat !== prevQCat) {
+              animateCategoryTab(nextQCat);
+            }
             if (uiState.liveViewMode === 'list') {
-              document.getElementById(`stage-${deck.list[idx].key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              document.getElementById(`stage-${targetStage.key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           }
           return;
@@ -9485,33 +10290,11 @@
           return;
         }
 
-        if (e.target.closest('#btn-toggle-unasked')) {
-          uiState.unaskedOnly = !uiState.unaskedOnly;
-          renderAll();
-          return;
-        }
-        if (e.target.closest('#btn-show-all-in-cat')) {
-          uiState.unaskedOnly = false;
-          renderAll();
-          return;
-        }
-
         const pieModeBtn = e.target.closest('[data-pie-mode]');
         if (pieModeBtn) {
           uiState.pieMode = pieModeBtn.getAttribute('data-pie-mode') === 'category' ? 'category' : 'overall';
           persistPlanState();
           renderAll();
-          return;
-        }
-
-        const genToggleBtn = e.target.closest('[data-toggle-generalized]');
-        if (genToggleBtn) {
-          const sk = genToggleBtn.getAttribute('data-toggle-generalized');
-          const sData = getStageSession(sk);
-          sData.useGeneralized = !sData.useGeneralized;
-          persistSessionState({ immediate: true });
-          renderAll();
-          showToast(sData.useGeneralized ? 'Switched to Generalized Fallback version' : 'Switched back to Resume-anchored version');
           return;
         }
 
@@ -9601,29 +10384,12 @@
         if (askNextBtn) {
           const sk = askNextBtn.getAttribute('data-ask-and-next');
           const bp = getActiveBlueprint();
-          const deckBefore = getDeckFilterState(bp);
-          const posBefore = deckBefore.list.findIndex(s => s.key === sk);
+          const deck = getDeckFilterState(bp);
+          const posBefore = deck.list.findIndex(s => s.key === sk);
+          const prevQCat = (posBefore >= 0 ? deck.list[posBefore] : deck.activeStage)?.question?.categoryId || '';
           toggleQuestionAsked(sk, true);
-          if (uiState.unaskedOnly) {
-            const deckAfter = getDeckFilterState(bp);
-            if (deckAfter.list.length > 0) {
-              const nextIdx = posBefore >= 0 && posBefore < deckAfter.list.length ? posBefore : 0;
-              uiState.deckCursorByCategory[deckAfter.activeCatId] = nextIdx;
-              const nxt = deckAfter.list[nextIdx];
-              if (nxt) { flushActiveStageElapsed(); sessionState.timer.activeStageKey = nxt.key; }
-              renderAll();
-              focusActiveLiveQuestion(nxt?.key || '');
-            } else {
-              renderAll();
-              focusActiveLiveQuestion('');
-            }
-          } else if (posBefore >= 0 && posBefore < deckBefore.list.length - 1) {
-            uiState.deckCursorByCategory[deckBefore.activeCatId] = posBefore + 1;
-            const nxt = deckBefore.list[posBefore + 1];
-            if (nxt) { flushActiveStageElapsed(); sessionState.timer.activeStageKey = nxt.key; }
-            renderAll();
-            focusActiveLiveQuestion(nxt?.key || '');
-          } else {
+          const target = resolveDeckStepTarget(bp, deck, 1, { fromIdx: posBefore >= 0 ? posBefore : deck.currentIdx });
+          if (!applyDeckStepTarget(target, prevQCat)) {
             switchView('overview');
           }
           return;
@@ -9728,7 +10494,6 @@
             const targetIdx = coreStages.findIndex(s => s.key === sk);
             if (targetIdx >= 0) {
               uiState.activeCategoryId = 'all';
-              uiState.unaskedOnly = false;
               uiState.deckCursorByCategory['all'] = targetIdx;
             }
             const sData = getStageSession(sk);
@@ -10439,7 +11204,10 @@
         if (h === 'legal') openModal('modal-legal');
         else if (h.includes('w=')) window.location.reload();
       });
-      window.addEventListener('resize', syncStickyMetrics);
+      window.addEventListener('resize', () => {
+        syncStickyMetrics();
+        scheduleFitDeckJumpChips();
+      });
     }
 
     // Boot

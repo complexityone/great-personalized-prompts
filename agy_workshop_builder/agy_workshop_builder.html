@@ -8404,8 +8404,8 @@
       <div class="gate-legal-foot">
         <span>Unofficial educational workshop guide · Not an official Google or Google Cloud product · For educational use only.</span>
         <button type="button" class="footer-link-btn" data-open-legal="1">Terms &amp; Disclaimer</button>
-        · <a href="index.html" style="font-size:0.72rem;opacity:0.8;color:inherit">← All Builders</a>
-        · <a href="live-interview.html" style="font-size:0.72rem;opacity:0.75;color:inherit">Live Interview</a>
+        · <a href="../index.html" style="font-size:0.72rem;opacity:0.8;color:inherit">← All Builders</a>
+        · <a href="../live-interview/live-interview.html" style="font-size:0.72rem;opacity:0.75;color:inherit">Live Interview</a>
       </div>
     </div>
   </section>
@@ -8958,8 +8958,8 @@
     </div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <span id="footer-host"></span>
-      <a href="index.html" style="font-size:0.74rem;opacity:0.8">← All Builders</a>
-      <a href="live-interview.html" style="font-size:0.74rem;opacity:0.75">Live Interview</a>
+      <a href="../index.html" style="font-size:0.74rem;opacity:0.8">← All Builders</a>
+      <a href="../live-interview/live-interview.html" style="font-size:0.74rem;opacity:0.75">Live Interview</a>
       <a href="?view=host" id="footer-unlock-link">Host &amp; Designer</a>
     </div>
   </footer>
@@ -9070,7 +9070,7 @@
               <strong>Running locally (<code>file://</code> or <code>localhost</code>):</strong> Attendees on other devices cannot open a local link. Paste your hosted page URL below to generate a room-scannable QR code immediately.
             </div>
             <div class="qr-base-input-row">
-              <input id="qr-hosted-base-input" type="url" placeholder="https://your-org.github.io/grept-personalized-prompt/agy_workshop_builder.html" autocomplete="off" aria-label="Hosted Base URL">
+              <input id="qr-hosted-base-input" type="url" placeholder="https://your-org.github.io/great-personalized-prompt/agy_workshop_builder/agy_workshop_builder.html" autocomplete="off" aria-label="Hosted Base URL">
               <button class="btn btn-sm btn-primary" id="btn-qr-save-base" type="button">Apply</button>
               <button class="btn btn-sm hidden" id="btn-qr-clear-base" type="button">Clear</button>
             </div>
@@ -22408,7 +22408,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       try {
         url = new URL(baseHref);
       } catch {
-        url = new URL('https://example.org/agy_workshop_builder.html');
+        url = new URL('https://example.org/agy_workshop_builder/agy_workshop_builder.html');
       }
       url.hash = '';
       if (adminVal === 1) {
@@ -25224,7 +25224,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         }
         const clean = normalizeSafeExternalUrl(raw);
         if (!clean || isLocalUnreachableOrigin(clean)) {
-          showToast('Enter a hosted http(s) URL (for example https://your-org.github.io/grept-personalized-prompt/agy_workshop_builder.html)');
+          showToast('Enter a hosted http(s) URL (for example https://your-org.github.io/great-personalized-prompt/agy_workshop_builder/agy_workshop_builder.html)');
           return;
         }
         qrUi.hostedBaseUrl = clean;

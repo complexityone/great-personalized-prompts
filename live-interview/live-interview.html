@@ -2618,7 +2618,7 @@
       <div class="gate-legal-foot">
         <span>Independent educational &amp; structured interviewing aid · 100% client-side · Not an official ATS or legal advice.</span>
         <button type="button" class="footer-link-btn" data-open-legal="1">Terms, Privacy &amp; Fair Hiring</button>
-        · <a href="index.html" style="font-size:0.72rem;opacity:0.8;color:inherit">← All Builders</a>
+        · <a href="../index.html" style="font-size:0.72rem;opacity:0.8;color:inherit">← All Builders</a>
       </div>
     </div>
   </section>
@@ -2794,8 +2794,8 @@
     <div class="footer-top-row">
       <span><strong>Live Interview Studio</strong> · 100% Client-Side Structured Interviewing · Zero PII in Shared Links · Zero HTML Downloads</span>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <a href="index.html" style="font-size:0.74rem;opacity:0.8">← All Builders</a>
-        <a href="agy_workshop_builder.html" style="font-size:0.74rem;opacity:0.75">AGY Workshop</a>
+        <a href="../index.html" style="font-size:0.74rem;opacity:0.8">← All Builders</a>
+        <a href="../agy_workshop_builder/agy_workshop_builder.html" style="font-size:0.74rem;opacity:0.75">AGY Workshop</a>
         <button type="button" class="footer-link-btn planner-only-btn" id="btn-footer-planner">Open Interview Planner</button>
         <button type="button" class="footer-link-btn" id="btn-open-legal" data-open-legal="1">Terms, Privacy &amp; Fair Hiring</button>
       </div>
@@ -2887,7 +2887,7 @@
           <div class="qr-local-warn hidden" id="qr-local-warn" role="status">
             <div><strong>Running locally (<code>file://</code> or <code>localhost</code>):</strong> Other panelists cannot scan a local URL. Paste your hosted page URL below to generate a scannable QR code immediately.</div>
             <div class="qr-base-input-row">
-              <input id="qr-hosted-base-input" type="url" placeholder="https://your-org.github.io/interview-studio/live-interview.html" autocomplete="off">
+              <input id="qr-hosted-base-input" type="url" placeholder="https://your-org.github.io/great-personalized-prompt/live-interview/live-interview.html" autocomplete="off">
               <button class="btn btn-sm btn-primary" id="btn-qr-save-base" type="button">Apply</button>
               <button class="btn btn-sm hidden" id="btn-qr-clear-base" type="button">Clear</button>
             </div>
@@ -6398,7 +6398,7 @@
       const cleanOverride = normalizeSafeExternalUrl(baseUrlOverride);
       if (cleanOverride) baseHref = cleanOverride;
       let url;
-      try { url = new URL(baseHref); } catch { url = new URL('https://example.org/live-interview.html'); }
+      try { url = new URL(baseHref); } catch { url = new URL('https://example.org/live-interview/live-interview.html'); }
       url.hash = '';
       const payload = buildSharePayload({ forPlanner: forPlanner === 1, expiresOn, validFrom });
       const token = encodeOpaqueState(payload);

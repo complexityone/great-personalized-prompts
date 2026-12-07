@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grept Personalized Prompt · Interactive Prompt Builders</title>
-  <meta name="description" content="Grept Personalized Prompt — searchable hub of standalone, zero-dependency personalized prompt builders and interactive AI skills.">
+  <title>Great Personalized Prompt · Interactive Prompt Builders</title>
+  <meta name="description" content="Great Personalized Prompt — searchable hub of standalone, zero-dependency personalized prompt builders and interactive AI skills.">
   <script>
     // Preserve backward compatibility for previously shared AGY workshop links (?w=... or ?view=...)
     (function () {
@@ -12,7 +12,7 @@
         var s = window.location.search || '';
         var h = window.location.hash || '';
         if (/(?:^\?|&)(?:w|view)=/i.test(s) || /(?:^#|&)(?:w|view)=/i.test(h)) {
-          window.location.replace('agy_workshop_builder.html' + s + h);
+          window.location.replace('agy_workshop_builder/agy_workshop_builder.html' + s + h);
         }
       } catch (e) { /* ignore */ }
     })();
@@ -830,7 +830,7 @@
   <div class="top-accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
   <!-- Zero-Flash One-Time Machine Password Gate (no username required) -->
-  <section class="access-gate" id="access-gate" aria-label="Grept Personalized Prompt Unlock">
+  <section class="access-gate" id="access-gate" aria-label="Great Personalized Prompt Unlock">
     <div class="access-gate-shell">
       <div class="access-gate-card">
         <div class="gate-brand-row">
@@ -839,7 +839,7 @@
             <span class="d3"></span><span class="d4"></span>
           </div>
           <div>
-            <h1 class="gate-title">Grept Personalized Prompt</h1>
+            <h1 class="gate-title">Great Personalized Prompt</h1>
             <p class="gate-sub">Enter the portal password once to unlock all interactive prompt builders on this machine.</p>
           </div>
         </div>
@@ -862,7 +862,7 @@
       </div>
 
       <div class="gate-legal-foot">
-        Grept Personalized Prompt · 100% client-side · Zero backend · Open catalog of reusable prompt builders.
+        Great Personalized Prompt · 100% client-side · Zero backend · Open catalog of reusable prompt builders.
       </div>
     </div>
   </section>
@@ -876,7 +876,7 @@
           <span class="d3"></span><span class="d4"></span>
         </div>
         <div style="min-width:0">
-          <div class="brand-title">Grept Personalized Prompt</div>
+          <div class="brand-title">Great Personalized Prompt</div>
           <div class="brand-sub">Personalized Prompt Builders &amp; Interactive AI Skills</div>
         </div>
       </a>
@@ -902,7 +902,7 @@
         <span>Public Prompt Builder Hub · Zero Dependencies</span>
       </span>
       <div>
-        <h1>Grept Personalized Prompt</h1>
+        <h1>Great Personalized Prompt</h1>
         <p class="hero-desc" style="margin-top:8px">
           A growing collection of standalone, single-file HTML prompt builders and personalized skills. Search by keyword below and open any product directly in your browser — 100% client-side with zero backend or candidate PII stored on servers.
         </p>
@@ -936,7 +936,7 @@
     <section class="extend-strip" id="extend-strip" aria-label="Adding more prompt builders">
       <div>
         <strong>Growing Catalog · More Personalized Prompt Builders Coming Soon</strong>
-        <p>Add a new builder anytime by dropping a standalone <code>your-builder.html</code> file into this repository and appending one entry to <code>PROMPT_BUILDERS</code> in <code>index.html</code>.</p>
+        <p>Add a new builder anytime by creating a new folder (e.g., <code>your-builder/your-builder.html</code> + <code>README.md</code>) and appending one entry to <code>PROMPT_BUILDERS</code> in <code>index.html</code>.</p>
       </div>
       <a class="btn" href="README.md" target="_blank" rel="noopener noreferrer">View Setup Guide</a>
     </section>
@@ -945,10 +945,10 @@
   <!-- Footer -->
   <footer class="site-footer" id="site-footer">
     <div class="footer-inner">
-      <span><strong>Grept Personalized Prompt</strong> · Standalone client-side prompt builders · Independent educational &amp; productivity tools.</span>
+      <span><strong>Great Personalized Prompt</strong> · Standalone client-side prompt builders · Independent educational &amp; productivity tools.</span>
       <div class="footer-links">
-        <a href="live-interview.html">Live Interview</a>
-        <a href="agy_workshop_builder.html">AGY Workshop</a>
+        <a href="live-interview/live-interview.html">Live Interview</a>
+        <a href="agy_workshop_builder/agy_workshop_builder.html">AGY Workshop</a>
         <button type="button" class="footer-link-btn" id="btn-footer-lock">Lock Portal</button>
       </div>
     </div>
@@ -967,8 +967,8 @@
           accent: 'blue',
           lead: 'If you want to use Live Builder as a product',
           title: 'Live Interview Studio',
-          href: 'live-interview.html',
-          fileLabel: 'live-interview.html',
+          href: 'live-interview/live-interview.html',
+          fileLabel: 'live-interview/live-interview.html',
           status: 'Ready · Standalone HTML',
           icon: 'mic',
           cta: 'Open Live Interview →',
@@ -991,8 +991,8 @@
           accent: 'emerald',
           lead: 'If you want to use AGY Workshop Builder as a product',
           title: 'AGY Workshop Builder',
-          href: 'agy_workshop_builder.html',
-          fileLabel: 'agy_workshop_builder.html',
+          href: 'agy_workshop_builder/agy_workshop_builder.html',
+          fileLabel: 'agy_workshop_builder/agy_workshop_builder.html',
           status: 'Ready · Standalone HTML',
           icon: 'layers',
           cta: 'Open AGY Workshop →',
@@ -1017,7 +1017,7 @@
 
       // ─── 2. STORAGE HELPERS & SHARED ONCE-PER-MACHINE UNLOCK (LOWERCASE ONLY) ───
       const STORAGE_KEY_PORTAL_UNLOCK = 'portal_machine_unlock_v1';
-      const STORAGE_KEY_THEME = 'grept_hub_theme_v1';
+      const STORAGE_KEY_THEME = 'great_hub_theme_v1';
       const SHARED_PORTAL_UNLOCK_TOKEN = '8f3c91a4d7b2e056';
 
       function safeStorageGet(key, fallback = '') {
@@ -1031,7 +1031,7 @@
       }
 
       function hashSaltedDigest(input, domain) {
-        const str = `${domain}|${String(input || '')}|gr3pt-hub-2026`;
+        const str = `${domain}|${String(input || '')}|gr3at-hub-2026`;
         let h1 = 0x811c9dc5;
         let h2 = 0x9e3779b9;
         for (let r = 0; r < 3; r++) {
@@ -1049,13 +1049,13 @@
       // Salted digest verification (strictly lowercase password, zero plaintext hint in UI)
       const GATE_EXPECTED_DIGEST = hashSaltedDigest(
         [103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''),
-        'grept-gate-pw-v1'
+        'great-gate-pw-v1'
       );
 
       function verifyGatePassword(raw) {
         const p = String(raw || '').trim();
         if (!p) return false;
-        return hashSaltedDigest(p, 'grept-gate-pw-v1') === GATE_EXPECTED_DIGEST;
+        return hashSaltedDigest(p, 'great-gate-pw-v1') === GATE_EXPECTED_DIGEST;
       }
 
       function isPortalUnlocked() {

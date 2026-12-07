@@ -2612,12 +2612,13 @@
           </button>
         </form>
 
-        <p class="gate-helper-note">Saved locally on this browser — you’ll only be asked once on this machine. Joining via an active panel QR/link needs no password.</p>
+        <p class="gate-helper-note">Saved permanently in this browser’s local storage — asked once per machine until cleared. Active panel QR/links need no password.</p>
       </div>
 
       <div class="gate-legal-foot">
         <span>Independent educational &amp; structured interviewing aid · 100% client-side · Not an official ATS or legal advice.</span>
         <button type="button" class="footer-link-btn" data-open-legal="1">Terms, Privacy &amp; Fair Hiring</button>
+        · <a href="index.html" style="font-size:0.72rem;opacity:0.8;color:inherit">← All Builders</a>
       </div>
     </div>
   </section>
@@ -2793,6 +2794,8 @@
     <div class="footer-top-row">
       <span><strong>Live Interview Studio</strong> · 100% Client-Side Structured Interviewing · Zero PII in Shared Links · Zero HTML Downloads</span>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <a href="index.html" style="font-size:0.74rem;opacity:0.8">← All Builders</a>
+        <a href="agy_workshop_builder.html" style="font-size:0.74rem;opacity:0.75">AGY Workshop</a>
         <button type="button" class="footer-link-btn planner-only-btn" id="btn-footer-planner">Open Interview Planner</button>
         <button type="button" class="footer-link-btn" id="btn-open-legal" data-open-legal="1">Terms, Privacy &amp; Fair Hiring</button>
       </div>
@@ -3696,7 +3699,7 @@
             resumeClaimTag: 'Unverified Claim · Tech Stack',
             title: 'Unverified Claim: Heavy Stack vs Simple Monolith',
             competencies: ['data-modeling-storage', 'consistency-resilience'],
-            candidatePrompt: 'Looking at your resume stack, when would a simpler Postgres monolith fail, forcing you to pick heavy frameworks?',
+            candidatePrompt: 'Looking at your resume stack, when would a simpler Postgres monolith fail, so you had to pick heavy frameworks?',
             generalizedPrompt: 'That’s totally fine — when would you pick microservices over a Postgres monolith, under real team load?',
             candidateConstraints: ['Probe real trade-offs, not textbook definitions.'],
             probes: [
@@ -3724,8 +3727,8 @@
             resumeClaimTag: 'Unverified Claim · Metrics & Scale',
             title: 'Unverified Claim: Isolating Claimed Speed Gains',
             competencies: ['performance-profiling', 'data-modeling-storage'],
-            candidatePrompt: 'On your resume speed claim, how did you isolate your code change from caching, when measuring gains?',
-            generalizedPrompt: 'No worries — before tuning a 2-second API, how do you stop noisy cache hits from faking gains?',
+            candidatePrompt: 'On your resume speed claim, when you measured speed gains, how did you isolate your code change from caching?',
+            generalizedPrompt: 'No worries — before you tune a 2-second API, how do you stop noisy cache hits from faking speed gains?',
             candidateConstraints: ['Check whether numbers are real measured benchmarks or rough guesses.'],
             probes: [
               { depth: 'Follow-Up 1', question: 'Interesting — if live traffic on your tuned service jumps 10 times tomorrow, which resource fills up first?' },
@@ -3739,7 +3742,7 @@
             title: 'Unverified Claim: Shortcut Under Multi-Region Load',
             competencies: ['rollout-cicd-safety', 'code-clarity-modularity'],
             candidatePrompt: 'Looking back at your biggest resume system, which early shortcut would break first, under multi-region writes?',
-            generalizedPrompt: 'All good — in a messy codebase with few tests, which live shortcut do you fix before shipping features?',
+            generalizedPrompt: 'All good — in a messy codebase with few tests, which live shortcut do you fix, before you ship features?',
             candidateConstraints: ['Probe self-awareness and technical judgment over defensiveness.'],
             probes: [
               { depth: 'Follow-Up 1', question: 'Fair point — how would you ship a breaking schema refactor, without forcing downtime on old API clients?' },
@@ -3754,8 +3757,8 @@
             resumeClaimTag: 'Resume Ref · Async / Scale',
             title: 'Python Threads vs Asyncio Under Slow I/O',
             competencies: ['concurrency-async', 'edge-case-rigor'],
-            candidatePrompt: 'Moving into Python, when would you pick threads over asyncio, inside a service calling 2,000 slow APIs?',
-            generalizedPrompt: 'No worries — when calling 2,000 slow APIs per minute in Python, when do threads beat asyncio?',
+            candidatePrompt: 'Moving into Python, when a service calls 2,000 slow APIs, when would you pick threads over asyncio?',
+            generalizedPrompt: 'No worries — when your Python service calls 2,000 slow APIs per minute, when do threads beat asyncio?',
             candidateConstraints: ['Keep outbound concurrent sockets capped and memory flat.'],
             probes: [
               { depth: 'Follow-Up 1', question: 'Got it — if a teammate puts heavy JSON parsing inside an async handler, what happens to other requests?' },
@@ -3767,11 +3770,11 @@
             id: 2, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 8,
             title: 'Generator Streaming on 8 GB Log Files',
             competencies: ['code-clarity-modularity', 'performance-profiling'],
-            candidatePrompt: 'Sticking with Python, how would a generator pipeline stop an 8 GB log parser from crashing RAM?',
+            candidatePrompt: 'Sticking with Python, how does a generator pipeline stop an 8 GB log parser from crashing service RAM?',
             candidateConstraints: ['Handle bad lines safely without loading the whole file in RAM.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Makes sense — how do you drop duplicate event IDs from the last 10 minutes, using bounded RAM?' },
-              { depth: 'Follow-Up 2', question: 'Wait, if one broken line crashes your Python generator midway, how do you skip bad rows safely?' }
+              { depth: 'Follow-Up 1', question: 'Makes sense — when the generator reads event IDs, how does the generator drop duplicate event IDs using bounded RAM?' },
+              { depth: 'Follow-Up 2', question: 'Wait, if a log line is broken when your generator reads that log line, how does your generator skip that line safely?' }
             ],
             rubricAnchors: { strong: ['Builds lazy composable generators, bounded sliding-window dedup (deque + set/TTL), per-row error isolation.'], mixed: ['Uses generators for reading but leaves dedup set unbounded.'], concern: ['Loads entire file into memory.'] }
           },
@@ -3779,11 +3782,11 @@
             id: 3, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 7,
             title: 'Retry Decorator Failure Modes & Async Safety',
             competencies: ['code-clarity-modularity', 'edge-case-rigor'],
-            candidatePrompt: 'Now on Python decorators, when does a naive retry decorator silently double-charge users, on flaky API timeouts?',
+            candidatePrompt: 'Now on Python decorators, when an API call times out, how can a retry decorator charge a user twice?',
             candidateConstraints: ['Avoid retrying non-idempotent calls blindly or breaking async cancellation.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Right, so what breaks when a sync retry decorator using time.sleep wraps an async Python coroutine?' },
-              { depth: 'Follow-Up 2', question: 'And if the caller cancels that async task mid-retry, how do you stop the decorator swallowing cancellation?' }
+              { depth: 'Follow-Up 1', question: 'Right, so if a sync retry decorator uses time.sleep, what breaks when that decorator wraps an async Python coroutine?' },
+              { depth: 'Follow-Up 2', question: 'And if a caller cancels that async task during a retry, how do you stop the decorator from swallowing that cancellation?' }
             ],
             rubricAnchors: { strong: ['Spots ambiguous timeout semantics + idempotency keys, avoids blocking event loop, never catches CancelledError/BaseException blindly.'], mixed: ['Handles sync retries well but misses idempotency or cancellation safety.'], concern: ['Retries every error blindly or blocks event loop with time.sleep.'] }
           },
@@ -3806,7 +3809,7 @@
             candidatePrompt: 'Imagine a Python worker climbs from 300 MB to 4 GB daily — how do you catch the leak live?',
             candidateConstraints: ['Only happens under long production traffic, not short local tests.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Interesting — if calling gc.collect() leaves RSS flat in top, why won’t Python return that RAM?' },
+              { depth: 'Follow-Up 1', question: 'Interesting — if you call gc.collect(), and RSS stays flat in top, why does Python not return that RAM?' },
               { depth: 'Follow-Up 2', question: 'And if the memory leak lives inside a C extension, which tool catches the leak instead of tracemalloc?' }
             ],
             rubricAnchors: { strong: ['Diffs tracemalloc snapshots safely, explains pymalloc arena fragmentation & glibc RSS retention, reaches for memray/native profilers for C extensions.'], mixed: ['Checks obvious caches/lists but lacks systematic profiling workflow.'], concern: ['Only suggests increasing pod RAM or restarting workers on cron.'] }
@@ -3822,7 +3825,7 @@
             generalizedPrompt: 'No worries — when does a SQL planner skip a valid B-tree index, and run a full table scan?',
             candidateConstraints: ['Cover column order, selectivity, functions on columns, and stale stats.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Got it — why does OFFSET 50000 stay slow on an indexed table, when fetching page 500?' },
+              { depth: 'Follow-Up 1', question: 'Got it — when a SQL query fetches page 500, why does OFFSET 50000 stay slow, on an indexed table?' },
               { depth: 'Follow-Up 2', question: 'Now push that further — how does keyset pagination break, if two rows share the exact same timestamp?' }
             ],
             rubricAnchors: { strong: ['Explains leftmost prefix, selectivity/cost threshold, non-sargable predicates, OFFSET scanning cost, and composite tie-breaker cursors.'], mixed: ['Knows column order matters but fuzzy on planner selectivity or tie-breakers.'], concern: ['Suggests indexing every column blindly.'] }
@@ -3858,7 +3861,7 @@
             candidatePrompt: 'Suppose you must add a NOT NULL column on 80 million live rows — how do you avoid table locks?',
             candidateConstraints: ['Old and new app versions run at the same time during deploy.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Got it — why does a waiting ALTER TABLE lock also block new SELECT reads in Postgres?' },
+              { depth: 'Follow-Up 1', question: 'Got it — when an ALTER TABLE query is waiting for a lock, why does Postgres block new SELECT reads?' },
               { depth: 'Follow-Up 2', question: 'And if you backfill all 80 million rows in one transaction, what breaks inside Postgres storage?' }
             ],
             rubricAnchors: { strong: ['Uses expand/batched backfill/CHECK NOT VALID + VALIDATE CONSTRAINT + lock_timeout, explains lock queue blocking and MVCC dead-tuple bloat/WAL spikes.'], mixed: ['Knows batched backfill but misses lock queue or NOT VALID.'], concern: ['Runs single blocking ALTER TABLE NOT NULL rewrite.'] }
@@ -3867,10 +3870,10 @@
             id: 10, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
             title: 'Partitioning vs Read Replicas on Hot Data',
             competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'When Postgres hits 90% CPU with only 14 days hot, when would you pick partitioning over read replicas?',
+            candidatePrompt: 'When Postgres hits 90% CPU, and only 14 days of data are hot, when would you pick partitioning over read replicas?',
             candidateConstraints: ['Keep users seeing their own writes right away.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Wait, after a user updates their profile, how do you stop a lagging replica showing stale data?' },
+              { depth: 'Follow-Up 1', question: 'Wait, after a user updates a profile, how do you stop a read replica that is lagging from showing stale data?' },
               { depth: 'Follow-Up 2', question: 'And if you turn on PgBouncer transaction pooling, which session-level Postgres features silently break first?' }
             ],
             rubricAnchors: { strong: ['Separates working-set/index/VACUUM pressure from read concurrency, handles read-your-writes routing, names prepared statements/SET/advisory locks/temp tables in PgBouncer.'], mixed: ['Mentions replicas and pooling but misses replica lag or PgBouncer traps.'], concern: ['Suggests simply bumping max_connections to 5,000.'] }
@@ -3895,10 +3898,10 @@
             id: 12, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
             title: 'Why Fixed Chunking Fails on Pricing Tables',
             competencies: ['rag-grounding-retrieval', 'data-modeling-storage'],
-            candidatePrompt: 'When indexing 100-page PDFs with pricing tables, why does fixed-size chunking still fail with 50% overlap?',
+            candidatePrompt: 'When you index 100-page PDFs with pricing tables, why does fixed-size chunking still fail, even with 50% overlap?',
             candidateConstraints: ['Files change every hour, so re-indexing shouldn’t redo everything.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Got it — if one page in a 100-page PDF changes hourly, how do you skip re-embedding untouched chunks?' },
+              { depth: 'Follow-Up 1', question: 'Got it — if a page changes inside a 100-page PDF, how do you skip the chunks, that did not change?' },
               { depth: 'Follow-Up 2', question: 'Wait, when a small chunk matches a query without section headers, how do you recover lost table context?' }
             ],
             rubricAnchors: { strong: ['Identifies split row/header semantics, uses layout-aware parsing, content-hash incremental diffs, and parent-document/header metadata injection.'], mixed: ['Mentions overlap & metadata but struggles with tables or incremental updates.'], concern: ['Just increases chunk size or overlap blindly.'] }
@@ -3911,7 +3914,7 @@
             candidateConstraints: ['Must block before generation, not just ask the prompt to hide it.'],
             probes: [
               { depth: 'Follow-Up 1', question: 'Now push that further — what hurts HNSW vector recall, when a user can read only 0.5% of docs?' },
-              { depth: 'Follow-Up 2', question: 'And why can post-filtering vector results leak timing hints, or return zero rows for valid queries?' }
+              { depth: 'Follow-Up 2', question: 'And when a RAG service post-filters vector results, why can that service return zero rows, for valid queries?' }
             ],
             rubricAnchors: { strong: ['Decouples live group authz from static chunk embeddings, checks ACLs pre-generation, understands HNSW graph disconnection under selective filters and post-filter recall collapse.'], mixed: ['Stores ACLs in metadata but forgets instant revocation or filtered-ANN degradation.'], concern: ['Tells the LLM in the system prompt not to show restricted docs.'] }
           },
@@ -3923,7 +3926,7 @@
             candidateConstraints: ['Check quality automatically before shipping prompt or model updates.'],
             probes: [
               { depth: 'Follow-Up 1', question: 'Fair point — if an LLM judge grades those RAG answers, how do you catch position bias?' },
-              { depth: 'Follow-Up 2', question: 'And before shipping a new embedding model, which automated retrieval metric blocks silent recall drops?' }
+              { depth: 'Follow-Up 2', question: 'And before you ship a new embedding model, which automated retrieval metric blocks silent recall drops?' }
             ],
             rubricAnchors: { strong: ['Splits retrieval (Recall@k, MRR/NDCG) vs generation faithfulness, swaps judge order & calibrates on human golden sets.'], mixed: ['Mentions golden sets or LLM judge but blurs retrieval vs generation metrics.'], concern: ['Relies on ad-hoc manual spot checks only.'] }
           },
@@ -3931,10 +3934,10 @@
             id: 15, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
             title: 'Indirect Prompt Injection & Tenant Cache Leaks',
             competencies: ['ai-evals-guardrails', 'performance-profiling'],
-            candidatePrompt: 'If a customer ticket hides prompt-injection text in your index, how do you stop the agent calling write tools?',
+            candidatePrompt: 'If a customer ticket hides prompt-injection text inside your index, how do you stop the agent from calling write tools?',
             candidateConstraints: ['Keep citations working and token costs low.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Right, so when adding semantic caching to cut token costs, how do you stop cross-tenant data leaks?' },
+              { depth: 'Follow-Up 1', question: 'Right, so when you add semantic caching to cut token costs, how do you stop cross-tenant data leaks?' },
               { depth: 'Follow-Up 2', question: 'And why does a stronger system prompt alone fail, against indirect injection inside retrieved chunks?' }
             ],
             rubricAnchors: { strong: ['Enforces least-privilege tool gating/approval outside the LLM, scopes cache keys by tenant & ACL hash, treats retrieved text as untrusted data.'], mixed: ['Addresses cost or prompt injection partially, misses tenant-scoped cache isolation.'], concern: ['Assumes system-prompt wording alone blocks indirect injection.'] }
@@ -3948,7 +3951,7 @@
             candidatePrompt: 'Moving into Django, when would you pick prefetch_related over select_related, on invoices with 40 line items?',
             candidateConstraints: ['Invoice has 1 customer FK and up to 40 line items.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Wait, why does calling .filter() inside a loop break a relation that prefetch_related already loaded?' },
+              { depth: 'Follow-Up 1', question: 'Wait, when your code calls .filter() inside a loop, why does Django reload the relation that prefetch_related already loaded?' },
               { depth: 'Follow-Up 2', question: 'And how can you stop a new pull request from slipping N+1 queries into live production?' }
             ],
             rubricAnchors: { strong: ['Avoids cartesian row explosion with prefetch_related on reverse-FK, knows Prefetch(to_attr=...) traps, adds assertNumQueries CI guardrails.'], mixed: ['Knows basic ORM prefetching but misses filtered-prefetch invalidation.'], concern: ['Cannot distinguish FK vs reverse-FK fetching.'] }
@@ -3969,10 +3972,10 @@
             id: 18, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 8,
             title: 'Atomic Transaction & Celery Missing-Row Race',
             competencies: ['consistency-resilience', 'concurrency-async'],
-            candidatePrompt: 'A Django view starts a Celery task inside transaction.atomic(), and the worker sees no Order — why?',
+            candidatePrompt: 'If a Django view starts a Celery task inside transaction.atomic(), why does the Celery worker see no Order?',
             candidateConstraints: ['Make sure tasks aren’t lost if Redis blips right after commit.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Got it — after switching to transaction.on_commit(), what happens if Redis drops right after Postgres commits?' },
+              { depth: 'Follow-Up 1', question: 'Got it — after you switch to transaction.on_commit(), what happens if Redis drops right after Postgres commits?' },
               { depth: 'Follow-Up 2', question: 'Now push that further — if Celery delivers that payment task twice, how does your worker stay safe?' }
             ],
             rubricAnchors: { strong: ['Spots uncommitted read race, pairs on_commit with transactional outbox and DB-backed idempotency keys.'], mixed: ['Uses on_commit but misses broker blip durability or idempotency.'], concern: ['Suggests time.sleep() inside Celery worker.'] }
@@ -3997,7 +4000,7 @@
             candidateConstraints: ['Aim for fast, parallel, flake-free CI feedback.'],
             probes: [
               { depth: 'Follow-Up 1', question: 'Right, so why does Django’s TestCase rollback silently hide a broken transaction.on_commit() callback?' },
-              { depth: 'Follow-Up 2', question: 'And when running Django tests in parallel with pytest-xdist, what shared state causes random flakes?' }
+              { depth: 'Follow-Up 2', question: 'And when you run Django tests in parallel with pytest-xdist, what shared state causes random flakes?' }
             ],
             rubricAnchors: { strong: ['Uses setUpTestData/light factories/fast password hashers, knows captureOnCommitCallbacks/TransactionTestCase, isolates Redis/media/sequences across xdist workers.'], mixed: ['Speeds up fixtures/factories but misses on_commit testing or shared xdist state.'], concern: ['Disables migrations or skips DB tests in CI.'] }
           }
@@ -4556,25 +4559,10 @@
       if (!p) return false;
       return hashSaltedDigest(p, 'iv-gate-pw-v2') === GATE_EXPECTED_DIGEST;
     }
-    function readUnlockCookie() {
-      try {
-        const hit = (document.cookie || '').split(';').map(s => s.trim()).find(s => s.startsWith(`${STORAGE_KEY_PORTAL_UNLOCK}=`));
-        return hit ? hit.slice(STORAGE_KEY_PORTAL_UNLOCK.length + 1) : '';
-      } catch { return ''; }
-    }
-    function writeUnlockCookie(on) {
-      try {
-        if (location.protocol === 'http:' || location.protocol === 'https:') {
-          document.cookie = on
-            ? `${STORAGE_KEY_PORTAL_UNLOCK}=${SHARED_PORTAL_UNLOCK_TOKEN}; Max-Age=315360000; Path=/; SameSite=Lax`
-            : `${STORAGE_KEY_PORTAL_UNLOCK}=; Max-Age=0; Path=/; SameSite=Lax`;
-        }
-      } catch { /* ignore */ }
-    }
     function isSessionAuthenticated() {
       if (safeStorageGet(STORAGE_KEY_PORTAL_UNLOCK, '') === SHARED_PORTAL_UNLOCK_TOKEN) return true;
-      const stored = safeStorageGet(STORAGE_KEY_AUTH_SESSION, '') || safeSessionGet(STORAGE_KEY_AUTH_SESSION, '');
-      if (stored === GATE_SESSION_TOKEN || stored === LEGACY_GATE_SESSION_TOKEN || readUnlockCookie() === SHARED_PORTAL_UNLOCK_TOKEN) {
+      const stored = safeStorageGet(STORAGE_KEY_AUTH_SESSION, '');
+      if (stored === GATE_SESSION_TOKEN || stored === LEGACY_GATE_SESSION_TOKEN) {
         safeStorageSet(STORAGE_KEY_PORTAL_UNLOCK, SHARED_PORTAL_UNLOCK_TOKEN);
         safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
         return true;
@@ -4585,13 +4573,10 @@
       if (on) {
         safeStorageSet(STORAGE_KEY_PORTAL_UNLOCK, SHARED_PORTAL_UNLOCK_TOKEN);
         safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
-        safeSessionSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
-        writeUnlockCookie(true);
       } else {
         safeStorageRemove(STORAGE_KEY_PORTAL_UNLOCK);
         safeStorageRemove(STORAGE_KEY_AUTH_SESSION);
         safeSessionRemove(STORAGE_KEY_AUTH_SESSION);
-        writeUnlockCookie(false);
       }
     }
 
@@ -5684,11 +5669,16 @@
         `     * BAD (plain textbook A vs B): "What is the difference between window functions and GROUP BY?"`,
         `     * GOOD (scenario decision): "In analytics SQL, when would you pick a window function, over GROUP BY, on a 50-million-row orders table?"`,
         `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order from Q1–Q2 conceptual decision / core-behavior scenarios ("When would you pick A over B, under X constraint?") -> Q3–Q5+ real-world production scenarios ("Suppose X slows down or fails — how do you stop Y from breaking?"), all strictly at ${diffObj.label} difficulty.`,
-        `   - EVERY COLORED PAUSE CHUNK = ONE COMPLETE TRANSITIONAL PHRASE (3–5 WORDS, MAX 6 — MANDATORY): The UI renders each pause-separated phrase in its own color block! Place spaced commas (", " — ALWAYS one space after every comma, NEVER "claim,at") or " — " ONLY at true clause/transition boundaries so EVERY colored chunk makes complete sense on its own and transitions smoothly into the next chunk. NEVER write phrasing that forces a break inside a noun phrase (NEVER split "one blocking | call" or "thousands | of threads" or a verb from its direct object)!`,
-        `   - REUSE SUBJECT & OBJECT EXPLICITLY ACROSS CLAUSES & FOLLOW-UPS — ZERO CONFUSION (MANDATORY): Explicitly name AND repeat/reuse the exact subject (who/what acts: e.g., "the Python service", "one blocking call", "a retry worker", "the agent") and the exact object (what is acted on: e.g., "the same asyncio event loop", "other user requests", "thousands of OS threads", "the same payment row") across phrases and follow-ups wherever a pronoun or shortened noun ("it", "that", "that loop", "those calls") could leave any confusion! NEVER glue words into invented compounds (NEVER "toolruns", "jobretries", "cachewrites").`,
-        `     * BAD (shortened vague reference "that loop", lacks transitional commas): "Got it — why does one blocking call inside an asyncio task, stall other users on that loop?"`,
-        `     * GOOD (each chunk is a clean transition + reuses exact subject & object): "Got it — in Python asyncio, why does one blocking call, inside an asyncio task, stall other user requests, on the same asyncio event loop?"`,
-        `     * GOOD (Follow-Up 2 reusing exact subject & object): "And what happens to service memory, when a Python service spawns, thousands of threads, for slow network calls?"`,
+        `   - NATURAL SENSE-MAKING SENTENCE BREAKUP — NOT TOO SHORT, NOT TOO LONG (5–8 WORDS PER CHUNK — MANDATORY): The UI colors each pause-separated chunk. Keep each overall question concise (14–24 words total — never a long paragraph!), and place spaced commas (", " — always one space after every comma) or " — " ONLY at true sense-making clause boundaries so each colored chunk is a complete natural breath (~5–8 words, typically 2–4 smooth chunks per question). NEVER over-chop a sentence into tiny 2–3 word fragments (NEVER split subject from its verb, adjective from its noun, "thousands | of threads", or ", from calling write tools"!).`,
+        `   - REPEAT THE SUBJECT AS A SUBJECT + KEEP ALL HELPING VERBS & MAIN VERBS (EVERYDAY SPOKEN STYLE — MANDATORY): In BOTH main questions and follow-ups, NEVER refer back to the subject using an object pronoun or indirect stand-in (NEVER "it", "them", "that", or vague "one blocking call" / "one broken line" / bare gerund "calling .filter()"). Repeat the REAL SUBJECT again as a subject ("that asyncio task", "your generator", "your Python service", "that read replica", "the Celery worker", "your code", "you"), AND repeat all necessary helping verbs ("is", "are", "does", "do", "did", "can", "will", "would", "has", "have", "was", "were") and full main verbs as-is — just like clear, natural everyday speech!`,
+        `     * BAD (too choppy, indirect "one", vague pronoun): "Got it — why does one blocking call, inside an asyncio task, stall other users on that loop?"`,
+        `     * GOOD (balanced sense-making chunks, subject repeated as subject + full helping verbs): "Got it — when an asyncio task runs a blocking call, why does that asyncio task stall other users on that event loop?"`,
+        `     * BAD (over-chopped commas + pronoun "it"): "Wait, if a log line is broken, and your generator reads it, how do you skip it?"`,
+        `     * GOOD (subject & helping verbs repeated naturally, clean breakup): "Wait, if a log line is broken when your generator reads that log line, how does your generator skip that line safely?"`,
+        `     * BAD (gerund subject + extra choppy commas): "Wait, why does calling .filter(), inside a loop, break a relation?"`,
+        `     * GOOD (real subject + full helping verbs + smooth clause break): "Wait, when your code calls .filter() inside a loop, why does Django reload the relation that prefetch_related already loaded?"`,
+        `     * BAD (dropped helping verb & preposition): "Wait, after a user updates their profile, how do you stop a lagging replica showing stale data?"`,
+        `     * GOOD (full helping verb "is" + preposition "from", smooth break): "Wait, after a user updates a profile, how do you stop a read replica that is lagging from showing stale data?"`,
         `   - SIMPLEST EVERYDAY ENGLISH + EXACT TECHNICAL TERMS (MANDATORY): Use the SIMPLEST everyday English vocabulary for all normal words ("stop", "fix", "check", "pick", "load", "split", "slow down", "make sure", "break", "change" — NEVER fancy words like "mitigate", "remediate", "leverage", "degrade", "ensure", "guarantee", "ingest", "facilitate", "elucidate"). Keep EXACT real technical terms unchanged (e.g., GIL, asyncio, B-tree, OFFSET, SELECT FOR UPDATE, transaction.atomic(), select_related, MCP, A2A, RAG, BM25, ACL, OOM, deadlock, idempotency, Pydantic, Celery).`,
         `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in ".".`,
         `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions — e.g., "Let’s start with...", "Moving into SQL, ...", "Now suppose...", "Imagine...", "Next up, ...", "Turning to...", "Switching over to...", "Sticking with...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
@@ -5697,8 +5687,8 @@
         `   - Keep technical depth of BOTH Unverified Claims / Resume questions AND EVERY JD category strictly at the selected ${diffObj.label} level (${diffObj.tip}) — do NOT artificially inflate difficulty above ${diffObj.label} (e.g., Easy stays genuinely foundational & accessible, Medium stays standard practical production, Hard stays deep scale/concurrency, Expert stays bar-raiser architecture).`,
         `   - Include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
         isDeep
-          ? `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, REUSING SUBJECT & OBJECT, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, sense-making follow-ups (12–25 words each, ONE single ask per follow-up, BOTH ending with "?") calibrated to ${diffObj.label} difficulty (do NOT jump above ${diffObj.label}) in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Use varied transitional bridges ("Got it — ...", "Makes sense — ...", "And if...", "Now building on that — ...", "Wait, why does...", "Right, so ...") — NEVER repeating "Okay,"! Put spaced commas (", ") ONLY at clean transition boundaries so every colored chunk reads smoothly, explicitly REUSE the core question's subject & object so there is zero confusion, and include ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
-          : `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, REUSING SUBJECT & OBJECT, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short follow-ups (12–24 words each, ONE single ask each, BOTH ending with "?") calibrated strictly to ${diffObj.label} in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Use varied bridges ("Got it — ...", "Makes sense — ...", "And what if...", "Wait, why does..."), spaced commas (", ") at clean transitions, and explicitly REUSE the subject & object to avoid any confusion, with ZERO answers, solutions, or hints.`,
+          ? `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, NATURAL SUBJECT-REPEATING SPEECH, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, sense-making follow-ups (14–25 words each, ONE single ask per follow-up, BOTH ending with "?") calibrated strictly to ${diffObj.label} difficulty in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Keep the sentence short and breakup natural (~5–8 word sense-making chunks, NOT tiny choppy 2–3 word pieces!). Never refer to the subject as an object ("it"/"one") — repeat the real subject as a subject again and repeat required helping verbs & main verbs naturally as in everyday spoken English, keeping normal words simple and technical terms exact. Use varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Wait, when...", "Right, so ...") — NEVER repeating "Okay," — with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
+          : `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, NATURAL SUBJECT-REPEATING SPEECH, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short follow-ups (14–24 words each, ONE single ask each, BOTH ending with "?") calibrated strictly to ${diffObj.label} in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Use natural sense-making breakup (~5–8 word chunks, never overly tiny), repeat the real subject as a subject with all required helping verbs & main verbs (no indirect "it"/"one" stand-ins), simple everyday English + exact technical terms, varied bridges, and ZERO answers or hints.`,
         `5. Output ONLY one valid \`\`\`json\`\`\` block matching schemaVersion "2.1" with keys: schemaVersion, title, subtitle, interviewProfile (include role, seniorityLevel, difficultyLevel, interviewFormat, durationMins, rubricScale, techStack, selectedCompetencies, levelExpectationSummary), categories [{id, label, color}], suggestedClaimsToProbe [], openingWarmup {minutes, script, icebreakerPrompt, interviewerCue}, questions [{id, stageType:"core", categoryId, categoryLabel, resumeClaimTag?, title, minutes, competencies[], candidatePrompt, generalizedPrompt?, candidateConstraints[], probes:[{depth, question}], rubricAnchors:{strong[], mixed[], concern[]}}], candidateQa {minutes, guidance, sampleTopics[]}, wrapUp {minutes, closingScript, calibrationChecklist[]}.`
       ].filter(Boolean).join('\n');
     }
@@ -6793,9 +6783,11 @@
       const transitiveBeforeThat = new Set([
         'change', 'changes', 'changed', 'fix', 'fixes', 'fixed', 'use', 'uses', 'used', 'using',
         'pick', 'picked', 'make', 'makes', 'made', 'do', 'does', 'did', 'add', 'adds', 'added',
-        'update', 'handle', 'prevent', 'solve', 'index', 'run', 'build', 'built', 'see', 'get',
-        'send', 'read', 'write', 'recall', 'remember', 'explain', 'say', 'says', 'said', 'think',
-        'know', 'check', 'measure', 'test', 'swapped', 'swap', 'drop', 'avoid', 'keep', 'scale', 'refactor', 'stop', 'load'
+        'update', 'updates', 'handle', 'handles', 'prevent', 'prevents', 'solve', 'index', 'run', 'runs', 'build', 'built', 'see', 'sees', 'get', 'gets',
+        'send', 'sends', 'read', 'reads', 'write', 'writes', 'recall', 'remember', 'explain', 'say', 'says', 'said', 'think',
+        'know', 'check', 'checks', 'measure', 'test', 'swapped', 'swap', 'drop', 'drops', 'avoid', 'avoids', 'keep', 'keeps', 'scale', 'refactor', 'stop', 'stops', 'load', 'loads',
+        'skip', 'skips', 'catch', 'catches', 'reload', 'reloads', 'wrap', 'wraps', 'cancel', 'cancels', 'stall', 'stalls', 'block', 'blocks',
+        'swallow', 'swallows', 'swallowing', 'return', 'returns', 'edit', 'edits', 'start', 'starts', 'deliver', 'delivers', 'fetch', 'fetches', 'show', 'shows', 'hold', 'holds', 'call', 'calls', 'find', 'finds', 'hit', 'hits', 'break', 'breaks'
       ]);
       const stickToNextStarter = new Set(['even', 'right', 'just', 'only', 'especially']);
       // Disambiguation tables for adverbial "once" ("one time" / frequency) vs subordinating conjunction "once" ("as soon as [subject] [verb]")
@@ -7003,26 +6995,37 @@
       const isParticipleModifier = w => w.length >= 5 && (w.endsWith('ing') || w.endsWith('ed')) && !new Set(['thing', 'string', 'spring', 'during', 'speed', 'need', 'feed', 'seed', 'red', 'bed', 'led', 'fed', 'wed', 'used', 'based']).has(w);
       const isTightOfSplit = (nextW) => nextW === 'of';
 
+      // Predicative adjectives that MUST stay glued to a following noun ("broken line", "blocking call", "stale data")
+      // but CAN naturally end a clause right before a conjunction/preposition ("is broken · when...", "stays flat · in top")
+      const predicativeAdjs = new Set([
+        'new', 'old', 'big', 'small', 'large', 'high', 'low', 'slow', 'fast', 'real', 'heavy', 'plain', 'raw', 'busy', 'hot', 'long', 'short',
+        'messy', 'bad', 'good', 'best', 'worst', 'simple', 'simpler', 'stale', 'partial', 'restricted', 'hidden', 'concurrent', 'parallel', 'shared',
+        'atomic', 'idempotent', 'distributed', 'async', 'sync', 'blocking', 'non-blocking', 'naive', 'broken', 'lagging', 'waiting', 'flaky',
+        'idle', 'active', 'live', 'open', 'uncommitted', 'untrusted', 'unknown', 'popular', 'early', 'risky', 'subtle', 'noisy', 'dense',
+        'valid', 'invalid', 'full', 'deep', 'strict', 'safe', 'unsafe', 'fresh', 'blank', 'empty', 'missing', 'bounded', 'unbounded', 'flat', 'wrong'
+      ]);
+
       const normWord = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z0-9'-]+|[^a-z0-9'.-]+$/g, '');
 
       function splitClause(text) {
         const words = text.split(' ').filter(Boolean);
-        if (words.length <= 5) return [text];
+        // Keep complete <= 7-word clauses whole so colored chunks never feel choppy or overly small
+        if (words.length <= 7) return [text];
 
         const insideQuoteBefore = computeSpanStates(words.join(' '), words).before;
 
-        const ideal = Math.min(4.5, words.length / Math.ceil(words.length / 4.5));
+        const ideal = Math.min(6.5, words.length / Math.ceil(words.length / 6.5));
 
-        // Priority 1: Mid-clause comma (>= 2 words each side; keeps 1-word "Okay," attached)
+        // Priority 1: Mid-clause comma (>= 3 words each side; avoids chopping tiny 1–2 word fragments)
         let bestComma = -1;
         let bestCommaScore = -Infinity;
-        for (let i = 1; i < words.length - 2; i++) {
+        for (let i = 2; i < words.length - 3; i++) {
           if (insideQuoteBefore[i + 1]) continue;
           if (/,$/.test(words[i])) {
             const leftLen = i + 1;
             const rightLen = words.length - leftLen;
-            if (leftLen < 2 || rightLen < 2) continue;
-            const sc = 110 - Math.abs(leftLen - ideal) * 6;
+            if (leftLen < 3 || rightLen < 3) continue;
+            const sc = 110 - Math.abs(leftLen - ideal) * 5;
             if (sc > bestCommaScore) { bestCommaScore = sc; bestComma = i; }
           }
         }
@@ -7033,7 +7036,7 @@
           ];
         }
 
-        const allowStrictSix = words.length === 6;
+        const allowStrictEight = words.length <= 8;
 
         const isSubordAt = (idx) => {
           if (idx < 0 || idx >= words.length) return false;
@@ -7058,11 +7061,11 @@
           return false;
         };
 
-        // Priority 2: Best sense-making natural breath split (target 3–5 words, max 6 words)
+        // Priority 2: Best sense-making natural breath split (target 5–8 words; never over-chop into tiny fragments)
         let bestIdx = -1;
         let bestScore = -Infinity;
 
-        for (let i = 2; i <= words.length - 2; i++) {
+        for (let i = 3; i <= words.length - 2; i++) {
           if (insideQuoteBefore[i]) continue;
           const prevW = normWord(words[i - 1]);
           const nextW = normWord(words[i]);
@@ -7070,7 +7073,6 @@
           const leftLen = i;
           const rightLen = words.length - i;
 
-          if (strictBadEndings.has(prevW)) continue;
           if (isTightOfSplit(nextW)) continue;
           if (isPhrasalSplit(prevW, nextW)) continue;
           if ((prevW === 'before' || prevW === 'after' || prevW === 'since') && !coordStarters.has(nextW)) continue;
@@ -7079,14 +7081,14 @@
           const nextIsStickLink = stickToNextStarter.has(nextW) && (isSubordAt(i + 1) || coordStarters.has(nextNextW));
           const nextIsClauseLink = nextIsSubord || coordStarters.has(nextW) || nextIsStickLink;
           const nextIsRelOrWh = relativeStarters.has(nextW) || whStarters.has(nextW);
+          if (strictBadEndings.has(prevW) && !(predicativeAdjs.has(prevW) && (nextIsClauseLink || prepStarters.has(nextW)))) continue;
           if (isParticipleModifier(prevW) && !nextIsClauseLink && !prepStarters.has(nextW) && !nextIsRelOrWh) continue;
           const prevPrevW = i >= 2 ? normWord(words[i - 2]) : '';
           const isSingularSubjVerb = singularDets.has(prevPrevW) && /s$/.test(nextW) && !/(?:ss|us|is)$/.test(nextW);
           if (verbEndOnlyBeforeLink.has(prevW) && !nextIsClauseLink && !nonParticlePreps.has(nextW)) continue;
           if (nounModifiers.has(prevW) && !isSingularSubjVerb && !neverNounHead.has(nextW) && !nextIsClauseLink && !nextIsRelOrWh && !prepStarters.has(nextW)) continue;
           if (clauseEndOk.has(prevW) && !nextIsClauseLink && !prepStarters.has(nextW) && !nextIsRelOrWh) continue;
-          if (leftLen < 3 && !nextIsClauseLink && !/,$/.test(words[i - 1]) && !(whStarters.has(nextW) && rightLen >= 3)) continue;
-          if (rightLen < 2) continue;
+          if (rightLen < 3 && !(words.length >= 9 && (nextIsClauseLink || (prepStarters.has(nextW) && words[words.length - 1].length >= 10)))) continue;
 
           let score = -1;
           if (nextIsStickLink) {
@@ -7099,41 +7101,37 @@
             score = 80;
           } else if (prepStarters.has(nextW) && !softBadEndings.has(prevW)) {
             score = 68;
-          } else if (whStarters.has(nextW) && !allowStrictSix && rightLen >= 3) {
+          } else if (whStarters.has(nextW) && !allowStrictEight && rightLen >= 3) {
             score = 64;
-          } else if (!allowStrictSix && (actionVerbs.has(nextW) || (nextW === 'times' && nextNextW === 'out') || ((nextW === 'slow' || nextW === 'slows') && nextNextW === 'down')) && !softBadEndings.has(prevW)) {
+          } else if (words.length >= 10 && (actionVerbs.has(nextW) || (nextW === 'times' && nextNextW === 'out') || ((nextW === 'slow' || nextW === 'slows') && nextNextW === 'down')) && !softBadEndings.has(prevW)) {
             score = 48;
-          } else if (!allowStrictSix && !softBadEndings.has(prevW) && words.length >= 7) {
+          } else if (words.length >= 11 && !softBadEndings.has(prevW)) {
             score = 22;
           }
 
           if (score < 0) continue;
           if (softBadEndings.has(prevW) && !whStarters.has(nextW) && !nextIsSubord) score -= 22;
-          if (allowStrictSix && score < 76) continue;
+          // On 8-word clauses, split ONLY at a genuine clause conjunction/relative link (otherwise keep whole)
+          if (allowStrictEight && score < 76) continue;
 
-          score -= Math.abs(leftLen - ideal) * 6;
-          if (leftLen >= 3 && leftLen <= 5) score += 16;
-          if (rightLen >= 3 && rightLen <= 5) score += 14;
-          if (leftLen > 6) score -= (leftLen - 6) * 24;
+          score -= Math.abs(leftLen - ideal) * 5;
+          if (leftLen >= 4 && leftLen <= 8) score += 16;
+          if (rightLen >= 3 && rightLen <= 8) score += 14;
+          if (leftLen > 9) score -= (leftLen - 9) * 24;
           if (score > bestScore) { bestScore = score; bestIdx = i; }
         }
 
-        if (bestIdx === -1 && words.length >= 7) {
+        if (bestIdx === -1 && words.length >= 10) {
           const isAdvOnceAt = idx => normWord(words[idx]) === 'once' && !isSubordAt(idx);
           const isSgSubjVerbAt = idx => idx >= 2 && singularDets.has(normWord(words[idx - 2])) && /s$/.test(normWord(words[idx])) && !/(?:ss|us|is)$/.test(normWord(words[idx]));
-          for (let i = 3; i <= Math.min(6, words.length - 2); i++) {
+          for (let i = 4; i <= Math.min(8, words.length - 3); i++) {
             if (insideQuoteBefore[i]) continue;
             const prevW = normWord(words[i - 1]);
             const nextW = normWord(words[i]);
             if (!strictBadEndings.has(prevW) && !isTightOfSplit(nextW) && !isParticipleModifier(prevW) && !verbEndOnlyBeforeLink.has(prevW) && (!nounModifiers.has(prevW) || isSgSubjVerbAt(i) || neverNounHead.has(nextW)) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
           }
-          if (bestIdx === -1 && !insideQuoteBefore[2]) {
-            const prevW = normWord(words[1]);
-            const nextW = normWord(words[2]);
-            if (!strictBadEndings.has(prevW) && !isTightOfSplit(nextW) && !isParticipleModifier(prevW) && !verbEndOnlyBeforeLink.has(prevW) && !nounModifiers.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(2)) { bestIdx = 2; }
-          }
           if (bestIdx === -1) {
-            for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
+            for (let i = Math.min(7, words.length - 3); i >= 3; i--) {
               if (insideQuoteBefore[i]) continue;
               const prevW = normWord(words[i - 1]);
               const nextW = normWord(words[i]);
@@ -7141,14 +7139,14 @@
             }
           }
           if (bestIdx === -1) {
-            for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
+            for (let i = Math.min(7, words.length - 2); i >= 3; i--) {
               if (insideQuoteBefore[i]) continue;
               const prevW = normWord(words[i - 1]);
               if (!strictBadEndings.has(prevW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
             }
           }
           if (bestIdx === -1) {
-            for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
+            for (let i = Math.min(7, words.length - 2); i >= 3; i--) {
               if (!insideQuoteBefore[i]) { bestIdx = i; break; }
             }
           }

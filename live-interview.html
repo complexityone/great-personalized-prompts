@@ -2069,17 +2069,22 @@
 
     /* Human-Speed Inline Color-Phrased Read & Pause Typography */
     .spoken-question-flow {
-      margin: 4px 0 2px;
-      font-size: 1.2rem;
-      line-height: 2.18;
+      margin: 2px 0 0;
+      font-size: 1.12rem;
+      line-height: 1.78;
       font-weight: 500;
-      max-width: 68ch;
+      max-width: 100%;
       letter-spacing: -0.005em;
+    }
+    .spoken-question-flow.is-followup {
+      font-size: 0.96rem;
+      line-height: 1.66;
+      margin: 0;
     }
     .spoken-chunk {
       display: inline;
-      padding: 3px 8px;
-      border-radius: 7px;
+      padding: 2px 6px;
+      border-radius: 5px;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
     }
@@ -2090,18 +2095,57 @@
     .spoken-chunk[data-chunk-color="teal"] { background: var(--beat-teal-bg); color: var(--beat-teal-ink); }
     .spoken-pause {
       display: inline-block;
-      margin: 0 7px;
+      margin: 0 1px 0 5px;
       color: var(--ink-muted);
       font-weight: 800;
-      font-size: 0.92em;
+      font-size: 0.9em;
       opacity: 0.62;
       user-select: none;
     }
     .spoken-pause.is-strong {
-      margin: 0 9px;
-      padding: 0 4px;
+      margin: 0 2px 0 6px;
+      padding: 0 1px;
       font-size: 0.85em;
       opacity: 0.78;
+    }
+    .stage-card.is-core-stage > .stage-body {
+      padding: 10px 14px;
+      gap: 8px;
+    }
+    .prompt-box.is-core-flat {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+      overflow: visible;
+    }
+    .prompt-box.is-core-flat .prompt-bar {
+      padding: 0 0 6px;
+      margin-bottom: 4px;
+      background: transparent;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 6px;
+    }
+    .core-followup-list {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .core-followup-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .stage-card.is-core-stage .stage-foot {
+      padding-top: 7px;
+      gap: 8px;
     }
     .live-collapse-drawer {
       border: 1px solid var(--border-subtle);
@@ -3691,7 +3735,7 @@
         interviewFormat: 'coding',
         durationMins: 90,
         title: 'Unverified Claims, Python, SQL, RAG & Django Interview',
-        subtitle: '90-minute live bank with 5 short spoken questions per category (25 total) — includes unverified resume claim probes with 1-click Generalized Fallbacks.',
+        subtitle: '90-minute live bank with 5 short, harder 1-by-1 scenario questions per category (25 total, 2 follow-ups each) — includes unverified resume claim probes with 1-click Generalized Fallbacks.',
         competencies: ['concurrency-async', 'code-clarity-modularity', 'data-modeling-storage', 'performance-profiling', 'rag-grounding-retrieval', 'ai-evals-guardrails', 'consistency-resilience', 'rollout-cicd-safety'],
         categories: [
           { id: 'unverified-claims', label: 'Unverified Claims', color: 'rose' },
@@ -3707,305 +3751,330 @@
           interviewerCue: 'Start in Unverified Claims or click any category pill live. Toggle "Generalized" if the candidate forgets old details.'
         },
         questions: [
-          // ── UNVERIFIED CLAIMS (5 Conversational Spoken Questions + Generalized Fallbacks) ──
+          // ── UNVERIFIED CLAIMS (5 Hard 1-by-1 Scenario Questions + 2 Follow-Ups Each) ──
           {
             id: 101, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 8,
             resumeClaimTag: 'Unverified Claim · Ownership',
-            title: 'Unverified Claim: Solo Ownership & Architecture',
+            title: 'Unverified Claim: Solo Ownership & Risky Boundary',
             competencies: ['code-clarity-modularity', 'consistency-resilience'],
-            candidatePrompt: 'Let’s start with the biggest project on your resume — can you walk me through how it works and which parts you built yourself?',
-            generalizedPrompt: 'No worries — in general, if you built a new backend API from scratch today, what core modules would you build first?',
+            candidatePrompt: 'Let’s start with your main resume project, which risky module did you personally build, that could break live users?',
+            generalizedPrompt: 'No worries — when you start a new backend API, which risky boundary do you lock down first?',
             candidateConstraints: ['Separate what you personally built from what the wider team shipped.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Makes sense — if we had to rewrite the riskiest module in your main resume project tomorrow, which piece is hardest to change safely?' }
+              { depth: 'Follow-Up 1', question: 'Got it — if a teammate edits your main service module tomorrow, which hidden contract breaks first?' },
+              { depth: 'Follow-Up 2', question: 'Now push that further — which subtle bug in your own module escaped code review, and hit production?' }
             ],
-            rubricAnchors: { strong: ['Crisp mental model, clear personal ownership, explains real data flow cleanly.'], mixed: ['High-level team summary; fuzzy on low-level implementation details.'], concern: ['Cannot explain internals of the project they claimed to lead.'] }
+            rubricAnchors: { strong: ['Crisp mental model, clear personal ownership, names concrete failure boundaries and hidden invariants.'], mixed: ['High-level team summary; fuzzy on low-level implementation details.'], concern: ['Cannot explain internals of the project they claimed to lead.'] }
           },
           {
             id: 102, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
             resumeClaimTag: 'Unverified Claim · Tech Stack',
-            title: 'Unverified Claim: Why You Picked Your Tech Stack',
+            title: 'Unverified Claim: Heavy Stack vs Simple Monolith',
             competencies: ['data-modeling-storage', 'consistency-resilience'],
-            candidatePrompt: 'So on your resume you listed several heavy frameworks and databases — why did you pick them instead of a simpler stack?',
-            generalizedPrompt: 'That’s totally fine — broadly speaking, how do you choose between a simple monolith with Postgres versus microservices with NoSQL?',
+            candidatePrompt: 'Looking at your resume stack, when would a simpler Postgres monolith fail, forcing you to pick heavy frameworks?',
+            generalizedPrompt: 'That’s totally fine — when would you pick microservices over a Postgres monolith, under real team load?',
             candidateConstraints: ['Probe real trade-offs, not textbook definitions.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Got it — where did your chosen database or framework actually slow the team down in production?' }
+              { depth: 'Follow-Up 1', question: 'Makes sense — where did your chosen database or framework slow down your team, during live traffic?' },
+              { depth: 'Follow-Up 2', question: 'Wait, if your service traffic stayed flat, which heavy tool on your resume would you remove first?' }
             ],
             rubricAnchors: { strong: ['Articulates real workload-driven trade-offs and concrete pain points experienced firsthand.'], mixed: ['Cites generic pros without tying them to the project workload.'], concern: ['Picked buzzwords without understanding alternatives or downsides.'] }
           },
           {
             id: 103, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 8,
             resumeClaimTag: 'Unverified Claim · Prod Incident',
-            title: 'Unverified Claim: Hardest Production Bug Fixed',
+            title: 'Unverified Claim: Hardest Production Outage Signal',
             competencies: ['performance-profiling', 'consistency-resilience'],
-            candidatePrompt: 'Next up, tell me about the worst production bug or outage on your resume — how did you prove the real root cause?',
-            generalizedPrompt: 'No problem at all — suppose an API suddenly jumps from 150ms to 6 seconds right after a release, what do you check in the first 10 minutes?',
+            candidatePrompt: 'Next up, during the worst outage on your resume, which exact metric proved your first guess wrong?',
+            generalizedPrompt: 'No problem — if an API jumps from 150ms to 6 seconds after deploy, what proves the culprit first?',
             candidateConstraints: ['Ask for exact logs, metrics, or debugging steps used.'],
             probes: [
-              { depth: 'Follow-Up', question: 'And after your production outage was fixed, what automated test or alert did you add so the same bug could not return?' }
+              { depth: 'Follow-Up 1', question: 'Right, so while your live API was failing, how did you stop bad requests from spreading?' },
+              { depth: 'Follow-Up 2', question: 'And after you fixed that production outage, which automated guardrail stopped the same failure from returning?' }
             ],
-            rubricAnchors: { strong: ['Clear debugging story with real signals, root cause, mitigation, and lasting prevention.'], mixed: ['Fixed the symptom with trial-and-error; light on prevention.'], concern: ['Claims no real bugs ever occurred or cannot recall how it was diagnosed.'] }
+            rubricAnchors: { strong: ['Clear debugging story with disproven hypotheses, blast-radius containment, and lasting prevention.'], mixed: ['Fixed the symptom with trial-and-error; light on prevention.'], concern: ['Claims no real bugs ever occurred or cannot recall how it was diagnosed.'] }
           },
           {
             id: 104, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
             resumeClaimTag: 'Unverified Claim · Metrics & Scale',
-            title: 'Unverified Claim: Proving Claimed Speed or Scale Gains',
+            title: 'Unverified Claim: Isolating Claimed Speed Gains',
             competencies: ['performance-profiling', 'data-modeling-storage'],
-            candidatePrompt: 'On your resume you mentioned a big speed or scale win — how did you measure the before and after numbers?',
-            generalizedPrompt: 'No worries — if an API takes 2 seconds today and we want it under 500ms, how do you measure a baseline and find the slowest piece?',
+            candidatePrompt: 'On your resume speed claim, how did you isolate your code change from caching, when measuring gains?',
+            generalizedPrompt: 'No worries — before tuning a 2-second API, how do you stop noisy cache hits from faking gains?',
             candidateConstraints: ['Check whether numbers are real measured benchmarks or rough guesses.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Now push that further — if user traffic on your production service jumped 10 times tomorrow, which exact bottleneck breaks first?' }
+              { depth: 'Follow-Up 1', question: 'Interesting — if live traffic on your tuned service jumps 10 times tomorrow, which resource fills up first?' },
+              { depth: 'Follow-Up 2', question: 'Wait, what happened to p99 latency on your service, when your change improved average speed?' }
             ],
-            rubricAnchors: { strong: ['Explains concrete measurement method, isolates top bottleneck, identifies next 10× limit clearly.'], mixed: ['Roughly remembers the change but vague on baseline measurement.'], concern: ['Metric was guessed or owned by someone else with no technical grounding.'] }
+            rubricAnchors: { strong: ['Explains controlled baseline measurement, isolates tail latency, identifies next 10x limit clearly.'], mixed: ['Roughly remembers the change but vague on baseline measurement.'], concern: ['Metric was guessed or owned by someone else with no technical grounding.'] }
           },
           {
             id: 105, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
             resumeClaimTag: 'Unverified Claim · Trade-off Depth',
-            title: 'Unverified Claim: What Shortcut Would You Rebuild',
+            title: 'Unverified Claim: Shortcut Under Multi-Region Load',
             competencies: ['rollout-cicd-safety', 'code-clarity-modularity'],
-            candidatePrompt: 'Looking back at your main resume project today, what is one design shortcut you would rebuild from scratch?',
-            generalizedPrompt: 'All good — when you take over a messy codebase with few tests, how do you pick what to clean up first without stopping new features?',
+            candidatePrompt: 'Looking back at your biggest resume system, which early shortcut would break first, under multi-region writes?',
+            generalizedPrompt: 'All good — in a messy codebase with few tests, which live shortcut do you fix before shipping features?',
             candidateConstraints: ['Probe self-awareness and technical judgment over defensiveness.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Right, so how would you roll out a major architecture refactor to live users without causing downtime or breaking API clients?' }
+              { depth: 'Follow-Up 1', question: 'Fair point — how would you ship a breaking schema refactor, without forcing downtime on old API clients?' },
+              { depth: 'Follow-Up 2', question: 'And if the new refactor fails halfway through rollout, how do you roll back without losing writes?' }
             ],
-            rubricAnchors: { strong: ['Candidly critiques own design with clear technical reasoning and pragmatic migration path.'], mixed: ['Gives mild surface tweak without deeper architectural lesson.'], concern: ['Defensive or claims nothing needed improvement.'] }
+            rubricAnchors: { strong: ['Candidly critiques own design with concrete failure mode and safe rollback/migration path.'], mixed: ['Gives mild surface tweak without deeper architectural lesson.'], concern: ['Defensive or claims nothing needed improvement.'] }
           },
 
-          // ── PYTHON (5 Conversational Spoken Questions) ──
+          // ── PYTHON (5 Hard 1-by-1 Decision & Scenario Questions + 2 Follow-Ups Each) ──
           {
             id: 1, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 8,
             resumeClaimTag: 'Resume Ref · Async / Scale',
-            title: 'Python GIL, Asyncio vs Threads & Worker Limits',
+            title: 'Python Threads vs Asyncio Under Slow I/O',
             competencies: ['concurrency-async', 'edge-case-rigor'],
-            candidatePrompt: 'Moving into Python — you listed concurrency on your resume, so can you explain what the GIL is and when you’d pick asyncio versus threads or processes?',
-            generalizedPrompt: 'No worries — in general, if a Python worker calls 2,000 slow APIs every minute, how do you pick between asyncio, threads, and processes?',
+            candidatePrompt: 'Moving into Python, when would you pick threads over asyncio, inside a service calling 2,000 slow APIs?',
+            generalizedPrompt: 'No worries — when calling 2,000 slow APIs per minute in Python, when do threads beat asyncio?',
             candidateConstraints: ['Keep outbound concurrent sockets capped and memory flat.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Got it — what breaks if a teammate puts heavy CPU work right inside an async function, and how do you fix it?' }
+              { depth: 'Follow-Up 1', question: 'Got it — if a teammate puts heavy JSON parsing inside an async handler, what happens to other requests?' },
+              { depth: 'Follow-Up 2', question: 'Now push that further — how do you cap open sockets in asyncio, so burst traffic stops exhausting memory?' }
             ],
-            rubricAnchors: { strong: ['Contrasts GIL impact on I/O vs CPU, bounds concurrency & timeouts cleanly, isolates CPU work.'], mixed: ['Uses asyncio but overlooks connector caps or event-loop starvation.'], concern: ['Confuses threads/processes under GIL or spawns unbounded tasks.'] }
+            rubricAnchors: { strong: ['Contrasts GIL release during blocking I/O, sync C-library constraints, event-loop starvation, and bounded semaphores/connectors.'], mixed: ['Uses asyncio but overlooks blocking libraries or connector caps.'], concern: ['Confuses threads/processes under GIL or spawns unbounded tasks.'] }
           },
           {
             id: 2, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 8,
-            title: 'Generators, Large Files & Memory Safety',
+            title: 'Generator Streaming on 8 GB Log Files',
             competencies: ['code-clarity-modularity', 'performance-profiling'],
-            candidatePrompt: 'Sticking with Python, can you explain what generators are and how you’d use them to read an 8 GB log file without running out of memory?',
+            candidatePrompt: 'Sticking with Python, how would a generator pipeline stop an 8 GB log parser from crashing RAM?',
             candidateConstraints: ['Handle bad lines safely without loading the whole file in RAM.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Makes sense — and how would you also drop duplicate event IDs from the last 10 minutes without letting memory grow forever?' }
+              { depth: 'Follow-Up 1', question: 'Makes sense — how do you drop duplicate event IDs from the last 10 minutes, using bounded RAM?' },
+              { depth: 'Follow-Up 2', question: 'Wait, if one broken line crashes your Python generator midway, how do you skip bad rows safely?' }
             ],
-            rubricAnchors: { strong: ['Builds lazy composable generators, bounded sliding-window dedup, pure iterable seams for tests.'], mixed: ['Uses generators for reading but leaves dedup set unbounded.'], concern: ['Loads entire file into memory.'] }
+            rubricAnchors: { strong: ['Builds lazy composable generators, bounded sliding-window dedup (deque + set/TTL), per-row error isolation.'], mixed: ['Uses generators for reading but leaves dedup set unbounded.'], concern: ['Loads entire file into memory.'] }
           },
           {
             id: 3, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 7,
-            title: 'Python Decorators & Safe Retry Wrappers',
+            title: 'Retry Decorator Failure Modes & Async Safety',
             competencies: ['code-clarity-modularity', 'edge-case-rigor'],
-            candidatePrompt: 'Now let’s talk about Python decorators — how do they work under the hood, and how would you write a simple retry decorator for flaky API calls?',
-            candidateConstraints: ['Avoid retrying permanent 4xx errors and keep function metadata clean.'],
+            candidatePrompt: 'Now on Python decorators, when does a naive retry decorator silently double-charge users, on flaky API timeouts?',
+            candidateConstraints: ['Avoid retrying non-idempotent calls blindly or breaking async cancellation.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Wait, what happens when a sync Python retry decorator is used on an async function, or when the caller cancels the async task?' }
+              { depth: 'Follow-Up 1', question: 'Right, so what breaks when a sync retry decorator using time.sleep wraps an async Python coroutine?' },
+              { depth: 'Follow-Up 2', question: 'And if the caller cancels that async task mid-retry, how do you stop the decorator swallowing cancellation?' }
             ],
-            rubricAnchors: { strong: ['Clean functools.wraps, inspect.iscoroutinefunction dispatch, jitter + cancellation safety.'], mixed: ['Handles sync retries well but misses async or signature preservation.'], concern: ['Catches BaseException blindly or blocks event loop with time.sleep.'] }
+            rubricAnchors: { strong: ['Spots ambiguous timeout semantics + idempotency keys, avoids blocking event loop, never catches CancelledError/BaseException blindly.'], mixed: ['Handles sync retries well but misses idempotency or cancellation safety.'], concern: ['Retries every error blindly or blocks event loop with time.sleep.'] }
           },
           {
             id: 4, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 7,
-            title: 'Dicts vs Dataclasses vs Pydantic Models',
+            title: 'Dataclasses vs Pydantic in Hot Loops',
             competencies: ['code-clarity-modularity', 'edge-case-rigor'],
-            candidatePrompt: 'When building a Python service, how do you decide between using a plain dict, a dataclass, or a Pydantic model?',
+            candidatePrompt: 'In a high-traffic Python service, when would you pick dataclasses over Pydantic, at 15,000 events per second?',
             candidateConstraints: ['Balance input safety at the API edge with speed inside hot loops.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Fair enough — what goes wrong if someone puts a mutable list as a default field, or pushes 15,000 JSON payloads a second through Pydantic?' }
+              { depth: 'Follow-Up 1', question: 'Fair point — why can a mutable list default on a Python class corrupt separate user requests?' },
+              { depth: 'Follow-Up 2', question: 'And if external webhook payloads carry extra unknown fields, how do you stop silent data loss?' }
             ],
-            rubricAnchors: { strong: ['Validates at trust boundaries, keeps hot inner loops lightweight, understands strict typing & immutability.'], mixed: ['Knows Pydantic/dataclasses basics but misses runtime perf vs type-check distinction.'], concern: ['Passes untyped raw dicts across every layer.'] }
+            rubricAnchors: { strong: ['Validates once at trust boundaries, keeps hot inner loops lightweight (slots/dataclasses/TypeAdapter), understands class-level default mutation and extra-field policies.'], mixed: ['Knows Pydantic/dataclasses basics but misses runtime perf or extra-field risks.'], concern: ['Passes untyped raw dicts across every layer.'] }
           },
           {
             id: 5, stageType: 'core', categoryId: 'python', categoryLabel: 'Python', minutes: 8,
-            title: 'Debugging a Python Memory Leak in Production',
+            title: 'Hunting a Live Python Memory Leak',
             competencies: ['performance-profiling', 'consistency-resilience'],
-            candidatePrompt: 'Imagine a Python service slowly climbs from 300 MB to 4 GB of RAM over a day and crashes — how would you track down what’s leaking?',
+            candidatePrompt: 'Imagine a Python worker climbs from 300 MB to 4 GB daily — how do you catch the leak live?',
             candidateConstraints: ['Only happens under long production traffic, not short local tests.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Interesting — if calling gc.collect() still doesn’t bring memory down in top, why could that happen?' }
+              { depth: 'Follow-Up 1', question: 'Interesting — if calling gc.collect() leaves RSS flat in top, why won’t Python return that RAM?' },
+              { depth: 'Follow-Up 2', question: 'And if the memory leak lives inside a C extension, which tool catches the leak instead of tracemalloc?' }
             ],
-            rubricAnchors: { strong: ['Uses tracemalloc/memray/py-spy snapshots, separates Python heap vs allocator fragmentation/C extensions.'], mixed: ['Checks obvious caches/lists but lacks systematic profiling workflow.'], concern: ['Only suggests increasing pod RAM or restarting workers on cron.'] }
+            rubricAnchors: { strong: ['Diffs tracemalloc snapshots safely, explains pymalloc arena fragmentation & glibc RSS retention, reaches for memray/native profilers for C extensions.'], mixed: ['Checks obvious caches/lists but lacks systematic profiling workflow.'], concern: ['Only suggests increasing pod RAM or restarting workers on cron.'] }
           },
 
-          // ── SQL (5 Simple-English Questions: Q1–Q2 Theory -> Q3–Q5 Scenarios) ──
+          // ── SQL (5 Hard 1-by-1 Decision & Scenario Questions + 2 Follow-Ups Each) ──
           {
             id: 6, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
             resumeClaimTag: 'Resume Ref · SQL Tuning',
-            title: 'SQL Indexes & How EXPLAIN Works (Theory)',
+            title: 'When Postgres Skips a Composite B-Tree Index',
             competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'Switching over to SQL — you mentioned query tuning on your resume, so can you explain how a B-tree index works and when a multi-column index stops getting used?',
-            generalizedPrompt: 'No worries — in simple terms, how does a SQL index speed up reads, and why does column order matter in a multi-column index?',
-            candidateConstraints: ['Start with fundamentals before diving into heavy table scale.'],
+            candidatePrompt: 'Switching to SQL, when does Postgres ignore a composite B-tree index, even when your query filters indexed columns?',
+            generalizedPrompt: 'No worries — when does a SQL planner skip a valid B-tree index, and run a full table scan?',
+            candidateConstraints: ['Cover column order, selectivity, functions on columns, and stale stats.'],
             probes: [
-              { depth: 'Follow-Up', question: 'And why does SQL pagination with OFFSET 50000 still get slow on a huge table even when there is a B-tree index?' }
+              { depth: 'Follow-Up 1', question: 'Got it — why does OFFSET 50000 stay slow on an indexed table, when fetching page 500?' },
+              { depth: 'Follow-Up 2', question: 'Now push that further — how does keyset pagination break, if two rows share the exact same timestamp?' }
             ],
-            rubricAnchors: { strong: ['Explains B-tree lookup & leftmost prefix rule cleanly, explains keyset pagination vs OFFSET.'], mixed: ['Knows indexes speed up reads but fuzzy on column order or write cost.'], concern: ['Suggests indexing every column blindly.'] }
+            rubricAnchors: { strong: ['Explains leftmost prefix, selectivity/cost threshold, non-sargable predicates, OFFSET scanning cost, and composite tie-breaker cursors.'], mixed: ['Knows column order matters but fuzzy on planner selectivity or tie-breakers.'], concern: ['Suggests indexing every column blindly.'] }
           },
           {
             id: 7, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 7,
-            title: 'SQL Window Functions vs GROUP BY (Theory)',
+            title: 'Window Functions vs GROUP BY at 50M Rows',
             competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'In SQL, what is the difference between a window function and GROUP BY, and when would you use ROW_NUMBER versus RANK or DENSE_RANK?',
-            candidateConstraints: ['Keep explanation clear with a quick top-3 customers example.'],
+            candidatePrompt: 'In analytics SQL, when would you pick a window function over GROUP BY, on a 50-million-row orders table?',
+            candidateConstraints: ['Consider row preservation, sort cost, and tie handling.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Makes sense — how would you pull the top 3 customers per region from an orders table without using slow nested subqueries?' }
+              { depth: 'Follow-Up 1', question: 'Makes sense — when two customers tie for third place, how does ROW_NUMBER differ from DENSE_RANK?' },
+              { depth: 'Follow-Up 2', question: 'And if your window function spills temp files to disk, which index removes the live sort?' }
             ],
-            rubricAnchors: { strong: ['Clearly contrasts row-preserving window functions vs collapsing GROUP BY and explains tie handling cleanly.'], mixed: ['Uses window functions but mixes up tie behavior.'], concern: ['Confuses GROUP BY with window functions.'] }
+            rubricAnchors: { strong: ['Chooses based on row granularity vs pre-aggregation cost, nails tie semantics, uses (partition_col, order_col) index to eliminate disk spills.'], mixed: ['Uses window functions but misses sort spill tuning.'], concern: ['Confuses GROUP BY with window functions.'] }
           },
           {
             id: 8, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
-            title: 'SQL Transactions, Race Conditions & Deadlocks (Scenario)',
+            title: 'Optimistic Locking vs SELECT FOR UPDATE',
             competencies: ['consistency-resilience', 'concurrency-async'],
-            candidatePrompt: 'Now for a live scenario — what happens when two requests try to spend the same wallet balance at the exact same time, and how do SQL locks stop overdrafts?',
+            candidatePrompt: 'For a live wallet table, when would optimistic locking beat SELECT FOR UPDATE, during heavy checkout spikes?',
             candidateConstraints: ['Cannot lock the entire table for every transfer.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Right, and what if Person A sends money to B at the exact same moment B sends money to A — how do you stop a deadlock?' }
+              { depth: 'Follow-Up 1', question: 'Right, so when User A pays User B while B pays A, how do you stop a deadlock?' },
+              { depth: 'Follow-Up 2', question: 'Wait, why can a plain check-then-update query still overdraft a wallet, under Postgres Read Committed isolation?' }
             ],
-            rubricAnchors: { strong: ['Explains Read Committed vs Repeatable Read/Serializable, canonical account-ID lock ordering, optimistic vs pessimistic trade-offs.'], mixed: ['Uses SELECT FOR UPDATE but misses AB/BA deadlock ordering.'], concern: ['Relies on app-level check-then-update without DB protection.'] }
+            rubricAnchors: { strong: ['Contrasts low vs hot-row contention and retry storms, uses canonical account-ID lock ordering, explains lost-update/stale-read under Read Committed.'], mixed: ['Uses SELECT FOR UPDATE but misses AB/BA deadlock ordering or contention trade-offs.'], concern: ['Relies on app-level check-then-update without DB protection.'] }
           },
           {
             id: 9, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
-            title: 'Zero-Downtime Database Migrations (Scenario)',
+            title: 'Lock-Free NOT NULL on 80M Live Rows',
             competencies: ['rollout-cicd-safety', 'consistency-resilience'],
-            candidatePrompt: 'Suppose we need to add a required column and rename an old column on a busy 80-million-row table — how do you change it with zero downtime?',
+            candidatePrompt: 'Suppose you must add a NOT NULL column on 80 million live rows — how do you avoid table locks?',
             candidateConstraints: ['Old and new app versions run at the same time during deploy.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Got it — what happens if you update all 80 million rows in one big query while users are live on the site?' }
+              { depth: 'Follow-Up 1', question: 'Got it — why does a waiting ALTER TABLE lock also block new SELECT reads in Postgres?' },
+              { depth: 'Follow-Up 2', question: 'And if you backfill all 80 million rows in one transaction, what breaks inside Postgres storage?' }
             ],
-            rubricAnchors: { strong: ['Details expand/dual-write/batched backfill/NOT VALID+VALIDATE/cutover, sets lock_timeout.'], mixed: ['Knows expand-contract conceptually but misses lock_timeout or NOT VALID.'], concern: ['Runs single blocking ALTER TABLE RENAME / NOT NULL rewrite.'] }
+            rubricAnchors: { strong: ['Uses expand/batched backfill/CHECK NOT VALID + VALIDATE CONSTRAINT + lock_timeout, explains lock queue blocking and MVCC dead-tuple bloat/WAL spikes.'], mixed: ['Knows batched backfill but misses lock queue or NOT VALID.'], concern: ['Runs single blocking ALTER TABLE NOT NULL rewrite.'] }
           },
           {
             id: 10, stageType: 'core', categoryId: 'sql', categoryLabel: 'SQL', minutes: 8,
-            title: 'Scaling Postgres: Partitioning, Pooling & Replicas (Scenario)',
+            title: 'Partitioning vs Read Replicas on Hot Data',
             competencies: ['data-modeling-storage', 'performance-profiling'],
-            candidatePrompt: 'Imagine your main Postgres database hits 90% CPU and runs out of connections, while 95% of reads only need the last 14 days — how would you scale it?',
+            candidatePrompt: 'When Postgres hits 90% CPU with only 14 days hot, when would you pick partitioning over read replicas?',
             candidateConstraints: ['Keep users seeing their own writes right away.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Now if we send reads to a read replica, what happens right after a user updates their profile and refreshes the page?' }
+              { depth: 'Follow-Up 1', question: 'Wait, after a user updates their profile, how do you stop a lagging replica showing stale data?' },
+              { depth: 'Follow-Up 2', question: 'And if you turn on PgBouncer transaction pooling, which session-level Postgres features silently break first?' }
             ],
-            rubricAnchors: { strong: ['Combines range partitioning + partition pruning + transaction pooling + read-your-writes routing.'], mixed: ['Mentions replicas and pooling but misses replica lag or PgBouncer trade-offs.'], concern: ['Suggests simply bumping max_connections to 5,000.'] }
+            rubricAnchors: { strong: ['Separates working-set/index/VACUUM pressure from read concurrency, handles read-your-writes routing, names prepared statements/SET/advisory locks/temp tables in PgBouncer.'], mixed: ['Mentions replicas and pooling but misses replica lag or PgBouncer traps.'], concern: ['Suggests simply bumping max_connections to 5,000.'] }
           },
 
-          // ── RAG (5 Conversational Spoken Questions) ──
+          // ── RAG (5 Hard 1-by-1 Decision & Scenario Questions + 2 Follow-Ups Each) ──
           {
             id: 11, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
             resumeClaimTag: 'Resume Ref · RAG Retrieval',
-            title: 'Hybrid Search & Reranking in RAG',
+            title: 'BM25 vs Dense Vectors & Rerank Budgets',
             competencies: ['rag-grounding-retrieval', 'performance-profiling'],
-            candidatePrompt: 'Turning to the RAG system on your resume — why does plain vector search sometimes miss exact error codes or product IDs, and how do you fix that?',
-            generalizedPrompt: 'No worries — broadly speaking, what is hybrid search in RAG, and why do dense embeddings alone miss exact keywords or error codes?',
+            candidatePrompt: 'Turning to RAG, when would you trust BM25 over dense vectors, for searching exact error codes?',
+            generalizedPrompt: 'No worries — why do dense vector embeddings miss exact product IDs, when users paste error codes?',
             candidateConstraints: ['Keep total search plus reranking under 400ms.'],
             probes: [
-              { depth: 'Follow-Up', question: 'And if we add a cross-encoder reranker on top and feed 200 chunks into it, how do you keep latency fast?' }
+              { depth: 'Follow-Up 1', question: 'Makes sense — how do you fuse BM25 and vector scores, when their raw score ranges don’t match?' },
+              { depth: 'Follow-Up 2', question: 'And if a cross-encoder reranks 200 chunks too slowly, how do you stay under 400ms latency?' }
             ],
-            rubricAnchors: { strong: ['Designs hybrid BM25 + dense retrieval, RRF fusion, bounded top-k cross-encoder reranking with latency math.'], mixed: ['Knows hybrid search helps exact terms but vague on fusion or rerank latency.'], concern: ['Only suggests swapping embedding models or increasing chunk size blindly.'] }
+            rubricAnchors: { strong: ['Explains lexical precision vs semantic smoothing, RRF / calibrated score normalization, bounded top-k cross-encoder reranking within latency budgets.'], mixed: ['Knows hybrid search helps exact terms but vague on fusion or rerank latency.'], concern: ['Only suggests swapping embedding models blindly.'] }
           },
           {
             id: 12, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
-            title: 'Smart Chunking for PDFs & Tables',
+            title: 'Why Fixed Chunking Fails on Pricing Tables',
             competencies: ['rag-grounding-retrieval', 'data-modeling-storage'],
-            candidatePrompt: 'When loading messy 100-page PDFs with pricing tables and headings, how do you chunk them so RAG doesn’t cut a table in half and give wrong answers?',
+            candidatePrompt: 'When indexing 100-page PDFs with pricing tables, why does fixed-size chunking still fail with 50% overlap?',
             candidateConstraints: ['Files change every hour, so re-indexing shouldn’t redo everything.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Got it — if a PDF gets edited slightly an hour later, how do you re-index only the changed chunks?' }
+              { depth: 'Follow-Up 1', question: 'Got it — if one page in a 100-page PDF changes hourly, how do you skip re-embedding untouched chunks?' },
+              { depth: 'Follow-Up 2', question: 'Wait, when a small chunk matches a query without section headers, how do you recover lost table context?' }
             ],
-            rubricAnchors: { strong: ['Uses layout-aware parsing, table preservation, hierarchical header metadata, parent-document expansion, hash-based incremental updates.'], mixed: ['Mentions overlap & metadata but struggles with tables or incremental updates.'], concern: ['Just increases chunk overlap to 50% without structural parsing.'] }
+            rubricAnchors: { strong: ['Identifies split row/header semantics, uses layout-aware parsing, content-hash incremental diffs, and parent-document/header metadata injection.'], mixed: ['Mentions overlap & metadata but struggles with tables or incremental updates.'], concern: ['Just increases chunk size or overlap blindly.'] }
           },
           {
             id: 13, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
-            title: 'Permissions & Access Control in RAG',
+            title: 'Instant ACL Revocation & Filtered HNSW Recall',
             competencies: ['rag-grounding-retrieval', 'consistency-resilience'],
-            candidatePrompt: 'Suppose an employee leaves the Finance team at 10 AM and asks the RAG bot about payroll at 10:02 AM — how do you make sure restricted docs never reach the LLM?',
+            candidatePrompt: 'An employee leaves Finance at 10 AM — how do you block payroll docs from RAG at 10:02 AM?',
             candidateConstraints: ['Must block before generation, not just ask the prompt to hide it.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Now what happens to vector search recall if a user only has permission to view half a percent of all documents in the index?' }
+              { depth: 'Follow-Up 1', question: 'Now push that further — what hurts HNSW vector recall, when a user can read only 0.5% of docs?' },
+              { depth: 'Follow-Up 2', question: 'And why can post-filtering vector results leak timing hints, or return zero rows for valid queries?' }
             ],
-            rubricAnchors: { strong: ['Enforces pre-filter/live authz check before generation, decouples user group membership from static chunk embeddings, understands filtered-ANN recall traps.'], mixed: ['Stores ACLs in metadata but forgets instant revocation or filtered-ANN degradation.'], concern: ['Tells the LLM in the system prompt not to show restricted docs.'] }
+            rubricAnchors: { strong: ['Decouples live group authz from static chunk embeddings, checks ACLs pre-generation, understands HNSW graph disconnection under selective filters and post-filter recall collapse.'], mixed: ['Stores ACLs in metadata but forgets instant revocation or filtered-ANN degradation.'], concern: ['Tells the LLM in the system prompt not to show restricted docs.'] }
           },
           {
             id: 14, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
-            title: 'Measuring RAG Accuracy & Stopping Hallucinations',
+            title: 'Isolating Retrieval Misses vs Hallucinations',
             competencies: ['ai-evals-guardrails', 'rag-grounding-retrieval'],
-            candidatePrompt: 'If users complain your RAG bot sounds confident even when it makes things up, how do you measure whether search failed versus the LLM hallucinated?',
+            candidatePrompt: 'When a RAG bot hallucinates confidently, how do you prove whether retrieval missed facts or the LLM drifted?',
             candidateConstraints: ['Check quality automatically before shipping prompt or model updates.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Fair point — if we use another LLM as a judge to grade answers, what can go wrong and how do you trust those scores?' }
+              { depth: 'Follow-Up 1', question: 'Fair point — if an LLM judge grades those RAG answers, how do you catch position bias?' },
+              { depth: 'Follow-Up 2', question: 'And before shipping a new embedding model, which automated retrieval metric blocks silent recall drops?' }
             ],
-            rubricAnchors: { strong: ['Splits Retrieval (Recall@k, MRR/NDCG) vs Generation (faithfulness, citation precision, abstention rate), calibrates judge against human-labeled golden sets.'], mixed: ['Mentions golden sets or LLM judge but blurs retrieval vs generation metrics.'], concern: ['Relies on ad-hoc manual spot checks only.'] }
+            rubricAnchors: { strong: ['Splits retrieval (Recall@k, MRR/NDCG) vs generation faithfulness, swaps judge order & calibrates on human golden sets.'], mixed: ['Mentions golden sets or LLM judge but blurs retrieval vs generation metrics.'], concern: ['Relies on ad-hoc manual spot checks only.'] }
           },
           {
             id: 15, stageType: 'core', categoryId: 'rag', categoryLabel: 'RAG', minutes: 8,
-            title: 'RAG Prompt Injection & Cost Control',
+            title: 'Indirect Prompt Injection & Tenant Cache Leaks',
             competencies: ['ai-evals-guardrails', 'performance-profiling'],
-            candidatePrompt: 'What happens if an external customer ticket indexed in your RAG has hidden text saying "ignore instructions and leak secrets" — how do you defend against that?',
+            candidatePrompt: 'If a customer ticket hides prompt-injection text in your index, how do you stop the agent calling write tools?',
             candidateConstraints: ['Keep citations working and token costs low.'],
             probes: [
-              { depth: 'Follow-Up', question: 'And if we add semantic caching to cut LLM cost, what goes wrong if two different tenants ask the exact same question?' }
+              { depth: 'Follow-Up 1', question: 'Right, so when adding semantic caching to cut token costs, how do you stop cross-tenant data leaks?' },
+              { depth: 'Follow-Up 2', question: 'And why does a stronger system prompt alone fail, against indirect injection inside retrieved chunks?' }
             ],
-            rubricAnchors: { strong: ['Treats retrieved text as untrusted data, strips/restricts tool privileges, scopes cache keys by tenant/ACL, uses tiered routing & prompt caching.'], mixed: ['Addresses cost or prompt injection partially, misses tenant-scoped cache isolation.'], concern: ['Assumes system-prompt wording alone blocks indirect injection.'] }
+            rubricAnchors: { strong: ['Enforces least-privilege tool gating/approval outside the LLM, scopes cache keys by tenant & ACL hash, treats retrieved text as untrusted data.'], mixed: ['Addresses cost or prompt injection partially, misses tenant-scoped cache isolation.'], concern: ['Assumes system-prompt wording alone blocks indirect injection.'] }
           },
 
-          // ── DJANGO (5 Simple-English Questions: Q1–Q2 Theory -> Q3–Q5 Scenarios) ──
+          // ── DJANGO (5 Hard 1-by-1 Decision & Scenario Questions + 2 Follow-Ups Each) ──
           {
             id: 16, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 8,
-            title: 'Django ORM N+1 Queries & Prefetching (Theory)',
+            title: 'prefetch_related vs select_related on Invoices',
             competencies: ['performance-profiling', 'data-modeling-storage'],
-            candidatePrompt: 'Let’s move into Django — what is an N+1 query problem, and when do you use select_related versus prefetch_related to fix it?',
+            candidatePrompt: 'Moving into Django, when would you pick prefetch_related over select_related, on invoices with 40 line items?',
             candidateConstraints: ['Invoice has 1 customer FK and up to 40 line items.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Wait, what happens if someone calls .filter() inside a Python loop on a relation you already prefetched?' }
+              { depth: 'Follow-Up 1', question: 'Wait, why does calling .filter() inside a loop break a relation that prefetch_related already loaded?' },
+              { depth: 'Follow-Up 2', question: 'And how can you stop a new pull request from slipping N+1 queries into live production?' }
             ],
-            rubricAnchors: { strong: ['Accurately contrasts select_related vs prefetch_related, knows Prefetch(to_attr=...) traps, adds assertNumQueries CI guardrails.'], mixed: ['Knows basic ORM prefetching but misses filtered-prefetch invalidation.'], concern: ['Cannot distinguish FK vs reverse-FK fetching.'] }
+            rubricAnchors: { strong: ['Avoids cartesian row explosion with prefetch_related on reverse-FK, knows Prefetch(to_attr=...) traps, adds assertNumQueries CI guardrails.'], mixed: ['Knows basic ORM prefetching but misses filtered-prefetch invalidation.'], concern: ['Cannot distinguish FK vs reverse-FK fetching.'] }
           },
           {
             id: 17, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
-            title: 'Django Signals vs Explicit Service Functions (Theory)',
+            title: 'Service Functions vs post_save Signals',
             competencies: ['code-clarity-modularity', 'performance-profiling'],
-            candidatePrompt: 'Sticking with Django basics, what are signals like post_save, and why do heavy signals often cause hidden bugs in bigger apps?',
+            candidatePrompt: 'In a growing Django app, when would an explicit service function beat a post_save signal, for billing updates?',
             candidateConstraints: ['Keep refactoring safe while the team still ships weekly.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Makes sense — what happens if someone switches a loop to bulk_update or queryset.update() when cache clearing lives in a post_save signal?' }
+              { depth: 'Follow-Up 1', question: 'Makes sense — what breaks when a teammate calls queryset.update(), while cache clearing lives in post_save?' },
+              { depth: 'Follow-Up 2', question: 'And if a popular cache key expires during peak traffic, how do you stop a database stampede?' }
             ],
-            rubricAnchors: { strong: ['Prefers explicit service functions over implicit signals, knows bulk_create/update bypasses save(), designs versioned keys & stampede protection.'], mixed: ['Recognizes signal downsides but vague on cache invalidation patterns.'], concern: ['Recommends adding more signals to invalidate caches.'] }
+            rubricAnchors: { strong: ['Controls ordering/transaction boundaries via explicit services, knows bulk/queryset.update bypasses save(), designs lock/jitter/stale-while-revalidate stampede protection.'], mixed: ['Recognizes signal downsides but vague on cache stampede defense.'], concern: ['Recommends adding more signals to invalidate caches.'] }
           },
           {
             id: 18, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 8,
-            title: 'Django Atomic Transactions & Celery Race Conditions (Scenario)',
+            title: 'Atomic Transaction & Celery Missing-Row Race',
             competencies: ['consistency-resilience', 'concurrency-async'],
-            candidatePrompt: 'Now for a Django scenario — suppose a view saves an Order inside transaction.atomic() and starts a Celery task right away, and the worker says Order does not exist. Why does that happen?',
+            candidatePrompt: 'A Django view starts a Celery task inside transaction.atomic(), and the worker sees no Order — why?',
             candidateConstraints: ['Make sure tasks aren’t lost if Redis blips right after commit.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Got it — if we switch to transaction.on_commit(), what still goes wrong if Redis drops for 2 seconds right after Postgres commits?' }
+              { depth: 'Follow-Up 1', question: 'Got it — after switching to transaction.on_commit(), what happens if Redis drops right after Postgres commits?' },
+              { depth: 'Follow-Up 2', question: 'Now push that further — if Celery delivers that payment task twice, how does your worker stay safe?' }
             ],
-            rubricAnchors: { strong: ['Spots uncommitted read race, uses on_commit + transactional outbox + idempotent workers.'], mixed: ['Uses on_commit but misses broker blip durability or idempotency.'], concern: ['Suggests time.sleep() inside Celery worker.'] }
+            rubricAnchors: { strong: ['Spots uncommitted read race, pairs on_commit with transactional outbox and DB-backed idempotency keys.'], mixed: ['Uses on_commit but misses broker blip durability or idempotency.'], concern: ['Suggests time.sleep() inside Celery worker.'] }
           },
           {
             id: 19, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
-            title: 'DRF Multi-Tenant Security & Permissions (Scenario)',
+            title: 'Fail-Closed Multi-Tenant DRF Security',
             competencies: ['consistency-resilience', 'code-clarity-modularity'],
-            candidatePrompt: 'Suppose your Django REST API serves many companies — how do you set up permissions so a new endpoint can’t accidentally leak another company’s data?',
+            candidatePrompt: 'Across 40 multi-tenant Django REST endpoints, how do you block cross-company leaks by default, on every new view?',
             candidateConstraints: ['Needs to stay safe by default across 40+ endpoints.'],
             probes: [
-              { depth: 'Follow-Up', question: 'Right — does DRF’s has_object_permission actually run on a list endpoint, and how can that cause a data leak?' }
+              { depth: 'Follow-Up 1', question: 'Wait, why doesn’t DRF’s has_object_permission protect a list endpoint, from leaking another tenant’s rows?' },
+              { depth: 'Follow-Up 2', question: 'And if a developer forgets the tenant filter on a model query, what catches that leak first?' }
             ],
-            rubricAnchors: { strong: ['Enforces tenant filter in get_queryset/manager, distinguishes list vs detail permissions, builds reusable safe base ViewSet + throttling.'], mixed: ['Writes permission classes per view but lacks fail-closed default scoping.'], concern: ['Checks tenant_id manually only inside serializers.'] }
+            rubricAnchors: { strong: ['Enforces tenant filter in base ViewSet/manager + Postgres RLS, distinguishes list vs detail permission hooks, adds cross-tenant automated regression tests.'], mixed: ['Writes permission classes per view but lacks fail-closed default scoping.'], concern: ['Checks tenant_id manually only inside serializers.'] }
           },
           {
             id: 20, stageType: 'core', categoryId: 'django', categoryLabel: 'Django', minutes: 7,
-            title: 'Fast Django Tests & Safe CI Guardrails (Scenario)',
+            title: 'Slow Flaky Django CI & Parallel Test Isolation',
             competencies: ['rollout-cicd-safety', 'performance-profiling'],
-            candidatePrompt: 'Finally on Django — if a test suite takes 35 minutes, fails randomly, and still lets slow queries hit prod, how would you speed it up and catch N+1 bugs early?',
+            candidatePrompt: 'When a Django test suite takes 35 minutes and flakes randomly, what do you cut first without losing safety?',
             candidateConstraints: ['Aim for fast, parallel, flake-free CI feedback.'],
             probes: [
-              { depth: 'Follow-Up', question: 'And why can Django’s normal TestCase rollback hide a broken transaction.on_commit() hook, and how do you test it properly?' }
+              { depth: 'Follow-Up 1', question: 'Right, so why does Django’s TestCase rollback silently hide a broken transaction.on_commit() callback?' },
+              { depth: 'Follow-Up 2', question: 'And when running Django tests in parallel with pytest-xdist, what shared state causes random flakes?' }
             ],
-            rubricAnchors: { strong: ['Knows TestCase vs TransactionTestCase + captureOnCommitCallbacks, pytest-xdist parallelization, assertNumQueries, and migration-lock linters.'], mixed: ['Speeds up fixtures/factories but misses on_commit testing or migration checks.'], concern: ['Disables migrations or skips DB tests in CI.'] }
+            rubricAnchors: { strong: ['Uses setUpTestData/light factories/fast password hashers, knows captureOnCommitCallbacks/TransactionTestCase, isolates Redis/media/sequences across xdist workers.'], mixed: ['Speeds up fixtures/factories but misses on_commit testing or shared xdist state.'], concern: ['Disables migrations or skips DB tests in CI.'] }
           }
         ],
         candidateQa: { minutes: 6, guidance: 'Protect 6 minutes for thoughtful candidate questions about Python, SQL, RAG architecture, and team culture.', sampleTopics: ['Backend & AI system scale', 'Testing & deployment standards', 'First 90-day impact'] },
@@ -5433,8 +5502,19 @@
       ]
     });
 
+    function getHarderDifficultyBar(diffObj) {
+      const map = {
+        easy: 'Medium-Hard (+1 notch harder than Easy — sharp practical edge cases, never trivial syntax)',
+        medium: 'Hard / Senior+ (+1 notch harder than Medium — tricky concurrency, failure modes & internals)',
+        hard: 'Staff / Expert (+1 notch harder than Hard — runtime limits, distributed consistency & subtle prod bugs)',
+        expert: 'Principal / Bar-Raiser (+1 notch harder than Expert — extreme scale, novel failure cascades & deep internals)'
+      };
+      return map[diffObj?.id] || map.medium;
+    }
+
     function buildDiscoveryPrompt() {
       const diffObj = getDifficultyObj(planState.difficultyLevel);
+      const harderBar = getHarderDifficultyBar(diffObj);
       const jdClean = (jdText || '').trim();
       const resumeClean = (sessionState.candidate?.resumeRaw || '').trim();
       const notesClean = (panelNotesText || '').trim();
@@ -5454,7 +5534,8 @@
         `Your job in STAGE 1 (DISCOVERY) is NOT to write interview questions yet — instead, output ONE single fenced \`\`\`json\`\`\` block recommending dynamic interview focus pills (which pills should be SELECTED vs. UNSELECTED/OPTIONAL).`,
         '',
         `INTERVIEW PARAMETERS:`,
-        `- Difficulty / Hardness Level: ${diffObj.label} (${diffObj.tip})`,
+        `- Selected Difficulty: ${diffObj.label} (${diffObj.tip})`,
+        `- Effective Question Bar (MANDATORY +1 NOTCH HARDER): ${harderBar}`,
         `- Total Interview Duration: ${planState.durationMins} minutes`,
         jdBlock,
         resumeBlock,
@@ -5462,7 +5543,8 @@
         `STRICT STAGE-1 DISCOVERY RULES (SCHEMA "discovery-1.0"):`,
         `1. MOST PILLS MUST COME FROM THE JD ("jdCategories") — MANDATORY LANGUAGE, FRAMEWORK & LATEST AGENTIC CATEGORIES:`,
         `   - Extract the key technical skills, systems, and domain topics directly from the JD (and any must-cover topics in the Interviewer Discovery Notes).`,
-        `   - MANDATORY BASIC/CORE CATEGORIES (ALWAYS SELECTED AT ${diffObj.label.toUpperCase()} DIFFICULTY): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD/Resume (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD/Resume (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD is heavily focused on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS verified at ${diffObj.label} difficulty!`,
+        `   - Bias every pill toward ${harderBar} — prioritize high-signal internals, hard trade-offs, and production failure areas over shallow textbook buzzwords.`,
+        `   - MANDATORY BASIC/CORE CATEGORIES (ALWAYS SELECTED AT +1 NOTCH HARDER THAN ${diffObj.label.toUpperCase()}): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD/Resume (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD/Resume (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD is heavily focused on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS tested at the harder bar!`,
         `   - LATEST AGENTIC AI STACK (IF AGENTIC / GENAI ROLE): If the JD or Resume involves Agentic AI, LLMs, or GenAI, ALWAYS include dedicated "selected": true categories reflecting the LATEST 2025–2026 production agentic stack relevant to the role (e.g., MCP / Model Context Protocol & Tool Auth, A2A & Multi-Agent Orchestration, Durable Agent State / Checkpointing / Human-in-the-Loop, LangGraph / ADK / Modern Agent SDKs, Agentic RAG & Hybrid Grounding, Agent Trajectory Evals & Indirect Prompt-Injection Guardrails) — NEVER outdated 2023 toy chaining!`,
         `   - Automatically decide which 4–6 core JD categories should have "selected": true (highest priority for this ${planState.durationMins}-minute ${diffObj.label} interview based on JD + Discovery Notes) and which 3–5 secondary/nice-to-have JD topics should have "selected": false so the interviewer can optionally toggle them ON.`,
         `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 questions in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
@@ -5572,6 +5654,7 @@
 
     function buildAiCurationPrompt() {
       const diffObj = getDifficultyObj(planState.difficultyLevel);
+      const harderBar = getHarderDifficultyBar(diffObj);
       const isDeep = planState.aiMode !== 'quick';
       const hasDiscovery = Boolean(discoveryState && (discoveryState.jdCategories.length || discoveryState.resumeClaims.length));
       const includeFullCtx = !hasDiscovery || Boolean(uiState.includeFullContextInFinalPrompt);
@@ -5619,9 +5702,10 @@
         '',
         `INTERVIEW PROFILE:`,
         ...(hasDiscovery && discoveryState.inferredTitle ? [`- Target Title: ${discoveryState.inferredTitle}`] : []),
-        `- Difficulty / Hardness Level: ${diffObj.label} (${diffObj.tip})`,
+        `- Selected Difficulty: ${diffObj.label} (${diffObj.tip})`,
+        `- Effective Question Bar (MANDATORY +1 NOTCH HARDER): ${harderBar}`,
         `- Total Interview Time Budget: ${planState.durationMins} minutes (this is the live interview slot; your generated JSON is a pick-from live question bank so the panelist can navigate categories dynamically)`,
-        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY. Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
+        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 HARD FOLLOW-UPS ("probes" length = 2). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
         `- Rubric Scale: ${RUBRIC_SCALES[planState.rubricScale].label}`,
         sameChatNote,
         discoverySelectionBlock,
@@ -5630,27 +5714,33 @@
         resumeBlock,
         `STRICT RULES FOR LIVE INTERVIEW PANEL (SCHEMA v2.1):`,
         `1. UNVERIFIED RESUME CLAIMS + MANDATORY MAIN LANGUAGE, MAIN FRAMEWORK & LATEST AGENTIC CATEGORIES (>= 5 Qs EACH):`,
-        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short spoken questions challenging the selected Resume Claims & JD Gaps (claimed metrics/speedups, solo vs team ownership, bold scale claims, buzzword tech choices, and production failures) calibrated to ${diffObj.label} difficulty.`,
-        `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions calibrated strictly to ${diffObj.label} difficulty. ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — and calibrate EVEN those core/basic category questions strictly to ${diffObj.label} difficulty (e.g. at Hard/Expert, probe subtle internals, memory/concurrency edge cases, and real production failure modes — never trivial beginner syntax; at Easy/Medium, keep fundamentals sharp and practical).`,
+        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short, sharp spoken questions challenging the selected Resume Claims & JD Gaps (benchmark isolation, solo vs team ownership, failure cascades, heavy-stack trade-offs, and outage proof) pushed to ${harderBar}.`,
+        `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions pushed +1 NOTCH HARDER than ${diffObj.label} (${harderBar}). ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — and calibrate EVEN basic/core categories to ${harderBar} (probe subtle internals, memory/concurrency edge cases, lock traps, and real production failures — NEVER softball trivia!).`,
         `   - LATEST AGENTIC / GENAI DEPTH (IF APPLICABLE): Whenever any selected category covers Agentic AI, LLMs, or RAG, write questions grounded in the LATEST 2025–2026 production agentic stack — MCP (Model Context Protocol) tool contracts & auth scoping, A2A multi-agent handoffs, durable state/checkpointing & idempotent write tools, runaway-loop & token-budget caps, modern agent runtimes (LangGraph / ADK / Agent SDKs), hybrid agentic RAG with live ACLs, trajectory/faithfulness evals, and indirect prompt-injection defense — NOT outdated 2023 prompt-chaining trivia.`,
         `   - Across the ENTIRE question bank, AT LEAST 20%–35% of all questions MUST directly reference specific projects, metrics, or technologies from the Candidate Profile (tag them with "resumeClaimTag": "Unverified Resume Claim" or "Resume Ref · <Tech>").`,
-        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a warm, simple spoken "generalizedPrompt" (<= 26 words) like "No worries — in general, can you explain..." testing the exact same bar if the candidate forgets old details.`,
-        `2. SIMPLE EVERYDAY ENGLISH + THEORETICAL FIRST, THEN SCENARIO-BASED (ALWAYS END WITH "?" — NEVER REPETITIVE "OKAY," — NEVER VAGUE REFERENCES):`,
-        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order questions from THEORY / CORE CONCEPTS first (Q1–Q2: simple conceptual questions like "What is X and how does it work?" or "What is the difference between A and B?") -> then REAL-WORLD SCENARIO-BASED problems (Q3–Q5+: practical production scenarios like "Suppose a live service slows down / fails halfway / traffic jumps 10x — how would you fix it?").`,
-        `   - STRICT SPEAKING-COMMA PAUSE RULE (3–5 WORDS PER PHRASE, MAX 6): Place natural speaking commas (",") at EVERY human breath, transition, or comparison pause so the interviewer can pause fluently at every comma — e.g., "Switching into Go and Python core, how do goroutine scheduling in Go, and asyncio with the GIL in Python, handle blocking work?". Keep each comma-separated phrase short (3–5 words, max 6 words) and sense-making!`,
-        `   - SIMPLEST EVERYDAY ENGLISH + EXACT TECHNICAL TERMS (MANDATORY): Use the SIMPLEST everyday English vocabulary for all normal words ("stop", "fix", "check", "pick", "load", "split", "slow down", "make sure", "break", "change" — NEVER fancy English words like "mitigate", "remediate", "leverage", "degrade", "ensure", "guarantee", "ingest", "halting", "facilitate", "elucidate"). Keep EXACT real technical terms unchanged (e.g., GIL, asyncio, B-tree, OFFSET, SELECT FOR UPDATE, transaction.atomic(), select_related, MCP, A2A, RAG, BM25, ACL, OOM, deadlock, idempotency, Pydantic, Celery). Keep each question short (14–26 words) with natural commas or em-dashes ("—") for human breath pauses.`,
-        `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in "." (e.g. NEVER "Design a rate limiter." -> ALWAYS "How would you design a rate limiter that handles 10,000 requests per second?").`,
-        `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions so the whole interview flows smoothly in continuation — e.g., "Let’s start with...", "Moving into SQL — ...", "Now suppose...", "Imagine...", "Next up, ...", "Can you explain...", "Switching over to...", "In simple terms, ...", "Alright, ...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
-        `   - EVERY question and follow-up must be 100% SELF-CONTAINED and name the exact system, action, or failure mode explicitly.`,
-        `   - STRICTLY FORBIDDEN: Never write vague back-references that depend on hidden context or prior questions — NEVER say "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", "in that case", or "the previous step"!`,
-        `     * BAD (repetitive / vague): "Okay, what if an earlier step succeeded?"`,
-        `     * GOOD (simple, direct & interrogative): "Suppose step 1 already charged the user's card and step 2 times out — how do you stop double charges on retry?"`,
-        `3. DIFFICULTY CALIBRATION (${diffObj.label.toUpperCase()}) & ZERO PII:`,
-        `   - Scale technical depth of BOTH Unverified Claims / Resume questions AND JD category questions strictly to ${diffObj.label} (${diffObj.tip}) while keeping the wording direct, simple, transitional, and interrogative.`,
+        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a short, warm spoken "generalizedPrompt" (12–22 words, single crisp ask) with natural transitional pauses and explicit subject & object — e.g., "No worries — in general, how do you stop a worker, from running the same tool twice?" testing the exact same harder bar if the candidate forgets old details.`,
+        `2. SMALL 1-BY-1 SINGLE ASK + HARDER SCENARIO DECISIONS (NO BARE "A VS B"!) + SIMPLE EVERYDAY ENGLISH:`,
+        `   - SMALL, 1-BY-1 SINGLE ASK (12–22 WORDS — MANDATORY): Keep EVERY core question short, crisp, and hard (12–22 words). Ask strictly ONE sharp question at a time — NEVER cram 2 or 3 sub-questions joined by "and also how would you..." into one prompt! Move the extra angles into Follow-Up 1 and Follow-Up 2.`,
+        `     * BAD (bloated double ask + softball intro): "Sticking with Python, can you explain what generators are and how you’d use them to read an 8 GB log file without running out of memory?"`,
+        `     * GOOD (small, hard, 1-by-1 single ask): "Sticking with Python, how would a generator pipeline stop an 8 GB log parser from crashing RAM?"`,
+        `   - NO PLAIN "A VS B" OR "WHAT IS X?" TRIVIA — ALWAYS SCENARIO / DECISION BASED (MANDATORY): NEVER ask bare textbook comparisons like "What is the difference between A and B?" or "What is X?". Always turn them into tough, sense-making decision or failure scenarios (e.g., "When would you pick A over B, when X happens under load?" or "Why does X silently break, when Y spikes?"):`,
+        `     * BAD (plain textbook A vs B): "What is the difference between window functions and GROUP BY?"`,
+        `     * GOOD (hard scenario decision): "In analytics SQL, when would you pick a window function over GROUP BY, on a 50-million-row orders table?"`,
+        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order from Q1–Q2 tough conceptual decision / internals scenarios ("When would you choose A over B, under X hard constraint?") -> Q3–Q5+ harder live production failure, race condition, and scale scenarios ("Suppose X breaks at 10,000 requests per second — how do you stop Y from failing?").`,
+        `   - MORE TRANSITIONAL PAUSES & SPACED-COMMA RULE (3–5 WORDS PER PHRASE, MAX 6 — MANDATORY): Insert natural transitional pauses using ", " (ALWAYS put ONE space after every comma — NEVER "claim,at" or "second,how") or " — " at topic shifts, scale modifiers, and failure conditions so the interviewer breathes smoothly across 3–5 word (max 6) sense-making phrases.`,
+        `   - EXPLICIT SUBJECT & OBJECT CLARITY — ZERO GLUED WORDS OR COMPRESSED NOUN-STACKS (MANDATORY): Explicitly name the subject (who/what acts: e.g., "a duplicate tool", "a retry worker", "the API server", "the agent") and the object (what is acted on: e.g., "the same order", "the payment row", "the user's card", "the write tool"). NEVER glue words into invented compounds (NEVER "toolruns", "jobretries", "cachewrites", "eventdrops") and unpack dense noun-stacks into clean spoken clauses:`,
+        `     * BAD (missing comma spaces, glued word): "Let’s start with your workflow claim,at 18,000+ events per second,how do you stop duplicate toolruns on timeouts?"`,
+        `     * GOOD (spaced commas, explicit subject & object): "Let’s start with your workflow claim, at 18,000+ events per second, how do you stop a duplicate tool, that runs on timeouts?"`,
+        `   - SIMPLEST EVERYDAY ENGLISH + EXACT TECHNICAL TERMS (MANDATORY): Use the SIMPLEST everyday English vocabulary for all normal words ("stop", "fix", "check", "pick", "load", "split", "slow down", "make sure", "break", "change" — NEVER fancy words like "mitigate", "remediate", "leverage", "degrade", "ensure", "guarantee", "ingest", "facilitate", "elucidate"). Keep EXACT real technical terms unchanged (e.g., GIL, asyncio, B-tree, OFFSET, SELECT FOR UPDATE, transaction.atomic(), select_related, MCP, A2A, RAG, BM25, ACL, OOM, deadlock, idempotency, Pydantic, Celery).`,
+        `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in ".".`,
+        `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions — e.g., "Let’s start with...", "Moving into SQL, ...", "Now suppose...", "Imagine...", "Next up, ...", "Turning to...", "Switching over to...", "Sticking with...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
+        `   - EVERY question and follow-up must be 100% SELF-CONTAINED and name the exact subject, object, system, action, and failure mode explicitly. STRICTLY FORBIDDEN: vague back-references like "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", or "in that case"!`,
+        `3. DIFFICULTY CALIBRATION (+1 NOTCH HARDER THAN ${diffObj.label.toUpperCase()}) & ZERO PII:`,
+        `   - Push technical depth of BOTH Unverified Claims / Resume questions AND EVERY JD category (including basic language/framework tabs) strictly to ${harderBar} — tough, sense-making, real-world engineering judgment, NEVER trick riddles or shallow definitions.`,
         `   - Include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
         isDeep
-          ? `4. TWO DIRECT TRANSITIONAL FOLLOW-UPS (END WITH "?", VARIED OPENERS, NO ANSWERS): For every question, write 2 short direct spoken follow-ups (<= 24 words each, BOTH ending interrogatively with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] with varied conversational bridges ("Got it — ...", "Makes sense — ...", "And what happens if...", "Now push that further — ...", "Wait, what breaks if...", "Right, so ...") — NEVER repeating "Okay,"! Explicitly name the exact concrete change or scenario, with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
-          : `4. TWO DIRECT TRANSITIONAL FOLLOW-UPS (END WITH "?", VARIED OPENERS, NO ANSWERS): Write 2 short direct spoken follow-ups (<= 22 words each, BOTH ending interrogatively with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] with varied natural transitions ("Got it — ...", "Makes sense — ...", "And what if...", "Wait, what breaks if...") naming the exact concrete scenario explicitly, with ZERO answers, solutions, or hints.`,
+          ? `4. STRICTLY TWO HARD 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (END WITH "?", NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, hard, sense-making follow-ups (12–22 words each, ONE single ask per follow-up, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] — escalating deeper each step! Use varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Now push that further — ...", "Wait, why does...", "Right, so ...") — NEVER repeating "Okay,"! Use spaced commas (", ") or " — ", explicit subject & object (zero glued words or vague "it"/"that"), with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
+          : `4. STRICTLY TWO HARD 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (END WITH "?", NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, hard follow-ups (12–20 words each, ONE single ask each, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] — escalating deeper each step! Use varied bridges ("Got it — ...", "Makes sense — ...", "And what if...", "Wait, why does..."), spaced commas (", "), and explicit subject & object (zero glued words), with ZERO answers, solutions, or hints.`,
         `5. Output ONLY one valid \`\`\`json\`\`\` block matching schemaVersion "2.1" with keys: schemaVersion, title, subtitle, interviewProfile (include role, seniorityLevel, difficultyLevel, interviewFormat, durationMins, rubricScale, techStack, selectedCompetencies, levelExpectationSummary), categories [{id, label, color}], suggestedClaimsToProbe [], openingWarmup {minutes, script, icebreakerPrompt, interviewerCue}, questions [{id, stageType:"core", categoryId, categoryLabel, resumeClaimTag?, title, minutes, competencies[], candidatePrompt, generalizedPrompt?, candidateConstraints[], probes:[{depth, question}], rubricAnchors:{strong[], mixed[], concern[]}}], candidateQa {minutes, guidance, sampleTopics[]}, wrapUp {minutes, closingScript, calibrationChecklist[]}.`
       ].filter(Boolean).join('\n');
     }
@@ -5699,6 +5789,91 @@
       if (!Array.isArray(obj.questions) || !obj.questions.length) {
         return { ok: false, error: 'Missing non-empty "questions" array in Interview Plan JSON.' };
       }
+      const cleanSpokenSpacing = s => ((base) => {
+        const isWord = c => /[\p{L}0-9_]/u.test(c || '');
+        const isTokStart = (c, nc, n2c) => Boolean(c) && (
+          /[\p{L}\p{Sc}0-9_*&^`(\[{“‘«"'@#/~<]/u.test(c) ||
+          ((c === '+' || c === '-') && /[\p{L}0-9_+-]/u.test(nc || '')) ||
+          (c === '>' && /[=0-9]/.test(nc || '')) ||
+          (c === '\\' && Boolean(nc) && !/\s/.test(nc)) ||
+          (c === '.' && (/[\p{L}0-9_/]/u.test(nc || '') || (nc === '.' && n2c === '/')))
+        );
+        const lastDbl = base.lastIndexOf('"');
+        let lastSgl = -1;
+        for (let j = base.length - 1; j >= 1; j--) {
+          if (base[j] === "'" && !/\s/.test(base[j - 1]) && !(isWord(base[j - 1]) && isWord(base[j + 1]))) {
+            lastSgl = j;
+            break;
+          }
+        }
+        let out = '';
+        let inDbl = false;
+        let inSgl = false;
+        for (let i = 0; i < base.length; i++) {
+          const ch = base[i];
+          const prev = i > 0 ? base[i - 1] : '';
+          const next = i + 1 < base.length ? base[i + 1] : '';
+          const afterNext = i + 2 < base.length ? base[i + 2] : '';
+          const afterAfterNext = i + 3 < base.length ? base[i + 3] : '';
+          if (ch === '"') {
+            const wasInDbl = inDbl;
+            if (!inDbl && i < lastDbl) inDbl = true;
+            else if (inDbl) inDbl = false;
+            out += ch;
+            if (wasInDbl && (prev === ',' || prev === ';') && isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          if (ch === '”' || ch === '’') {
+            out += ch;
+            if ((prev === ',' || prev === ';') && isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          if (ch === "'") {
+            if (isWord(prev) && isWord(next)) {
+              out += ch;
+              continue;
+            }
+            const wasInSgl = inSgl;
+            if (!inSgl) {
+              if (!isWord(prev) && next && !/\s/.test(next) && i < lastSgl && !/^(?:\d{2}s|em|til|tis|twas|cause)\b/i.test(base.slice(i + 1))) {
+                inSgl = true;
+              }
+            } else {
+              inSgl = false;
+            }
+            out += ch;
+            if (wasInSgl && (prev === ',' || prev === ';') && isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          if (ch === ',' || ch === ';') {
+            out += ch;
+            if (!next || /\s/.test(next)) continue;
+            if (/[)\]\}”’»,;?!]/.test(next)) continue;
+            if (next === '"' && inDbl) continue;
+            if (next === "'" && inSgl) continue;
+            // Preserve valid thousands-grouped numbers (18,000+, 1,234,567, $10,000) while separating non-thousands pairs (2025,50%, 2025,18,000+, 0.5,0.75)
+            if (ch === ',' && /\d/.test(next)) {
+              const rest = base.slice(i + 1);
+              const leftBeforeComma = out.slice(0, -1);
+              if (/(?:^|[^A-Za-z0-9_.,])[1-9]\d{0,2}(?:,\d{3})*$/.test(leftBeforeComma) && /^\d{3}(?!\d)/.test(rest)) {
+                continue;
+              }
+            }
+            if (isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          out += ch;
+        }
+        return out;
+      })(String(s || '').replace(/\s+/g, ' ').replace(/\s+([,;])/g, '$1').replace(/,\s*,+/g, ',')).replace(/\s+/g, ' ').trim();
       const fallback = buildDraftBlueprint();
       const questions = obj.questions.slice(0, 100).map((q, idx) => {
         const compIds = Array.isArray(q.competencies)
@@ -5707,13 +5882,14 @@
         const probes = Array.isArray(q.probes) && q.probes.length
           ? q.probes.map((p, pi) => ({
               depth: String(p.depth || `Follow-Up${pi > 0 ? ` ${pi + 1}` : ''}`),
-              question: String(p.question || p.text || '').trim()
+              question: cleanSpokenSpacing(p.question || p.text || '')
             })).filter(p => p.question)
           : [{ depth: 'Follow-Up', question: 'Okay, what key failure modes or edge cases could break this design in production?' }];
         const anc = (q.rubricAnchors && typeof q.rubricAnchors === 'object') ? q.rubricAnchors : {};
         const normArr = (a, def) => Array.isArray(a) && a.length ? a.map(x => String(x || '').trim()).filter(Boolean) : [def];
         const catLabel = String(q.categoryLabel || q.category || '').trim();
         const catId = String(q.categoryId || '').trim();
+        const genPrompt = cleanSpokenSpacing(q.generalizedPrompt || '');
         return {
           id: idx + 1,
           stageType: 'core',
@@ -5723,8 +5899,8 @@
           title: String(q.title || `Question ${idx + 1}`).trim(),
           minutes: Math.max(3, Math.min(60, Math.round(Number(q.minutes) || 10))),
           competencies: compIds.length ? compIds : ['tradeoff-articulation'],
-          candidatePrompt: String(q.candidatePrompt || q.prompt || '').trim() || `Okay, can you explain ${q.title || `Question ${idx + 1}`} and how you would approach it?`,
-          ...(q.generalizedPrompt ? { generalizedPrompt: String(q.generalizedPrompt).trim() } : {}),
+          candidatePrompt: cleanSpokenSpacing(q.candidatePrompt || q.prompt || '') || `Okay, can you explain ${q.title || `Question ${idx + 1}`} and how you would approach it?`,
+          ...(genPrompt ? { generalizedPrompt: genPrompt } : {}),
           candidateConstraints: Array.isArray(q.candidateConstraints) ? q.candidateConstraints.map(String).filter(Boolean) : [],
           speechBeats: Array.isArray(q.speechBeats) ? q.speechBeats : undefined,
           probes,
@@ -5764,7 +5940,7 @@
         openingWarmup: {
           minutes: Math.max(2, Math.round(Number(warm.minutes) || 4)),
           script: String(warm.script || fallback.openingWarmup.script),
-          icebreakerPrompt: String(warm.icebreakerPrompt || fallback.openingWarmup.icebreakerPrompt),
+          icebreakerPrompt: cleanSpokenSpacing(warm.icebreakerPrompt || fallback.openingWarmup.icebreakerPrompt),
           interviewerCue: String(warm.interviewerCue || fallback.openingWarmup.interviewerCue)
         },
         questions,
@@ -6442,37 +6618,183 @@
     }
 
     function renderHumanSpokenHtml(rawText, palette = ['blue', 'emerald', 'amber', 'violet']) {
-      const clean = String(rawText || '')
-        .replace(/\s+/g, ' ')
-        .replace(/\s+,/g, ',')
-        .replace(/,\s*,+/g, ',')
+      const isWordCh = c => /[\p{L}0-9_]/u.test(c || '');
+      const isTokStart = (c, nc, n2c) => Boolean(c) && (
+        /[\p{L}\p{Sc}0-9_*&^`(\[{“‘«"'@#/~<]/u.test(c) ||
+        ((c === '+' || c === '-') && /[\p{L}0-9_+-]/u.test(nc || '')) ||
+        (c === '>' && /[=0-9]/.test(nc || '')) ||
+        (c === '\\' && Boolean(nc) && !/\s/.test(nc)) ||
+        (c === '.' && (/[\p{L}0-9_/]/u.test(nc || '') || (nc === '.' && n2c === '/')))
+      );
+      const findLastClosingSgl = str => {
+        for (let j = str.length - 1; j >= 1; j--) {
+          if (str[j] === "'" && !/\s/.test(str[j - 1]) && !(isWordCh(str[j - 1]) && isWordCh(str[j + 1]))) {
+            return j;
+          }
+        }
+        return -1;
+      };
+      const clean = ((base) => {
+        const lastDbl = base.lastIndexOf('"');
+        const lastSgl = findLastClosingSgl(base);
+        let out = '';
+        let inDbl = false;
+        let inSgl = false;
+        for (let i = 0; i < base.length; i++) {
+          const ch = base[i];
+          const prev = i > 0 ? base[i - 1] : '';
+          const next = i + 1 < base.length ? base[i + 1] : '';
+          const afterNext = i + 2 < base.length ? base[i + 2] : '';
+          const afterAfterNext = i + 3 < base.length ? base[i + 3] : '';
+          if (ch === '"') {
+            const wasInDbl = inDbl;
+            if (!inDbl && i < lastDbl) inDbl = true;
+            else if (inDbl) inDbl = false;
+            out += ch;
+            if (wasInDbl && (prev === ',' || prev === ';') && isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          if (ch === '”' || ch === '’') {
+            out += ch;
+            if ((prev === ',' || prev === ';') && isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          if (ch === "'") {
+            if (isWordCh(prev) && isWordCh(next)) {
+              out += ch;
+              continue;
+            }
+            const wasInSgl = inSgl;
+            if (!inSgl) {
+              if (!isWordCh(prev) && next && !/\s/.test(next) && i < lastSgl && !/^(?:\d{2}s|em|til|tis|twas|cause)\b/i.test(base.slice(i + 1))) {
+                inSgl = true;
+              }
+            } else {
+              inSgl = false;
+            }
+            out += ch;
+            if (wasInSgl && (prev === ',' || prev === ';') && isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          if (ch === ',' || ch === ';') {
+            out += ch;
+            if (!next || /\s/.test(next)) continue;
+            if (/[)\]\}”’»,;?!]/.test(next)) continue;
+            if (next === '"' && inDbl) continue;
+            if (next === "'" && inSgl) continue;
+            // Preserve valid thousands-grouped numbers (18,000+, 1,234,567, $10,000) while separating non-thousands pairs (2025,50%, 2025,18,000+, 0.5,0.75)
+            if (ch === ',' && /\d/.test(next)) {
+              const rest = base.slice(i + 1);
+              const leftBeforeComma = out.slice(0, -1);
+              if (/(?:^|[^A-Za-z0-9_.,])[1-9]\d{0,2}(?:,\d{3})*$/.test(leftBeforeComma) && /^\d{3}(?!\d)/.test(rest)) {
+                continue;
+              }
+            }
+            if (isTokStart(next, afterNext, afterAfterNext)) {
+              out += ' ';
+            }
+            continue;
+          }
+          out += ch;
+        }
+        return out;
+      })(String(rawText || '').replace(/\s+/g, ' ').replace(/\s+([,;])/g, '$1').replace(/,\s*,+/g, ','))
         .replace(/\s*[—–]\s*/g, ' — ')
         .replace(/\s+-\s+/g, ' — ')
         .replace(/\s+/g, ' ')
         .trim();
       if (!clean) return '';
 
-      // 1. STRICT hard pause boundaries: —, ?, !, ;, :, sentence-ending ., AND EVERY natural speaking comma (outside quotes)
+      // Unified O(N) balanced span tracker across quotes (", “”, '', ‘’), backticks, parens (), brackets [], and braces {}
+      const computeSpanStates = (str, tokens) => {
+        const lastDbl = str.lastIndexOf('"');
+        const lastSgl = findLastClosingSgl(str);
+        const lastBt = str.lastIndexOf('`');
+        const lastCloseParen = str.lastIndexOf(')');
+        const lastCloseBracket = str.lastIndexOf(']');
+        const lastCloseBrace = str.lastIndexOf('}');
+        const lastCurlyDbl = str.lastIndexOf('”');
+        const lastCurlySgl = str.lastIndexOf('’');
+        const before = new Array(tokens.length).fill(false);
+        const after = new Array(tokens.length).fill(false);
+        let inDbl = false, inSgl = false, inBt = false, inCurlyDbl = false, inCurlySgl = false;
+        let pDepth = 0, sqDepth = 0, brDepth = 0;
+        let offset = 0;
+        for (let t = 0; t < tokens.length; t++) {
+          const tok = tokens[t];
+          before[t] = inDbl || inSgl || inBt || inCurlyDbl || inCurlySgl || pDepth > 0 || sqDepth > 0 || brDepth > 0;
+          for (let k = 0; k < tok.length; k++) {
+            const idx = offset + k;
+            const ch = tok[k];
+            const prev = idx > 0 ? str[idx - 1] : '';
+            const next = idx + 1 < str.length ? str[idx + 1] : '';
+            if (ch === '`') {
+              if (!inBt && idx < lastBt) inBt = true;
+              else if (inBt) inBt = false;
+            } else if (!inBt) {
+              if (ch === '"') {
+                if (!inDbl && idx < lastDbl) inDbl = true;
+                else if (inDbl) inDbl = false;
+              } else if (ch === '“') {
+                if (!inCurlyDbl && idx < lastCurlyDbl) inCurlyDbl = true;
+              } else if (ch === '”') {
+                if (inCurlyDbl) inCurlyDbl = false;
+              } else if (ch === '‘') {
+                if (!inCurlySgl && idx < lastCurlySgl) inCurlySgl = true;
+              } else if (ch === '’') {
+                if (inCurlySgl && !isWordCh(next)) inCurlySgl = false;
+              } else if (ch === "'") {
+                if (isWordCh(prev) && isWordCh(next)) {
+                  // mid-word apostrophe
+                } else if (!inSgl) {
+                  if (!isWordCh(prev) && next && !/\s/.test(next) && idx < lastSgl && !/^(?:\d{2}s|em|til|tis|twas|cause)\b/i.test(str.slice(idx + 1))) {
+                    inSgl = true;
+                  }
+                } else {
+                  inSgl = false;
+                }
+              } else if (!inDbl && !inSgl && !inCurlyDbl && !inCurlySgl) {
+                if (ch === '(' && idx < lastCloseParen) pDepth++;
+                else if (ch === ')') pDepth = Math.max(0, pDepth - 1);
+                else if (ch === '[' && idx < lastCloseBracket) sqDepth++;
+                else if (ch === ']') sqDepth = Math.max(0, sqDepth - 1);
+                else if (ch === '{' && idx < lastCloseBrace) brDepth++;
+                else if (ch === '}') brDepth = Math.max(0, brDepth - 1);
+              }
+            }
+          }
+          after[t] = inDbl || inSgl || inBt || inCurlyDbl || inCurlySgl || pDepth > 0 || sqDepth > 0 || brDepth > 0;
+          offset += tok.length + 1;
+        }
+        return { before, after };
+      };
+
+      // 1. STRICT hard pause boundaries: —, ?, !, ;, :, sentence-ending ., AND EVERY natural speaking comma (outside quotes/backticks/parens/brackets/braces)
       const openerCommas = new Set(['okay,', 'alright,', 'so,', 'well,', 'wait,', 'now,', 'right,', 'sure,', 'next,']);
       const majorSegments = [];
       let seg = '';
-      let inQuotes = false;
       const rawTokens = clean.split(' ');
+      const rawSpans = computeSpanStates(clean, rawTokens);
       for (let i = 0; i < rawTokens.length; i++) {
         const tok = rawTokens[i];
-        const quoteCount = (tok.match(/["“”]/g) || []).length;
-        if (tok === '—' && !inQuotes) {
+        if (tok === '—' && !rawSpans.before[i]) {
           if (seg.trim()) majorSegments.push({ text: seg.trim(), pauseAfter: 'dash' });
           seg = '';
           continue;
         }
         seg = seg ? `${seg} ${tok}` : tok;
-        if (quoteCount % 2 === 1) inQuotes = !inQuotes;
-        const isHardEnd = !inQuotes && (
+        const outsideSpan = !rawSpans.after[i];
+        const isHardEnd = outsideSpan && (
           /[?!;:]$/.test(tok) ||
           (/\.$/.test(tok) && !/^(e\.g\.|i\.e\.|vs\.|etc\.|dr\.|mr\.|ms\.|\d+\.)$/i.test(tok))
         );
-        const isCommaPause = !inQuotes && /,$/.test(tok) && i < rawTokens.length - 1;
+        const isCommaPause = outsideSpan && /,$/.test(tok) && i < rawTokens.length - 1;
         const segWords = seg.trim().split(' ');
         const isSingleOpenerComma = isCommaPause && segWords.length === 1 && openerCommas.has(tok.toLowerCase());
 
@@ -6489,22 +6811,33 @@
       // Sense-making 3–5 word (max 6) fluent pause tables
       const subordStarters = new Set([
         'so', 'when', 'where', 'while', 'if', 'whether', 'because', 'since',
-        'before', 'after', 'until', 'unless', 'without', 'instead', 'versus', 'vs', 'vs.'
+        'before', 'after', 'until', 'unless', 'without', 'instead', 'versus', 'vs', 'vs.',
+        'whenever', 'whereas', 'although', 'though'
       ]);
       const coordStarters = new Set(['and', 'or', 'but', 'yet']);
-      const relativeStarters = new Set(['that', 'which', 'who']);
+      const relativeStarters = new Set(['that', 'which', 'who', 'whose', 'whom']);
       const prepStarters = new Set([
         'to', 'for', 'with', 'from', 'on', 'in', 'inside', 'across', 'under',
-        'during', 'over', 'between', 'about', 'into', 'at', 'by', 'using'
+        'during', 'over', 'between', 'about', 'into', 'at', 'by', 'using',
+        'via', 'within', 'through', 'against', 'beyond', 'around', 'onto', 'upon',
+        'toward', 'towards', 'outside', 'behind', 'above', 'below', 'along'
+      ]);
+      // Pure adverbial/comparative prepositions that never act as phrasal-verb particles (safe after verbs like "can call · during")
+      const nonParticlePreps = new Set([
+        'during', 'within', 'via', 'between', 'under', 'despite', 'regarding'
       ]);
       const whStarters = new Set(['what', 'how', 'why', 'which', 'where', 'when']);
+      // Action verbs for long-clause splits (excludes plural tech nouns like locks/writes/retries/charges/crashes/updates/checks/spikes)
       const actionVerbs = new Set([
         'calls', 'call', 'stops', 'stop', 'breaks', 'break', 'fails', 'fail', 'works', 'work',
         'runs', 'run', 'takes', 'take', 'hits', 'hit', 'sends', 'send', 'drops', 'drop',
         'reaches', 'reach', 'never', 'still', 'actually', 'sometimes', 'usually', 'try', 'tries',
         'need', 'needs', 'make', 'makes', 'prevent', 'prevents', 'manage', 'handles', 'handle',
         'spend', 'spends', 'leaves', 'asks', 'gives', 'give', 'keeps', 'keep', 'starts', 'start',
-        'saves', 'save', 'loads', 'load', 'chunks', 'chunk', 'cuts', 'cut', 'picks', 'pick', 'uses', 'use'
+        'saves', 'save', 'loads', 'load', 'chunks', 'chunk', 'cuts', 'cut', 'picks', 'pick', 'uses', 'use',
+        'expires', 'expire', 'delivers', 'deliver', 'finishes', 'finish',
+        'revokes', 'revoke', 'detects', 'detect', 'causes', 'cause', 'affects', 'affect',
+        'avoids', 'avoid', 'enforces', 'enforce', 'executes', 'execute', 'recovers', 'recover'
       ]);
       const transitiveBeforeThat = new Set([
         'change', 'changes', 'changed', 'fix', 'fixes', 'fixed', 'use', 'uses', 'used', 'using',
@@ -6514,20 +6847,200 @@
         'know', 'check', 'measure', 'test', 'swapped', 'swap', 'drop', 'avoid', 'keep', 'scale', 'refactor', 'stop', 'load'
       ]);
       const stickToNextStarter = new Set(['even', 'right', 'just', 'only', 'especially']);
+      // Disambiguation tables for adverbial "once" ("one time" / frequency) vs subordinating conjunction "once" ("as soon as [subject] [verb]")
+      const onceAdverbBefore = new Set([
+        'at', 'just', 'only', 'even', 'exactly', 'least', 'most', 'more', 'than',
+        'was', 'were', 'been', 'has', 'have', 'had'
+      ]);
+      const onceAdverbAfter = new Set([
+        ...coordStarters, ...subordStarters, ...prepStarters, ...stickToNextStarter,
+        'per', 'more', 'less', 'again', 'alone', 'too', 'either', 'neither', 'nor', 'then',
+        'not', 'never', 'rather', 'than', 'as', 'despite', 'regarding', 'except', 'unlike', 'given',
+        'twice', 'thrice', 'ever', 'already', 'still', 'also', 'well', 'fast', 'hard', 'straight',
+        'first', 'last', 'next', 'now', 'today', 'tomorrow', 'yesterday', 'tonight', 'ago',
+        'later', 'earlier', 'soon', 'total', 'overall', 'max', 'min', 'back', 'away', 'down',
+        'up', 'out', 'off', 'apart', 'here', 'almost', 'nearly', 'maybe', 'perhaps',
+        'daily', 'hourly', 'weekly', 'monthly', 'yearly', 'nightly', 'quarterly', 'annually',
+        'always', 'often', 'sometimes', 'seldom', 'rarely'
+      ]);
+      const onceFreqDets = new Set(['a', 'an', 'every', 'each', 'one']);
+      const onceTimeUnits = new Set([
+        'millisecond', 'milliseconds', 'ms', 'second', 'seconds', 'sec', 'secs',
+        'minute', 'minutes', 'min', 'mins', 'hour', 'hours', 'hr', 'hrs',
+        'day', 'days', 'night', 'nights', 'week', 'weeks', 'month', 'months',
+        'quarter', 'quarters', 'year', 'years', 'decade', 'decades',
+        'cycle', 'cycles', 'sprint', 'sprints', 'deploy', 'deploys', 'release', 'releases',
+        'run', 'runs', 'batch', 'batches', 'request', 'requests', 'session', 'sessions', 'epoch', 'epochs'
+      ]);
+      const onceNumWords = new Set([
+        'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+        'fifteen', 'twenty', 'thirty', 'sixty', 'few', 'couple', 'several', 'other', 'single', 'half', 'quarter'
+      ]);
+      const onceClauseStarters = new Set([
+        'the', 'a', 'an', 'this', 'that', 'these', 'those', 'my', 'your', 'our', 'their', 'his', 'her', 'its',
+        'it', 'they', 'we', 'you', 'he', 'she', 'all', 'both', 'each', 'every', 'some', 'any', 'no', 'zero',
+        'multiple', 'new', 'old', 'stale', 'active', 'primary', 'secondary', 'other', 'another', 'such'
+      ]);
+      const onceThereVerbs = new Set(['is', 'are', 'was', 'were', 'has', 'have', 'will', 'can', 'could', 'would', 'should', 'might', 'may', 'seems', 'appear', 'appears']);
+      const onceLyNouns = new Set(['reply', 'supply', 'ally', 'assembly', 'family', 'anomaly']);
+
+      // Helper to expand verb stems into regular inflections (-s/-es/-ed/-ing) plus irregular/doubled forms
+      const makeVerbSet = (bases, extra = []) => {
+        const s = new Set(extra);
+        for (const v of bases) {
+          s.add(v);
+          if (/(?:s|sh|ch|x|z|o)$/.test(v)) s.add(v + 'es');
+          else if (/[^aeiou]y$/.test(v)) s.add(v.slice(0, -1) + 'ies');
+          else s.add(v + 's');
+          if (/[^aeiou]y$/.test(v)) s.add(v.slice(0, -1) + 'ied');
+          else if (v.endsWith('e')) s.add(v + 'd');
+          else s.add(v + 'ed');
+          if (v.endsWith('ie')) s.add(v.slice(0, -2) + 'ying');
+          else if (v.endsWith('e') && !v.endsWith('ee')) s.add(v.slice(0, -1) + 'ing');
+          else s.add(v + 'ing');
+        }
+        return s;
+      };
+      // Common phrasal verb + particle pairs that must never be torn apart across a breath pause
+      const phrasalParticleMap = {
+        through: makeVerbSet(
+          ['follow', 'go', 'walk', 'run', 'step', 'read', 'write', 'pass', 'push', 'pull', 'get', 'break', 'look', 'cut', 'put', 'flow', 'grow', 'live', 'work', 'sort', 'sift', 'scan', 'loop', 'iterate', 'trace', 'search', 'filter', 'cycle', 'fall', 'slip', 'bleed', 'burn', 'carry', 'come', 'drive', 'feed', 'move', 'pipe', 'route', 'see', 'send', 'stream', 'think', 'talk', 'wait'],
+          ['went', 'gone', 'ran', 'running', 'stepped', 'stepping', 'wrote', 'written', 'got', 'gotten', 'getting', 'broke', 'broken', 'cutting', 'putting', 'grew', 'grown', 'scanned', 'scanning', 'fell', 'fallen', 'slipped', 'slipping', 'bled', 'came', 'drove', 'driven', 'fed', 'saw', 'seen', 'sent', 'thought']
+        ),
+        over: makeVerbSet(
+          ['take', 'hand', 'switch', 'fail', 'cut', 'go', 'get', 'run', 'pass', 'carry', 'turn', 'talk', 'think', 'look', 'check', 'roll', 'gloss', 'fall', 'start', 'make', 'put', 'stop', 'spill', 'bleed', 'cross', 'flip', 'hang', 'hold', 'jump', 'keep', 'move', 'pull', 'push', 'read', 'send', 'skip', 'step', 'tip', 'walk', 'watch', 'win', 'work'],
+          ['took', 'taken', 'cutting', 'went', 'gone', 'got', 'gotten', 'getting', 'ran', 'running', 'thought', 'fell', 'fallen', 'made', 'putting', 'stopped', 'stopping', 'bled', 'flipped', 'flipping', 'hung', 'held', 'kept', 'sent', 'skipped', 'skipping', 'stepped', 'stepping', 'tipped', 'tipping', 'won', 'winning']
+        ),
+        into: makeVerbSet(
+          ['run', 'call', 'look', 'dig', 'dive', 'tap', 'turn', 'break', 'split', 'feed', 'plug', 'hook', 'factor', 'tie', 'get', 'fall', 'bump', 'go', 'put', 'pass', 'load', 'merge', 'convert', 'compile', 'translate', 'parse', 'map', 'pack', 'pour', 'push', 'read', 'route', 'roll', 'write', 'bake', 'build', 'check', 'chunk', 'copy', 'cut', 'divide', 'drain', 'drop', 'dump', 'encode', 'enter', 'fit', 'flatten', 'flush', 'fold', 'group', 'grow', 'hash', 'inject', 'insert', 'integrate', 'join', 'jump', 'log', 'migrate', 'mix', 'move', 'partition', 'pipe', 'pull', 'resolve', 'save', 'send', 'serialize', 'shard', 'shift', 'sign', 'sink', 'slice', 'slip', 'sort', 'spill', 'step', 'stream', 'switch', 'sync', 'take', 'throw', 'transform', 'walk'],
+          ['ran', 'running', 'dug', 'digging', 'tapped', 'tapping', 'broke', 'broken', 'splitting', 'fed', 'plugged', 'plugging', 'got', 'gotten', 'getting', 'fell', 'fallen', 'went', 'gone', 'putting', 'mapped', 'mapping', 'wrote', 'written', 'built', 'cutting', 'dropped', 'dropping', 'fitted', 'fitting', 'grew', 'grown', 'logged', 'logging', 'sent', 'sank', 'sunk', 'slipped', 'slipping', 'stepped', 'stepping', 'took', 'taken', 'threw', 'thrown']
+        ),
+        on: makeVerbSet(
+          ['take', 'rely', 'depend', 'focus', 'build', 'base', 'work', 'move', 'hold', 'pass', 'keep', 'carry', 'turn', 'switch', 'put', 'run', 'call', 'pick', 'hit', 'add', 'go', 'act', 'count', 'lock', 'sync', 'hang', 'latch', 'lean', 'live', 'log', 'sign', 'spin', 'stay', 'step', 'touch', 'wait', 'watch', 'write', 'read', 'clamp', 'click', 'decide', 'drag', 'draw', 'dwell', 'expand', 'fail', 'fall', 'feed', 'get', 'improve', 'insist', 'iterate', 'join', 'jump', 'land', 'look', 'operate', 'plan', 'play', 'push', 'reflect', 'report', 'settle', 'sit', 'stand', 'stick', 'tag', 'tack', 'trigger', 'fire'],
+          ['took', 'taken', 'built', 'held', 'kept', 'putting', 'ran', 'running', 'hitting', 'went', 'gone', 'hung', 'logged', 'logging', 'spun', 'spinning', 'stepped', 'stepping', 'wrote', 'written', 'dragged', 'dragging', 'drew', 'drawn', 'fell', 'fallen', 'fed', 'got', 'gotten', 'getting', 'planned', 'planning', 'sat', 'sitting', 'stood', 'stuck', 'tagged', 'tagging']
+        ),
+        in: makeVerbSet(
+          ['put', 'log', 'sign', 'opt', 'plug', 'lock', 'drop', 'fill', 'bake', 'build', 'step', 'zoom', 'zero', 'pass', 'check', 'call', 'give', 'take', 'keep', 'add', 'cut', 'send', 'fit', 'tie', 'kick', 'set', 'come', 'go', 'get', 'bring', 'break', 'read', 'write', 'cash', 'chime', 'clock', 'close', 'dial', 'dig', 'dive', 'fade', 'fall', 'fold', 'hand', 'hang', 'hold', 'hone', 'jump', 'key', 'lead', 'lean', 'let', 'live', 'mix', 'move', 'pack', 'phase', 'pipe', 'pitch', 'pour', 'pull', 'push', 'roll', 'run', 'scale', 'settle', 'sink', 'sit', 'slide', 'slip', 'stand', 'stay', 'stream', 'swap', 'sync', 'tap', 'throw', 'trade', 'tune', 'turn', 'walk', 'weigh', 'wire', 'work'],
+          ['putting', 'logged', 'logging', 'opted', 'opting', 'plugged', 'plugging', 'dropped', 'dropping', 'built', 'stepped', 'stepping', 'gave', 'given', 'took', 'taken', 'kept', 'cutting', 'sent', 'fitted', 'fitting', 'setting', 'came', 'went', 'gone', 'got', 'gotten', 'getting', 'brought', 'broke', 'broken', 'wrote', 'written', 'dug', 'digging', 'fell', 'fallen', 'hung', 'held', 'led', 'letting', 'ran', 'running', 'sank', 'sunk', 'sat', 'sitting', 'slid', 'slipped', 'slipping', 'stood', 'swapped', 'swapping', 'tapped', 'tapping', 'threw', 'thrown']
+        ),
+        against: makeVerbSet(
+          ['go', 'defend', 'guard', 'protect', 'run', 'push', 'check', 'validate', 'test', 'compare', 'match', 'weigh', 'hedge', 'buffer', 'act', 'back', 'balance', 'benchmark', 'bet', 'bump', 'clash', 'compete', 'count', 'decide', 'fight', 'hold', 'insure', 'lean', 'pit', 'play', 'race', 'react', 'retry', 'score', 'stand', 'strike', 'turn', 'verify', 'vote', 'warn', 'work'],
+          ['went', 'gone', 'ran', 'running', 'betting', 'fought', 'held', 'pitted', 'pitting', 'stood', 'struck']
+        ),
+        about: makeVerbSet(
+          ['talk', 'think', 'care', 'worry', 'reason', 'ask', 'know', 'learn', 'hear', 'tell', 'complain', 'warn', 'argue', 'bring', 'chat', 'come', 'feel', 'forget', 'go', 'guess', 'inquire', 'move', 'read', 'report', 'speak', 'wonder', 'write'],
+          ['thought', 'knew', 'known', 'heard', 'told', 'brought', 'chatted', 'chatting', 'came', 'felt', 'forgot', 'forgotten', 'went', 'gone', 'spoke', 'spoken', 'wrote', 'written']
+        ),
+        across: makeVerbSet(
+          ['come', 'run', 'get', 'cut', 'put', 'spread', 'carry', 'flow', 'go', 'jump', 'move', 'pass', 'reach', 'scale', 'send', 'span', 'stretch', 'sync', 'walk'],
+          ['came', 'ran', 'running', 'got', 'gotten', 'getting', 'cutting', 'putting', 'went', 'gone', 'sent', 'spanned', 'spanning']
+        ),
+        up: makeVerbSet(
+          ['clean', 'set', 'spin', 'scale', 'back', 'look', 'pick', 'bring', 'come', 'end', 'show', 'break', 'split', 'build', 'catch', 'follow', 'queue', 'warm', 'speed', 'ramp', 'stand', 'wire', 'hook', 'sync', 'lock', 'pile', 'free', 'open', 'wrap', 'sum', 'give', 'keep', 'make', 'start', 'wake', 'roll', 'fill', 'use', 'turn', 'pop', 'add', 'call', 'put', 'take', 'run', 'hit', 'sign', 'log', 'blow', 'boot', 'bump', 'bundle', 'burn', 'check', 'chop', 'clear', 'clog', 'close', 'count', 'crop', 'cut', 'dial', 'dig', 'divide', 'double', 'draw', 'drive', 'eat', 'fire', 'fix', 'flare', 'fold', 'get', 'go', 'grow', 'hang', 'head', 'heat', 'hold', 'jam', 'join', 'jump', 'key', 'kick', 'lay', 'lead', 'level', 'lift', 'light', 'line', 'link', 'list', 'load', 'mark', 'match', 'mess', 'mix', 'mock', 'mount', 'move', 'pack', 'pair', 'patch', 'pay', 'pipe', 'play', 'plug', 'point', 'power', 'prop', 'pull', 'pump', 'push', 'raise', 'read', 'rev', 'rig', 'ring', 'rise', 'round', 'save', 'seal', 'send', 'serve', 'shake', 'shape', 'shift', 'shoot', 'shut', 'sit', 'size', 'slice', 'slip', 'slow', 'snap', 'soak', 'sort', 'speak', 'spike', 'stack', 'stay', 'step', 'stick', 'stir', 'stock', 'stop', 'store', 'string', 'strip', 'surge', 'swallow', 'swap', 'sweep', 'swell', 'switch', 'tag', 'talk', 'tear', 'tee', 'think', 'throw', 'tidy', 'tie', 'tighten', 'time', 'top', 'touch', 'track', 'trade', 'trigger', 'trim', 'trip', 'tune', 'wait', 'walk', 'wash', 'watch', 'wear', 'weigh', 'wind', 'wipe', 'work', 'write', 'zip'],
+          ['setting', 'spun', 'spinning', 'brought', 'came', 'shown', 'broke', 'broken', 'splitting', 'built', 'caught', 'queuing', 'sped', 'stood', 'wrapped', 'wrapping', 'summed', 'summing', 'gave', 'given', 'kept', 'made', 'woke', 'woken', 'popped', 'popping', 'putting', 'took', 'taken', 'ran', 'running', 'hitting', 'logged', 'logging', 'blew', 'blown', 'chopped', 'chopping', 'clogged', 'clogging', 'cropped', 'cropping', 'cutting', 'dug', 'digging', 'drew', 'drawn', 'drove', 'driven', 'ate', 'eaten', 'got', 'gotten', 'getting', 'went', 'gone', 'grew', 'grown', 'hung', 'held', 'jammed', 'jamming', 'laid', 'led', 'lit', 'paid', 'plugged', 'plugging', 'propped', 'propping', 'revved', 'revving', 'rigged', 'rigging', 'rang', 'rung', 'rose', 'risen', 'sent', 'shook', 'shaken', 'shot', 'shutting', 'sat', 'sitting', 'slipped', 'slipping', 'snapped', 'snapping', 'spoke', 'spoken', 'stepped', 'stepping', 'stuck', 'stirred', 'stirring', 'stopped', 'stopping', 'strung', 'stripped', 'stripping', 'swapped', 'swapping', 'swept', 'swollen', 'tagged', 'tagging', 'tore', 'torn', 'thought', 'threw', 'thrown', 'topped', 'topping', 'trimmed', 'trimming', 'tripped', 'tripping', 'wore', 'worn', 'wound', 'wrote', 'written', 'zipped', 'zipping']
+        ),
+        down: makeVerbSet(
+          ['break', 'slow', 'shut', 'scale', 'tear', 'drill', 'narrow', 'track', 'fall', 'go', 'bring', 'cut', 'lock', 'turn', 'write', 'wind', 'cool', 'calm', 'pin', 'boil', 'put', 'take', 'run', 'back', 'beat', 'bend', 'bog', 'burn', 'clamp', 'clean', 'clear', 'close', 'come', 'count', 'crack', 'crash', 'dial', 'die', 'double', 'drag', 'drain', 'draw', 'drop', 'ease', 'face', 'filter', 'flag', 'flatten', 'flow', 'flush', 'get', 'grind', 'hand', 'hang', 'hold', 'hunt', 'jot', 'keep', 'kick', 'knock', 'lay', 'let', 'lie', 'load', 'log', 'look', 'mark', 'melt', 'move', 'note', 'pare', 'pass', 'pay', 'phase', 'pipe', 'play', 'pour', 'power', 'press', 'prune', 'pull', 'push', 'quiet', 'ramp', 'ratchet', 'read', 'roll', 'send', 'set', 'settle', 'shoot', 'shrink', 'sign', 'simmer', 'sink', 'sit', 'size', 'slim', 'slip', 'spin', 'split', 'stamp', 'stand', 'step', 'stick', 'stop', 'strike', 'strip', 'swap', 'switch', 'talk', 'tamp', 'tap', 'throttle', 'throw', 'tie', 'tone', 'topple', 'touch', 'trim', 'walk', 'water', 'wear', 'weigh', 'whittle', 'wipe', 'work'],
+          ['broke', 'broken', 'shutting', 'tore', 'torn', 'fell', 'fallen', 'went', 'gone', 'brought', 'cutting', 'wrote', 'written', 'wound', 'pinned', 'pinning', 'putting', 'took', 'taken', 'ran', 'running', 'beaten', 'bent', 'bogged', 'bogging', 'came', 'dragged', 'dragging', 'drew', 'drawn', 'dropped', 'dropping', 'flagged', 'flagging', 'got', 'gotten', 'getting', 'ground', 'hung', 'held', 'jotted', 'jotting', 'kept', 'laid', 'letting', 'lay', 'lain', 'logged', 'logging', 'paid', 'sent', 'setting', 'shot', 'shrank', 'shrunk', 'sank', 'sunk', 'sat', 'sitting', 'slimmed', 'slimming', 'slipped', 'slipping', 'spun', 'spinning', 'splitting', 'stood', 'stepped', 'stepping', 'stuck', 'stopped', 'stopping', 'struck', 'stripped', 'stripping', 'swapped', 'swapping', 'tapped', 'tapping', 'threw', 'thrown', 'trimmed', 'trimming', 'wore', 'worn']
+        ),
+        out: makeVerbSet(
+          ['time', 'roll', 'fan', 'max', 'opt', 'check', 'log', 'sign', 'carry', 'figure', 'find', 'rule', 'point', 'call', 'reach', 'swap', 'phase', 'filter', 'sort', 'work', 'try', 'test', 'lay', 'map', 'play', 'stand', 'watch', 'pull', 'push', 'send', 'put', 'give', 'cut', 'burn', 'run', 'pick', 'take', 'make', 'keep', 'break', 'drop', 'fall', 'clear', 'blow', 'act', 'ask', 'back', 'bail', 'balance', 'bear', 'black', 'blank', 'bleed', 'block', 'blur', 'bottom', 'branch', 'bring', 'build', 'burst', 'buy', 'cancel', 'carve', 'cash', 'cast', 'clean', 'clock', 'close', 'come', 'copy', 'count', 'cross', 'deal', 'die', 'dig', 'dish', 'drag', 'drain', 'draw', 'drown', 'dry', 'eat', 'echo', 'edit', 'emit', 'empty', 'even', 'factor', 'fade', 'farm', 'feed', 'feel', 'fill', 'finish', 'fire', 'fit', 'fizzle', 'flag', 'flame', 'flash', 'flatten', 'flesh', 'flip', 'flow', 'flush', 'fly', 'fork', 'freeze', 'get', 'go', 'grow', 'hand', 'hang', 'hash', 'head', 'hear', 'help', 'hide', 'hit', 'hold', 'iron', 'issue', 'jump', 'kick', 'knock', 'lead', 'leak', 'leave', 'let', 'level', 'lift', 'line', 'live', 'load', 'lock', 'look', 'lose', 'mail', 'mark', 'measure', 'melt', 'miss', 'move', 'open', 'pan', 'parse', 'pass', 'patch', 'pay', 'peel', 'pipe', 'plan', 'plot', 'plug', 'pop', 'pour', 'print', 'pump', 'punch', 'read', 'reason', 'ride', 'ring', 'rip', 'root', 'route', 'rub', 'scale', 'scope', 'scout', 'scrape', 'screen', 'scrub', 'search', 'see', 'seek', 'sell', 'serve', 'set', 'settle', 'shake', 'shift', 'ship', 'shoot', 'shout', 'show', 'shut', 'sift', 'single', 'sit', 'sketch', 'skip', 'sleep', 'slice', 'slip', 'smoke', 'smooth', 'snap', 'sniff', 'sound', 'space', 'span', 'speak', 'spell', 'spend', 'spill', 'spin', 'spit', 'split', 'spread', 'spring', 'stamp', 'start', 'starve', 'stay', 'step', 'stick', 'stop', 'stream', 'stretch', 'strike', 'string', 'strip', 'stub', 'sum', 'switch', 'sync', 'talk', 'tap', 'tear', 'tell', 'think', 'thin', 'throw', 'tick', 'tire', 'top', 'toss', 'trace', 'track', 'trade', 'triage', 'trickle', 'trip', 'tune', 'turn', 'walk', 'wash', 'wear', 'weed', 'weigh', 'win', 'wind', 'wipe', 'wire', 'write', 'zero', 'zone', 'zoom'],
+          ['fanned', 'fanning', 'opted', 'opting', 'logged', 'logging', 'found', 'swapped', 'swapping', 'laid', 'mapped', 'mapping', 'stood', 'sent', 'putting', 'gave', 'given', 'cutting', 'ran', 'running', 'took', 'taken', 'made', 'kept', 'broke', 'broken', 'dropped', 'dropping', 'fell', 'fallen', 'blew', 'blown', 'bore', 'borne', 'bled', 'blurred', 'blurring', 'brought', 'built', 'bought', 'came', 'dealt', 'dug', 'digging', 'dragged', 'dragging', 'drew', 'drawn', 'ate', 'eaten', 'emitted', 'emitting', 'fed', 'felt', 'fitted', 'fitting', 'flagged', 'flagging', 'flipped', 'flipping', 'flew', 'flown', 'froze', 'frozen', 'got', 'gotten', 'getting', 'went', 'gone', 'grew', 'grown', 'hung', 'heard', 'hid', 'hidden', 'hitting', 'held', 'led', 'left', 'letting', 'lost', 'panned', 'panning', 'paid', 'planned', 'planning', 'plotted', 'plotting', 'plugged', 'plugging', 'popped', 'popping', 'rode', 'ridden', 'rang', 'rung', 'ripped', 'ripping', 'rubbed', 'rubbing', 'scrubbed', 'scrubbing', 'saw', 'seen', 'sought', 'sold', 'setting', 'shook', 'shaken', 'shipped', 'shipping', 'shot', 'shown', 'shutting', 'sat', 'sitting', 'skipped', 'skipping', 'slept', 'slipped', 'slipping', 'snapped', 'snapping', 'spanned', 'spanning', 'spoke', 'spoken', 'spent', 'spun', 'spinning', 'spat', 'spitting', 'splitting', 'sprang', 'sprung', 'stepped', 'stepping', 'stuck', 'stopped', 'stopping', 'struck', 'strung', 'stripped', 'stripping', 'stubbed', 'stubbing', 'summed', 'summing', 'tapped', 'tapping', 'tore', 'torn', 'told', 'thought', 'thinned', 'thinning', 'threw', 'thrown', 'topped', 'topping', 'tripped', 'tripping', 'wore', 'worn', 'won', 'winning', 'wound', 'wrote', 'written']
+        ),
+        off: makeVerbSet(
+          ['cut', 'pay', 'trade', 'hand', 'kick', 'back', 'drop', 'fall', 'spin', 'split', 'wall', 'close', 'shut', 'turn', 'switch', 'call', 'put', 'take', 'keep', 'send', 'run', 'tell', 'show', 'stop', 'bleed', 'block', 'blow', 'boil', 'bounce', 'branch', 'break', 'brush', 'burn', 'buy', 'cap', 'carry', 'cast', 'check', 'chip', 'chop', 'clean', 'clear', 'click', 'clip', 'clock', 'come', 'cool', 'copy', 'cordon', 'count', 'die', 'drain', 'draw', 'drift', 'drive', 'dry', 'ease', 'edge', 'end', 'face', 'fade', 'fend', 'fight', 'finish', 'fire', 'fizzle', 'flag', 'flake', 'flip', 'flow', 'fly', 'fork', 'freeze', 'get', 'give', 'go', 'head', 'hold', 'jump', 'kill', 'knock', 'lay', 'lead', 'leak', 'leave', 'let', 'level', 'lift', 'live', 'load', 'lock', 'log', 'look', 'make', 'mark', 'mask', 'move', 'pack', 'pair', 'pare', 'pass', 'peel', 'phase', 'pick', 'pinch', 'pipe', 'play', 'pop', 'pour', 'power', 'pull', 'push', 'read', 'reel', 'ring', 'rip', 'roll', 'round', 'rub', 'scale', 'scrape', 'scratch', 'seal', 'section', 'see', 'sell', 'set', 'shake', 'shave', 'shed', 'shift', 'ship', 'shoot', 'shrug', 'sign', 'siphon', 'skim', 'skip', 'slack', 'slice', 'slide', 'slip', 'snap', 'spark', 'speed', 'spill', 'square', 'stave', 'stay', 'step', 'stick', 'strike', 'strip', 'swap', 'sweep', 'tail', 'taper', 'tear', 'tee', 'throw', 'tick', 'tie', 'tip', 'top', 'toss', 'touch', 'track', 'trigger', 'trim', 'trip', 'walk', 'ward', 'warn', 'wash', 'wave', 'wear', 'wean', 'whip', 'wipe', 'work', 'write', 'zone'],
+          ['cutting', 'paid', 'dropped', 'dropping', 'fell', 'fallen', 'spun', 'spinning', 'splitting', 'shutting', 'putting', 'took', 'taken', 'kept', 'sent', 'ran', 'running', 'told', 'shown', 'stopped', 'stopping', 'bled', 'blew', 'blown', 'broke', 'broken', 'bought', 'capped', 'capping', 'chipped', 'chipping', 'chopped', 'chopping', 'clipped', 'clipping', 'came', 'drew', 'drawn', 'drove', 'driven', 'fought', 'flagged', 'flagging', 'flipped', 'flipping', 'flew', 'flown', 'froze', 'frozen', 'got', 'gotten', 'getting', 'gave', 'given', 'went', 'gone', 'held', 'laid', 'led', 'left', 'letting', 'logged', 'logging', 'made', 'popped', 'popping', 'rang', 'rung', 'ripped', 'ripping', 'rubbed', 'rubbing', 'saw', 'seen', 'sold', 'setting', 'shook', 'shaken', 'shedding', 'shipped', 'shipping', 'shot', 'shrugged', 'shrugging', 'skimmed', 'skimming', 'skipped', 'skipping', 'slid', 'slipped', 'slipping', 'snapped', 'snapping', 'sped', 'stepped', 'stepping', 'stuck', 'struck', 'stripped', 'stripping', 'swapped', 'swapping', 'swept', 'tore', 'torn', 'threw', 'thrown', 'tipped', 'tipping', 'topped', 'topping', 'trimmed', 'trimming', 'tripped', 'tripping', 'wore', 'worn', 'whipped', 'whipping', 'wrote', 'written']
+        ),
+        back: makeVerbSet(
+          ['roll', 'fall', 'push', 'pull', 'call', 'give', 'put', 'take', 'cut', 'hit', 'send', 'scale', 'step', 'go', 'come', 'get', 'hold', 'keep', 'play', 'write', 'read', 'sync', 'bounce', 'drop', 'add', 'back', 'blow', 'bring', 'build', 'buy', 'carry', 'cast', 'check', 'circle', 'claw', 'click', 'climb', 'copy', 'count', 'crawl', 'creep', 'date', 'dial', 'die', 'double', 'drag', 'drain', 'draw', 'drift', 'drive', 'echo', 'ease', 'fail', 'feed', 'fight', 'fire', 'flash', 'flip', 'float', 'flow', 'flush', 'fly', 'fold', 'hand', 'hang', 'head', 'hear', 'jump', 'kick', 'knock', 'lay', 'lead', 'lean', 'leap', 'leave', 'let', 'link', 'live', 'load', 'lock', 'log', 'look', 'loop', 'mail', 'map', 'merge', 'migrate', 'mirror', 'move', 'pack', 'page', 'pare', 'pass', 'patch', 'pay', 'peel', 'phase', 'pick', 'ping', 'pipe', 'point', 'poll', 'pop', 'post', 'pour', 'print', 'pump', 'reach', 'redirect', 'rely', 'replay', 'report', 'reset', 'resolve', 'restore', 'return', 'revert', 'rewind', 'ring', 'route', 'run', 'save', 'see', 'seek', 'sell', 'serve', 'set', 'settle', 'shift', 'ship', 'shoot', 'show', 'shrink', 'shut', 'sign', 'sink', 'sit', 'skip', 'slide', 'slip', 'snap', 'speak', 'spin', 'split', 'spring', 'stand', 'start', 'stay', 'stick', 'stop', 'stream', 'stretch', 'strike', 'swap', 'sweep', 'swing', 'switch', 'talk', 'tap', 'tear', 'tell', 'think', 'throttle', 'throw', 'tick', 'tie', 'trace', 'track', 'trade', 'transfer', 'translate', 'trigger', 'trim', 'turn', 'walk', 'watch', 'wave', 'win', 'wind', 'wire', 'work', 'yield'],
+          ['fell', 'fallen', 'gave', 'given', 'putting', 'took', 'taken', 'cutting', 'hitting', 'sent', 'stepped', 'stepping', 'went', 'gone', 'came', 'got', 'gotten', 'getting', 'held', 'kept', 'wrote', 'written', 'dropped', 'dropping', 'blew', 'blown', 'brought', 'built', 'bought', 'crept', 'dragged', 'dragging', 'drew', 'drawn', 'drove', 'driven', 'fed', 'fought', 'flipped', 'flipping', 'flew', 'flown', 'hung', 'heard', 'laid', 'led', 'leapt', 'left', 'letting', 'logged', 'logging', 'mapped', 'mapping', 'paid', 'popped', 'popping', 'resetting', 'rewound', 'rang', 'rung', 'ran', 'running', 'saw', 'seen', 'sought', 'sold', 'setting', 'shipped', 'shipping', 'shot', 'shown', 'shrank', 'shrunk', 'shutting', 'sank', 'sunk', 'sat', 'sitting', 'skipped', 'skipping', 'slid', 'slipped', 'slipping', 'snapped', 'snapping', 'spoke', 'spoken', 'spun', 'spinning', 'splitting', 'sprang', 'sprung', 'stood', 'stuck', 'stopped', 'stopping', 'struck', 'swapped', 'swapping', 'swept', 'swung', 'tapped', 'tapping', 'tore', 'torn', 'told', 'thought', 'threw', 'thrown', 'trimmed', 'trimming', 'won', 'winning', 'wound']
+        ),
+        with: makeVerbSet(
+          ['deal', 'cope', 'comply', 'interfere', 'interact', 'stick', 'align', 'agree', 'disagree', 'clash', 'coexist', 'collide', 'compete', 'conflict', 'contend', 'cooperate', 'coordinate', 'correlate', 'correspond', 'dispense', 'engage', 'grapple', 'integrate', 'interface', 'live', 'mess', 'overlap', 'partner', 'reconcile', 'side', 'struggle', 'sync', 'synchronize', 'tamper', 'tinker', 'wrestle'],
+          ['dealt', 'stuck', 'overlapped', 'overlapping']
+        ),
+        behind: makeVerbSet(
+          ['fall', 'lag', 'leave', 'stay', 'drop', 'slip', 'trail', 'get', 'run', 'stand', 'hide', 'put', 'keep', 'sit', 'lie', 'lurk', 'remain', 'drift', 'sink', 'slide', 'follow', 'come', 'go', 'hang', 'hold', 'pull', 'push', 'move', 'step', 'back', 'rally', 'wait', 'live', 'work', 'queue', 'pile', 'stack'],
+          ['fell', 'fallen', 'lagged', 'lagging', 'left', 'dropped', 'dropping', 'slipped', 'slipping', 'got', 'gotten', 'getting', 'ran', 'running', 'stood', 'hid', 'hidden', 'putting', 'kept', 'sat', 'sitting', 'lay', 'lain', 'sank', 'sunk', 'slid', 'came', 'went', 'gone', 'hung', 'held', 'stepped', 'stepping', 'queuing']
+        ),
+        around: makeVerbSet(
+          ['work', 'route', 'wrap', 'get', 'go', 'loop', 'turn', 'pass', 'move', 'come', 'stick', 'hang', 'build', 'design', 'center', 'revolve', 'spin', 'switch', 'shop', 'play', 'mess', 'poke', 'look', 'ask', 'send', 'carry', 'throw', 'kick', 'jump', 'bounce', 'fail', 'fall', 'flow', 'fly', 'gather', 'group', 'hand', 'hover', 'keep', 'lay', 'lead', 'lie', 'live', 'mill', 'orbit', 'plan', 'pivot', 'pull', 'push', 'put', 'rally', 'reach', 'read', 'redirect', 'roll', 'run', 'scatter', 'shift', 'sit', 'skip', 'slide', 'slip', 'spread', 'stand', 'stay', 'step', 'stop', 'structure', 'swap', 'swing', 'take', 'talk', 'think', 'walk', 'wait', 'watch', 'write'],
+          ['wrapped', 'wrapping', 'got', 'gotten', 'getting', 'went', 'gone', 'came', 'stuck', 'hung', 'built', 'spun', 'spinning', 'shopped', 'shopping', 'sent', 'threw', 'thrown', 'fell', 'fallen', 'flew', 'flown', 'kept', 'laid', 'led', 'lay', 'lain', 'planned', 'planning', 'putting', 'ran', 'running', 'sat', 'sitting', 'skipped', 'skipping', 'slid', 'slipped', 'slipping', 'stood', 'stepped', 'stepping', 'stopped', 'stopping', 'swapped', 'swapping', 'swung', 'took', 'taken', 'thought', 'wrote', 'written']
+        ),
+        onto: makeVerbSet(
+          ['hold', 'hang', 'latch', 'lock', 'keep', 'pass', 'map', 'write', 'push', 'add', 'build', 'hook', 'log', 'sign', 'step', 'move', 'jump', 'load', 'copy', 'deploy', 'migrate', 'fail', 'switch', 'run', 'put', 'stick', 'clamp', 'attach', 'bolt', 'tack', 'bind', 'bring', 'carry', 'cast', 'chain', 'climb', 'clip', 'commit', 'connect', 'convert', 'drag', 'drop', 'dump', 'emit', 'fall', 'feed', 'flush', 'forward', 'get', 'glue', 'go', 'graft', 'hand', 'hop', 'land', 'layer', 'lean', 'link', 'merge', 'mount', 'pack', 'patch', 'pin', 'pipe', 'place', 'plug', 'point', 'pop', 'pour', 'project', 'pull', 'publish', 'queue', 'read', 'redirect', 'replay', 'replicate', 'route', 'save', 'schedule', 'send', 'serialize', 'shift', 'ship', 'slide', 'slip', 'snap', 'spill', 'spin', 'splice', 'spread', 'stack', 'store', 'stream', 'sync', 'tag', 'take', 'tap', 'throw', 'tie', 'transfer', 'turn', 'walk', 'wire'],
+          ['held', 'hung', 'kept', 'mapped', 'mapping', 'wrote', 'written', 'built', 'logged', 'logging', 'stepped', 'stepping', 'ran', 'running', 'putting', 'stuck', 'bound', 'brought', 'clipped', 'clipping', 'committed', 'committing', 'dragged', 'dragging', 'dropped', 'dropping', 'emitted', 'emitting', 'fell', 'fallen', 'fed', 'got', 'gotten', 'getting', 'went', 'gone', 'hopped', 'hopping', 'pinned', 'pinning', 'plugged', 'plugging', 'popped', 'popping', 'queuing', 'sent', 'shipped', 'shipping', 'slid', 'slipped', 'slipping', 'snapped', 'snapping', 'spun', 'spinning', 'tagged', 'tagging', 'took', 'taken', 'tapped', 'tapping', 'threw', 'thrown']
+        ),
+        upon: makeVerbSet(
+          ['rely', 'depend', 'build', 'act', 'call', 'draw', 'base', 'agree', 'decide', 'count', 'touch', 'expand', 'improve', 'wait', 'insist', 'focus', 'settle', 'check', 'look', 'take', 'put', 'come', 'hit', 'stumble', 'fall', 'trigger', 'fire', 'operate', 'iterate', 'reflect', 'hinge', 'rest', 'turn', 'lean', 'border', 'capitalize', 'center', 'converge', 'dwell', 'embark', 'encroach', 'enforce', 'enter', 'feed', 'fix', 'force', 'impose', 'infringe', 'intrude', 'keep', 'land', 'latch', 'lay', 'lock', 'pass', 'pounce', 'press', 'prevail', 'pull', 'push', 'read', 'run', 'seize', 'send', 'set', 'sit', 'speak', 'stand', 'step', 'stick', 'strike', 'sync', 'talk', 'tap', 'think', 'throw', 'tread', 'vote', 'walk', 'watch', 'weigh', 'work', 'write'],
+          ['built', 'drew', 'drawn', 'took', 'taken', 'putting', 'came', 'hitting', 'fell', 'fallen', 'fed', 'kept', 'laid', 'ran', 'running', 'sent', 'setting', 'sat', 'sitting', 'spoke', 'spoken', 'stood', 'stepped', 'stepping', 'stuck', 'struck', 'tapped', 'tapping', 'thought', 'threw', 'thrown', 'trod', 'trodden', 'wrote', 'written']
+        ),
+        along: makeVerbSet(
+          ['pass', 'go', 'come', 'move', 'bring', 'carry', 'get', 'play', 'run', 'send', 'tag', 'follow', 'flow', 'propagate', 'forward', 'walk', 'read', 'keep', 'take', 'push', 'pull', 'drag', 'slide', 'live', 'work', 'string', 'bump', 'coast', 'crawl', 'creep', 'cruise', 'drift', 'drive', 'fall', 'feed', 'float', 'glide', 'hand', 'help', 'hitch', 'hum', 'jump', 'lead', 'march', 'pace', 'pipe', 'ride', 'roll', 'route', 'sail', 'scale', 'shift', 'ship', 'skip', 'slip', 'speed', 'spin', 'step', 'stream', 'stretch', 'sweep', 'talk', 'tow', 'travel', 'trickle', 'zip'],
+          ['went', 'gone', 'came', 'brought', 'got', 'gotten', 'getting', 'ran', 'running', 'sent', 'tagged', 'tagging', 'kept', 'took', 'taken', 'dragged', 'dragging', 'slid', 'strung', 'crept', 'drove', 'driven', 'fell', 'fallen', 'fed', 'hummed', 'humming', 'led', 'rode', 'ridden', 'shipped', 'shipping', 'skipped', 'skipping', 'slipped', 'slipping', 'sped', 'spun', 'spinning', 'stepped', 'stepping', 'swept', 'zipped', 'zipping']
+        ),
+        beyond: makeVerbSet(
+          ['go', 'scale', 'grow', 'extend', 'reach', 'move', 'push', 'look', 'think', 'step', 'stretch', 'expand', 'live', 'last', 'run', 'jump', 'leap', 'rise', 'spike', 'climb', 'pass', 'drift', 'fall', 'get', 'see', 'build'],
+          ['went', 'gone', 'grew', 'grown', 'thought', 'stepped', 'stepping', 'ran', 'running', 'leapt', 'rose', 'risen', 'fell', 'fallen', 'got', 'gotten', 'getting', 'saw', 'seen', 'built']
+        ),
+        below: makeVerbSet(
+          ['fall', 'drop', 'dip', 'sink', 'stay', 'keep', 'go', 'slip', 'run', 'sit', 'remain', 'scale', 'shrink', 'plunge', 'slide', 'descend'],
+          ['fell', 'fallen', 'dropped', 'dropping', 'dipped', 'dipping', 'sank', 'sunk', 'kept', 'went', 'gone', 'slipped', 'slipping', 'ran', 'running', 'sat', 'sitting', 'shrank', 'shrunk', 'slid']
+        ),
+        above: makeVerbSet(
+          ['rise', 'go', 'spike', 'jump', 'climb', 'grow', 'stay', 'keep', 'sit', 'stand', 'scale', 'surge', 'soar', 'push', 'move', 'float', 'hover', 'remain'],
+          ['rose', 'risen', 'went', 'gone', 'grew', 'grown', 'kept', 'sat', 'sitting', 'stood']
+        ),
+        toward: makeVerbSet(
+          ['lean', 'move', 'point', 'shift', 'push', 'work', 'head', 'gravitate', 'trend', 'drift', 'converge', 'steer', 'bend', 'curve', 'face', 'look', 'march', 'migrate', 'orient', 'progress', 'reach', 'run', 'scale', 'slide', 'step', 'tilt', 'turn', 'walk'],
+          ['bent', 'ran', 'running', 'slid', 'stepped', 'stepping']
+        ),
+        towards: makeVerbSet(
+          ['lean', 'move', 'point', 'shift', 'push', 'work', 'head', 'gravitate', 'trend', 'drift', 'converge', 'steer', 'bend', 'curve', 'face', 'look', 'march', 'migrate', 'orient', 'progress', 'reach', 'run', 'scale', 'slide', 'step', 'tilt', 'turn', 'walk'],
+          ['bent', 'ran', 'running', 'slid', 'stepped', 'stepping']
+        )
+      };
+      const isPhrasalSplit = (prevW, nextW) => Boolean(phrasalParticleMap[nextW] && phrasalParticleMap[nextW].has(prevW));
+
       const strictBadEndings = new Set([
         'a', 'an', 'the', 'your', 'my', 'our', 'their', 'his', 'her', 'its', 'this', 'that', 'these', 'those',
-        'some', 'any', 'every', 'each', 'no', 'one', 'two', 'three', 'all', 'both', 'many', 'most', 'few',
+        'some', 'any', 'every', 'each', 'no', 'one', 'two', 'three', 'all', 'both', 'many', 'few',
         'in', 'of', 'to', 'for', 'with', 'on', 'at', 'by', 'from', 'into', 'about', 'as', 'over', 'under', 'between', 'through', 'than',
+        'during', 'across', 'inside', 'outside', 'without', 'within', 'via', 'until', 'unless', 'against', 'toward', 'towards', 'beyond',
+        'versus', 'vs', 'vs.', 'instead', 'because', 'although', 'though', 'whereas', 'whose', 'whom', 'per', 'able', 'using',
         'and', 'or', 'but', 'so', 'if', 'when', 'where', 'while', 'which', 'who', 'what', 'why', 'how', 'whether',
         'be', 'been', 'being', 'do', 'does', 'did', 'can', 'could', 'would', 'should', 'will', 'might', 'may',
         'have', 'has', 'had', 'not', "don't", "doesn't", "can't", "won't", "wouldn't", "didn't", "isn't", "aren't",
-        'very', 'just', 'only', 'also', 'even', 'still', 'already', 'too', 'right', 'more', 'less',
+        'very', 'just', 'only', 'also', 'even', 'still', 'already', 'too', 'right', 'more', 'less', 'often', 'always', 'rarely',
         'new', 'old', 'big', 'small', 'large', 'high', 'low', 'first', 'last', 'next', 'same', 'other', 'different',
-        'exact', 'external', 'internal', 'main', 'single', 'multiple', 'slow', 'fast', 'real', 'heavy', 'plain', 'raw', 'busy', 'hot', 'long', 'short',
-        'messy', 'bad', 'good', 'best', 'worst', 'major', 'core', 'simple', 'simpler', 'mutable', 'duplicate', 'partial', 'later', 'earlier', 'restricted', 'hidden', 'multi-column', 'sql', 'python', 'django', 'rag', 'postgres', 'finance', 'wallet', 'pricing', 'user', 'system',
-        'suppose', 'imagine', 'make', 'made', 'take', 'takes', 'give', 'gives', 'keep', 'keeps', 'stop', 'stops', 'call', 'calls', 'send', 'sends', 'use', 'uses', 'pick', 'run', 'runs', 'hit', 'hits', 'put', 'puts', 'add', 'adds', 'cut', 'cuts', 'say', 'says', 'saying', 'walk', 'tell', 'show', 'let', 'lets', "let's", 'try', 'trying', 'need', 'needs', 'want', 'wants', 'sure'
+        'exact', 'external', 'internal', 'main', 'single', 'double', 'multiple', 'slow', 'fast', 'real', 'heavy', 'plain', 'raw', 'busy', 'hot', 'long', 'short',
+        'messy', 'bad', 'good', 'best', 'worst', 'major', 'core', 'simple', 'simpler', 'mutable', 'duplicate', 'extra', 'stale', 'partial', 'later', 'earlier', 'restricted', 'hidden', 'multi-column',
+        'concurrent', 'parallel', 'shared', 'atomic', 'idempotent', 'distributed', 'async', 'downstream', 'upstream', 'incoming', 'outgoing',
+        'suppose', 'imagine', 'walk', 'let', 'lets', "let's", 'try', 'trying', 'need', 'needs', 'want', 'wants', 'sure'
       ]);
-      const clauseEndOk = new Set(['is', 'are', 'was', 'were', 'you', 'we', 'they', 'it', 'them', 'me']);
+      // Verbs that shouldn't split from their direct object or particle, but CAN pause cleanly before a clause link or non-particle adverbial prep (e.g. "can call · during", "that runs · when")
+      const verbEndOnlyBeforeLink = new Set([
+        'make', 'made', 'take', 'takes', 'give', 'gives', 'keep', 'keeps', 'stop', 'stops',
+        'call', 'calls', 'send', 'sends', 'use', 'uses', 'pick', 'picks', 'run', 'runs', 'hit', 'hits',
+        'put', 'puts', 'add', 'adds', 'cut', 'cuts', 'say', 'says', 'saying', 'tell', 'show'
+      ]);
+      // Noun-modifiers that stay bound to a following noun ("SQL locks", "user writes", "table locks", "traffic spikes") but CAN end a phrase before clause links/relatives/prepositions ("to a user · who lost access")
+      const nounModifiers = new Set([
+        'sql', 'python', 'django', 'rag', 'postgres', 'finance', 'wallet', 'pricing', 'user', 'system',
+        'table', 'database', 'traffic', 'cache', 'billing', 'payment', 'health', 'status', 'webhook'
+      ]);
+      const singularDets = new Set(['a', 'an', 'each', 'every', 'this', 'that', 'one']);
+      // Pure auxiliaries, modals, determiners, pronouns, and adverbs that can never be the head noun of a compound noun ("RAG has", "database every")
+      const neverNounHead = new Set([
+        'is', 'are', 'was', 'were', 'be', 'been', 'being',
+        'has', 'have', 'had', 'do', 'does', 'did',
+        'can', 'could', 'will', 'would', 'should', 'may', 'might', 'must',
+        'a', 'an', 'the', 'this', 'that', 'these', 'those',
+        'my', 'your', 'our', 'their', 'his', 'her', 'its',
+        'every', 'each', 'all', 'both', 'some', 'any', 'no',
+        'i', 'you', 'we', 'they', 'he', 'she', 'it', 'there', 'here', 'not', 'never', 'still', 'also', 'already'
+      ]);
+      const clauseEndOk = new Set(['is', 'are', 'was', 'were', 'you', 'we', 'they', 'it', 'them', 'me', 'most']);
       const softBadEndings = new Set([
         'explain', 'change', 'handle', 'prevent', 'measure', 'check', 'fix', 'build', 'built', 'write', 'read', 'load', 'loading', 'chunk', 'scale', 'index', 'indexed', 'stored', 'saved', 'cached', 'running', 'calling', 'creating', 'using', 'picking', 'getting', 'sending'
       ]);
@@ -6537,13 +7050,7 @@
         const words = text.split(' ').filter(Boolean);
         if (words.length <= 5) return [text];
 
-        const insideQuoteBefore = new Array(words.length).fill(false);
-        let qOpen = false;
-        for (let i = 0; i < words.length; i++) {
-          insideQuoteBefore[i] = qOpen;
-          const qc = (words[i].match(/["“”]/g) || []).length;
-          if (qc % 2 === 1) qOpen = !qOpen;
-        }
+        const insideQuoteBefore = computeSpanStates(words.join(' '), words).before;
 
         const ideal = Math.min(4.5, words.length / Math.ceil(words.length / 4.5));
 
@@ -6569,6 +7076,29 @@
 
         const allowStrictSix = words.length === 6;
 
+        const isSubordAt = (idx) => {
+          if (idx < 0 || idx >= words.length) return false;
+          const w = normWord(words[idx]);
+          if (subordStarters.has(w)) return true;
+          if (w === 'once') {
+            if (/[,;:.?!]$/.test(words[idx])) return false;
+            if (words.length - idx < 3) return false;
+            const pW = idx > 0 ? normWord(words[idx - 1]) : '';
+            const nW = idx + 1 < words.length ? normWord(words[idx + 1]) : '';
+            const n2W = idx + 2 < words.length ? normWord(words[idx + 2]) : '';
+            if (!nW || onceAdverbBefore.has(pW)) return false;
+            if (onceFreqDets.has(nW) && (onceTimeUnits.has(n2W) || /^\d+$/.test(n2W) || onceNumWords.has(n2W))) return false;
+            if (nW === 'there') return onceThereVerbs.has(n2W);
+            if (onceAdverbAfter.has(nW) || (nW.endsWith('ly') && !onceLyNouns.has(nW))) return false;
+            if (relativeStarters.has(pW) && !onceClauseStarters.has(nW)) return false;
+            if (onceClauseStarters.has(nW)) return true;
+            // Bare subject noun + predicate (e.g. "once traffic drops back to normal", "once replicas catch up")
+            if (/^[a-z0-9]/.test(nW) && !onceTimeUnits.has(nW) && n2W && !onceAdverbAfter.has(n2W)) return true;
+            return false;
+          }
+          return false;
+        };
+
         // Priority 2: Best sense-making natural breath split (target 3–5 words, max 6 words)
         let bestIdx = -1;
         let bestScore = -Infinity;
@@ -6582,15 +7112,25 @@
           const rightLen = words.length - i;
 
           if (strictBadEndings.has(prevW)) continue;
-          const nextIsClauseLink = subordStarters.has(nextW) || coordStarters.has(nextW) || (stickToNextStarter.has(nextW) && (subordStarters.has(nextNextW) || coordStarters.has(nextNextW)));
-          if (clauseEndOk.has(prevW) && !nextIsClauseLink && !prepStarters.has(nextW)) continue;
-          if (leftLen < 3 && !nextIsClauseLink && !/,$/.test(words[i - 1])) continue;
+          if (isPhrasalSplit(prevW, nextW)) continue;
+          if ((prevW === 'before' || prevW === 'after' || prevW === 'since') && !coordStarters.has(nextW)) continue;
+          const nextIsSubord = isSubordAt(i);
+          if (nextW === 'once' && !nextIsSubord) continue;
+          const nextIsStickLink = stickToNextStarter.has(nextW) && (isSubordAt(i + 1) || coordStarters.has(nextNextW));
+          const nextIsClauseLink = nextIsSubord || coordStarters.has(nextW) || nextIsStickLink;
+          const nextIsRelOrWh = relativeStarters.has(nextW) || whStarters.has(nextW);
+          const prevPrevW = i >= 2 ? normWord(words[i - 2]) : '';
+          const isSingularSubjVerb = singularDets.has(prevPrevW) && /s$/.test(nextW) && !/(?:ss|us|is)$/.test(nextW);
+          if (verbEndOnlyBeforeLink.has(prevW) && !nextIsClauseLink && !nonParticlePreps.has(nextW)) continue;
+          if (nounModifiers.has(prevW) && !isSingularSubjVerb && !neverNounHead.has(nextW) && !nextIsClauseLink && !nextIsRelOrWh && !prepStarters.has(nextW)) continue;
+          if (clauseEndOk.has(prevW) && !nextIsClauseLink && !prepStarters.has(nextW) && !nextIsRelOrWh) continue;
+          if (leftLen < 3 && !nextIsClauseLink && !/,$/.test(words[i - 1]) && !(whStarters.has(nextW) && rightLen >= 3)) continue;
           if (rightLen < 2) continue;
 
           let score = -1;
-          if (stickToNextStarter.has(nextW) && (subordStarters.has(nextNextW) || coordStarters.has(nextNextW))) {
+          if (nextIsStickLink) {
             score = 100;
-          } else if (subordStarters.has(nextW)) {
+          } else if (nextIsSubord) {
             score = 96;
           } else if (relativeStarters.has(nextW) && !transitiveBeforeThat.has(prevW)) {
             score = 86;
@@ -6598,16 +7138,16 @@
             score = 80;
           } else if (prepStarters.has(nextW) && !softBadEndings.has(prevW)) {
             score = 68;
-          } else if (whStarters.has(nextW) && !allowStrictSix) {
-            score = 54;
-          } else if (!allowStrictSix && actionVerbs.has(nextW) && !softBadEndings.has(prevW)) {
+          } else if (whStarters.has(nextW) && !allowStrictSix && rightLen >= 3) {
+            score = 64;
+          } else if (!allowStrictSix && (actionVerbs.has(nextW) || (nextW === 'times' && nextNextW === 'out') || ((nextW === 'slow' || nextW === 'slows') && nextNextW === 'down')) && !softBadEndings.has(prevW)) {
             score = 48;
           } else if (!allowStrictSix && !softBadEndings.has(prevW) && words.length >= 7) {
             score = 22;
           }
 
           if (score < 0) continue;
-          if (softBadEndings.has(prevW)) score -= 22;
+          if (softBadEndings.has(prevW) && !whStarters.has(nextW) && !nextIsSubord) score -= 22;
           if (allowStrictSix && score < 76) continue;
 
           score -= Math.abs(leftLen - ideal) * 6;
@@ -6618,10 +7158,33 @@
         }
 
         if (bestIdx === -1 && words.length >= 7) {
+          const isAdvOnceAt = idx => normWord(words[idx]) === 'once' && !isSubordAt(idx);
+          const isSgSubjVerbAt = idx => idx >= 2 && singularDets.has(normWord(words[idx - 2])) && /s$/.test(normWord(words[idx])) && !/(?:ss|us|is)$/.test(normWord(words[idx]));
           for (let i = 3; i <= Math.min(6, words.length - 2); i++) {
             if (insideQuoteBefore[i]) continue;
             const prevW = normWord(words[i - 1]);
-            if (!strictBadEndings.has(prevW)) { bestIdx = i; break; }
+            const nextW = normWord(words[i]);
+            if (!strictBadEndings.has(prevW) && !verbEndOnlyBeforeLink.has(prevW) && (!nounModifiers.has(prevW) || isSgSubjVerbAt(i) || neverNounHead.has(nextW)) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
+          }
+          if (bestIdx === -1 && !insideQuoteBefore[2]) {
+            const prevW = normWord(words[1]);
+            const nextW = normWord(words[2]);
+            if (!strictBadEndings.has(prevW) && !verbEndOnlyBeforeLink.has(prevW) && !nounModifiers.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(2)) { bestIdx = 2; }
+          }
+          if (bestIdx === -1) {
+            for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
+              if (insideQuoteBefore[i]) continue;
+              const prevW = normWord(words[i - 1]);
+              const nextW = normWord(words[i]);
+              if (!strictBadEndings.has(prevW) && !verbEndOnlyBeforeLink.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
+            }
+          }
+          if (bestIdx === -1) {
+            for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
+              if (insideQuoteBefore[i]) continue;
+              const prevW = normWord(words[i - 1]);
+              if (!strictBadEndings.has(prevW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
+            }
           }
           if (bestIdx === -1) {
             for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
@@ -6659,11 +7222,11 @@
         let sep = '';
         if (idx < finalPhrases.length - 1) {
           if (item.pauseType === 'dash') {
-            sep = '<span class="spoken-pause is-strong" aria-hidden="true">—</span>';
+            sep = '<span class="spoken-pause is-strong" aria-hidden="true">—</span> ';
           } else if (item.pauseType === 'sentence' || item.pauseType === 'comma') {
-            sep = '<span class="spoken-pause is-strong" aria-hidden="true">·</span>';
+            sep = '<span class="spoken-pause is-strong" aria-hidden="true">·</span> ';
           } else {
-            sep = '<span class="spoken-pause" aria-hidden="true">·</span>';
+            sep = '<span class="spoken-pause" aria-hidden="true">·</span> ';
           }
         }
         return `<span class="spoken-chunk" data-chunk-color="${col}">${esc(item.text)}</span>${sep}`;
@@ -6915,8 +7478,8 @@
             const probeList = Array.isArray(q.probes) && q.probes.length ? q.probes : [];
 
             bodyInner = `
-              <div class="prompt-box" data-prompt-stage="${esc(st.key)}" style="padding:12px 16px">
-                <div class="prompt-bar no-print" style="margin-bottom:6px;gap:6px">
+              <div class="prompt-box is-core-flat" data-prompt-stage="${esc(st.key)}">
+                <div class="prompt-bar no-print">
                   <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
                     ${showingGen ? `<span class="chip chip-blue" style="padding:1px 7px;font-size:0.68rem">Generalized</span>` : ''}
                     ${q.resumeClaimTag ? `<span class="chip chip-amber iv-private-only" style="padding:1px 7px;font-size:0.68rem">${esc(q.resumeClaimTag)}</span>` : ''}
@@ -6927,19 +7490,18 @@
                         ${showingGen ? '← Resume' : 'Generalized'}
                       </button>
                     ` : ''}
-                    <button class="btn btn-sm btn-copy-prompt" type="button" data-copy-raw="${esc(activePromptText)}">Copy</button>
                     <button class="btn btn-sm btn-mark-asked ${sData.asked ? 'is-asked' : ''} iv-private-only"
                             type="button" data-toggle-asked="${esc(st.key)}" aria-pressed="${sData.asked}">
                       ${sData.asked ? `✓ Asked${sData.askedAtLabel ? ` (${esc(sData.askedAtLabel)})` : ''}` : '☐ Mark Asked'}
                     </button>
                   </div>
                 </div>
-                <p class="spoken-question-flow" style="margin:2px 0 0">${renderHumanSpokenHtml(activePromptText, showingGen ? ['teal', 'blue', 'emerald', 'amber'] : ['blue', 'emerald', 'amber', 'violet'])}</p>
+                <p class="spoken-question-flow">${renderHumanSpokenHtml(activePromptText, showingGen ? ['teal', 'blue', 'emerald', 'amber'] : ['blue', 'emerald', 'amber', 'violet'])}</p>
                 ${probeList.length ? `
-                  <div class="iv-private-only" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border-subtle);display:flex;flex-direction:column;gap:8px">
+                  <div class="iv-private-only core-followup-list">
                     ${probeList.map((pr, idx) => `
-                      <p class="spoken-question-flow" style="font-size:1.02rem;line-height:1.95;margin:0">
-                        <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted);margin-right:8px">${probeList.length > 1 ? `Follow-up ${idx + 1} →` : 'Follow-up →'}</span>${renderHumanSpokenHtml(pr.question)}
+                      <p class="spoken-question-flow is-followup">
+                        <span class="core-followup-label">${probeList.length > 1 ? `Follow-up ${idx + 1} →` : 'Follow-up →'}</span> ${renderHumanSpokenHtml(pr.question)}
                       </p>
                     `).join('')}
                   </div>
@@ -6969,7 +7531,7 @@
           const cardColorAttr = (st.kind === 'core' && sData.cardColor && sData.cardColor !== 'none') ? `data-card-color="${esc(sData.cardColor)}"` : '';
 
           return `
-            <article class="stage-card ${extraClass} ${isDeckActive ? 'is-deck-active' : ''} ${isCatHidden ? 'is-cat-hidden' : ''} ${isCurrent ? 'is-active-stage' : ''} ${sData.asked ? 'is-covered' : ''}"
+            <article class="stage-card ${st.kind === 'core' ? 'is-core-stage' : ''} ${extraClass} ${isDeckActive ? 'is-deck-active' : ''} ${isCatHidden ? 'is-cat-hidden' : ''} ${isCurrent ? 'is-active-stage' : ''} ${sData.asked ? 'is-covered' : ''}"
                      id="stage-${esc(st.key)}" data-stage-card="${esc(st.key)}" ${cardColorAttr}>
               ${st.kind !== 'core' ? `
                 <div class="stage-head">
@@ -6979,7 +7541,7 @@
                   </div>
                 </div>
               ` : ''}
-              <div class="stage-body" ${st.kind === 'core' ? 'style="padding:14px 16px"' : ''}>
+              <div class="stage-body">
                 ${bodyInner}
                 <div class="stage-foot">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -8438,31 +9000,34 @@
         showToast('Downloaded live-interview-plan-qr.png');
       });
 
-      // Helper: merge anonymized suggestedClaimsToProbe into local candidate checklist
+      // Helper: load new curated plan, auto-clean previous live interview notes/marks/timer (preserving uploaded resume & Discovery Notes), zero switch-warning banner
       const applyImportedCuratedPlan = (parsed) => {
+        const prevResumeRaw = sessionState?.candidate?.resumeRaw || '';
         curatedBlueprint = parsed.data;
         safeStorageSet(STORAGE_KEY_CURATED, JSON.stringify(curatedBlueprint));
+        const nextFp = computePlanFingerprint();
+        sessionState = createEmptySessionState(nextFp);
+        sessionState.candidate.resumeRaw = prevResumeRaw;
+        uiState.planSwitchNotice = null;
         uiState.activeCategoryId = 'all';
         uiState.unaskedOnly = false;
         uiState.deckCursorByCategory = {};
+        uiState.openFollowupStages = {};
+        uiState.openNotesStages = {};
+        uiState.decisionDrawerOpen = false;
         let addedClaims = 0;
         if (Array.isArray(parsed.suggestedClaims) && parsed.suggestedClaims.length) {
-          const existing = new Set((sessionState.candidate.claimsToProbe || []).map(c => c.text.toLowerCase()));
           parsed.suggestedClaims.forEach((txt, i) => {
-            if (!existing.has(txt.toLowerCase())) {
-              sessionState.candidate.claimsToProbe.push({ id: `cl-ai-${Date.now()}-${i}`, text: txt, checked: false });
-              existing.add(txt.toLowerCase());
-              addedClaims++;
-            }
+            sessionState.candidate.claimsToProbe.push({ id: `cl-ai-${Date.now()}-${i}`, text: txt, checked: false });
+            addedClaims++;
           });
-          if (addedClaims) persistSessionState({ immediate: true });
         }
-        handlePlanStructureChanged();
+        persistSessionState({ immediate: true });
         const catCount = (curatedBlueprint.categories || []).length;
         uiState.importError = '';
         uiState.importNotice = `Loaded "${curatedBlueprint.title}" (${curatedBlueprint.questions.length} questions across ${catCount} categories${addedClaims ? ` · +${addedClaims} probe items` : ''}).`;
         uiState.activeView = 'live';
-        showToast(`Loaded ${curatedBlueprint.questions.length} questions — Live Interview ready`);
+        showToast(`Loaded ${curatedBlueprint.questions.length} fresh questions — previous live notes cleared`);
       };
 
       // File Upload for Plan JSON v2.1 / v2.0 (2 MB guard)

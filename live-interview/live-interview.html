@@ -1661,6 +1661,11 @@
       flex-wrap: wrap;
     }
     .deck-cat-tab {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      --pill-fill: 0%;
+      --pill-fill-tint: var(--accent-green);
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -1673,25 +1678,80 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
+    .deck-cat-tab > * { position: relative; z-index: 1; }
+    .deck-cat-tab::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--pill-fill, 0%);
+      z-index: 0;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--pill-fill-tint) 19%, transparent);
+      border-right: 1px solid color-mix(in srgb, var(--pill-fill-tint) 38%, transparent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .deck-cat-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: var(--pill-fill, 0%);
+      z-index: 0;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--pill-fill-tint) 64%, transparent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+    .deck-cat-tab:not(.is-partial):not(.is-complete)::before {
+      border-right-color: transparent;
+    }
+    html[data-theme="dark"] .deck-cat-tab::before {
+      background: color-mix(in srgb, var(--pill-fill-tint) 27%, transparent);
+      border-right-color: color-mix(in srgb, var(--pill-fill-tint) 48%, transparent);
+    }
+    html[data-theme="dark"] .deck-cat-tab:not(.is-partial):not(.is-complete)::before {
+      border-right-color: transparent;
+    }
+    .deck-cat-tab[data-cat-color="blue"] { --pill-fill-tint: var(--beat-blue-accent, #1a73e8); }
+    .deck-cat-tab[data-cat-color="emerald"] { --pill-fill-tint: var(--beat-emerald-accent, #137333); }
+    .deck-cat-tab[data-cat-color="amber"] { --pill-fill-tint: var(--beat-amber-accent, #b06000); }
+    .deck-cat-tab[data-cat-color="violet"] { --pill-fill-tint: var(--beat-violet-accent, #673ab7); }
+    .deck-cat-tab[data-cat-color="teal"] { --pill-fill-tint: var(--beat-teal-accent, #007b83); }
+    .deck-cat-tab[data-cat-color="rose"] { --pill-fill-tint: var(--beat-rose-accent, #c5221f); }
+    .deck-cat-tab[data-cat-color="all"] { --pill-fill-tint: var(--accent-green); }
     .deck-cat-tab:hover { background: var(--bg-tonal); color: var(--ink-primary); border-color: var(--border-strong); }
-    .deck-cat-tab.is-active {
-      background: var(--accent-blue-soft);
+    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete) {
+      background: var(--bg-surface);
+      border-color: color-mix(in srgb, var(--pill-fill-tint) 45%, var(--border-subtle));
+      color: var(--ink-primary);
+    }
+    .deck-cat-tab.is-active:not(.is-complete) {
+      background: color-mix(in srgb, var(--accent-blue-soft) 55%, var(--bg-surface));
       border-color: var(--accent-blue);
       color: var(--accent-blue-text);
       font-weight: 700;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-blue) 28%, transparent);
     }
-    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete) {
-      background: var(--sig-strong-bg);
-      border-color: var(--sig-strong-border);
-      color: var(--sig-strong-ink);
+    .deck-cat-tab.is-active.is-partial::before {
+      background: color-mix(in srgb, var(--pill-fill-tint) 24%, transparent);
+      border-right-color: color-mix(in srgb, var(--pill-fill-tint) 46%, transparent);
     }
     .deck-cat-tab.is-complete {
-      background: var(--accent-green);
+      background: color-mix(in srgb, var(--accent-green) 88%, var(--bg-surface));
       border-color: var(--accent-green);
       color: #ffffff;
       font-weight: 700;
+    }
+    .deck-cat-tab.is-complete::before {
+      width: 100%;
+      background: var(--accent-green);
+      border-right-color: transparent;
+    }
+    .deck-cat-tab.is-complete::after {
+      width: 100%;
+      background: transparent;
     }
     .deck-cat-tab.is-complete .cat-dot { background: #ffffff !important; }
     .deck-cat-tab.is-complete.is-active {
@@ -2546,7 +2606,6 @@
       body.print-interviewer-guide #page-planner,
       body.print-interviewer-guide #live-progress-pie-card,
       body.print-interviewer-guide .iv-evidence-panel,
-      body.print-interviewer-guide #live-decision-card,
       body.print-interviewer-guide #live-probes-banner { display: none !important; }
       body.print-interviewer-guide .iv-accordion { display: block !important; }
       body.print-interviewer-guide .iv-accordion-body { display: block !important; }
@@ -2558,7 +2617,6 @@
       body.print-candidate-prompt #live-progress-pie-card,
       body.print-candidate-prompt .iv-private-only,
       body.print-candidate-prompt .iv-evidence-panel,
-      body.print-candidate-prompt #live-decision-card,
       body.print-candidate-prompt #live-probes-banner,
       body.print-candidate-prompt .stage-warmup-only,
       body.print-candidate-prompt .stage-wrapup-only { display: none !important; }
@@ -2775,7 +2833,6 @@
     <section class="hero-card" id="live-hero"></section>
     <div id="live-probes-banner"></div>
     <div class="stage-stack" id="live-stage-list"></div>
-    <section class="section-card" id="live-decision-card"></section>
   </main>
 
   <!-- TAB 2: CANDIDATE OVERVIEW -->
@@ -4882,7 +4939,6 @@
       deckCursorByCategory: {},
       openFollowupStages: {},
       openNotesStages: {},
-      decisionDrawerOpen: false,
       beatSpotlightMode: false,
       pieMode: savedUiPrefs.pieMode === 'category' ? 'category' : 'overall',
       cornerPieMinimized: typeof savedUiPrefs.cornerPieMinimized === 'boolean' ? savedUiPrefs.cornerPieMinimized : isNarrowBoot,
@@ -5596,8 +5652,48 @@
       return normalizeDiscoveryPayload(preferred);
     }
 
+    function getFollowUpDifficultyLadder(diffObj) {
+      const id = String(diffObj?.id || 'medium').toLowerCase();
+      const map = {
+        easy: {
+          core: 'Easy',
+          f1: 'Easy',
+          f2: 'Medium',
+          f1Tip: 'foundational concepts & clear practical check',
+          f2Tip: 'production-grade trade-off or realistic edge case',
+          allowLongF2: false
+        },
+        medium: {
+          core: 'Medium',
+          f1: 'Medium',
+          f2: 'Hard',
+          f1Tip: 'practical production scenario & solid edge-case handling',
+          f2Tip: 'deep scale, tricky concurrency/locking, or subtle failure mode',
+          allowLongF2: false
+        },
+        hard: {
+          core: 'Hard',
+          f1: 'Hard',
+          f2: 'Expert',
+          f1Tip: 'deep scale, concurrency, or subtle production internals',
+          f2Tip: 'bar-raiser architecture, novel failure cascade, or runtime/distributed limit',
+          allowLongF2: false
+        },
+        expert: {
+          core: 'Expert',
+          f1: 'Expert',
+          f2: 'Absolute In-Depth',
+          f1Tip: 'bar-raiser architecture, cross-system trade-offs & deep runtime internals',
+          f2Tip: 'absolute in-depth principal-level internals, exact failure cascades, consistency/memory/kernel proof, and end-to-end recovery — expand the question length naturally whenever needed to explain the scenario clearly',
+          allowLongF2: true
+        }
+      };
+      return map[id] || map.medium;
+    }
+
     function buildAiCurationPrompt() {
       const diffObj = getDifficultyObj(planState.difficultyLevel);
+      const ladder = getFollowUpDifficultyLadder(diffObj);
       const isDeep = planState.aiMode !== 'quick';
       const hasDiscovery = Boolean(discoveryState && (discoveryState.jdCategories.length || discoveryState.resumeClaims.length));
       const includeFullCtx = !hasDiscovery || Boolean(uiState.includeFullContextInFinalPrompt);
@@ -5645,9 +5741,10 @@
         '',
         `INTERVIEW PROFILE:`,
         ...(hasDiscovery && discoveryState.inferredTitle ? [`- Target Title: ${discoveryState.inferredTitle}`] : []),
-        `- Selected Difficulty (EXACT BAR — DO NOT MAKE HARDER THAN SELECTED): ${diffObj.label} (${diffObj.tip})`,
+        `- Selected Difficulty (Core Question Bar — EXACT MATCH): ${ladder.core} (${diffObj.tip})`,
+        `- Stepped Follow-Up Difficulty Ladder (MANDATORY): Follow-Up 1 = ${ladder.f1} (${ladder.f1Tip}) · Follow-Up 2 = ${ladder.f2} (${ladder.f2Tip})`,
         `- Total Interview Time Budget: ${planState.durationMins} minutes (this is the live interview slot; your generated JSON is a pick-from live question bank so the panelist can navigate categories dynamically)`,
-        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 FOLLOW-UPS ("probes" length = 2). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
+        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 STEPPED FOLLOW-UPS ("probes" length = 2: Follow-Up 1 at ${ladder.f1}, Follow-Up 2 at ${ladder.f2}). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
         `- Rubric Scale: ${RUBRIC_SCALES[planState.rubricScale].label}`,
         sameChatNote,
         discoverySelectionBlock,
@@ -5660,16 +5757,16 @@
         `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions matched STRICTLY to ${diffObj.label} difficulty (${diffObj.tip} — NEVER push harder than ${diffObj.label}!). ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — calibrated strictly to ${diffObj.label} difficulty (NOT harder than selected, NOT below selected).`,
         `   - LATEST AGENTIC / GENAI DEPTH (IF APPLICABLE): Whenever any selected category covers Agentic AI, LLMs, or RAG, write questions grounded in the LATEST 2025–2026 production agentic stack — MCP (Model Context Protocol) tool contracts & auth scoping, A2A multi-agent handoffs, durable state/checkpointing & idempotent write tools, runaway-loop & token-budget caps, modern agent runtimes (LangGraph / ADK / Agent SDKs), hybrid agentic RAG with live ACLs, trajectory/faithfulness evals, and indirect prompt-injection defense — NOT outdated 2023 prompt-chaining trivia.`,
         `   - Across the ENTIRE question bank, AT LEAST 20%–35% of all questions MUST directly reference specific projects, metrics, or technologies from the Candidate Profile (tag them with "resumeClaimTag": "Unverified Resume Claim" or "Resume Ref · <Tech>").`,
-        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a short, warm spoken "generalizedPrompt" (12–24 words, single crisp ask) with clean transitional comma phrases and explicit subject & object — e.g., "No worries — in general, how do you stop a retry worker, from running the same tool twice?" testing the exact same ${diffObj.label} bar if the candidate forgets old details.`,
-        `2. SMALL 1-BY-1 SINGLE ASK + CLEAN TRANSITIONAL PHRASES + REUSE SUBJECT & OBJECT (NO CONFUSION!):`,
-        `   - SMALL, 1-BY-1 SINGLE ASK (12–25 WORDS — MANDATORY): Keep EVERY core question short, crisp, and sense-making. Ask strictly ONE clear question at a time — NEVER cram 2 or 3 sub-questions joined by "and also how would you..." into one prompt! Move extra angles into Follow-Up 1 and Follow-Up 2.`,
+        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a warm, clear spoken "generalizedPrompt" (single crisp ask — natural length, full clarity) with clean transitional pauses, direct subjective grammar, and repeated subject/helping verbs — e.g., "No worries — in general, how do you stop a retry worker from running the same tool twice?" testing the exact same ${ladder.core} bar if the candidate forgets old details.`,
+        `2. CLEAR 1-BY-1 SINGLE ASK (SENSE-MAKING FIRST — NO ARTIFICIAL SHORT CAP!) + NATURAL TRANSITIONS + SUBJECTIVE GRAMMAR:`,
+        `   - ONE CLEAR ASK AT A TIME (DO NOT FORCE STRICTLY SHORT — PRIORITIZE SENSE-MAKING): Ask strictly ONE clear question at a time (never cram 2–3 unrelated sub-questions together — move extra angles into Follow-Up 1 and Follow-Up 2). Avoid filler, yet DO NOT force a question artificially short if extra words are needed to explain the real scenario clearly and completely — sense-making clarity always beats arbitrary word limits!`,
         `     * BAD (bloated double ask): "Sticking with Python, can you explain what generators are and how you’d use them to read an 8 GB log file without running out of memory?"`,
-        `     * GOOD (small 1-by-1 single ask): "Sticking with Python, how does a generator pipeline stop an 8 GB log file, from crashing service RAM?"`,
-        `   - NO PLAIN "A VS B" OR "WHAT IS X?" TRIVIA — ALWAYS SCENARIO / DECISION BASED (MANDATORY): NEVER ask bare textbook comparisons like "What is the difference between A and B?" or "What is X?". Always turn them into clear, sense-making decision or failure scenarios calibrated to ${diffObj.label} (e.g., "When would you pick A over B, when X happens?"):`,
+        `     * GOOD (clear 1-by-1 single ask): "Sticking with Python, how does a generator pipeline stop an 8 GB log parser from crashing service RAM?"`,
+        `   - NO PLAIN "A VS B" OR "WHAT IS X?" TRIVIA — ALWAYS SCENARIO / DECISION BASED (MANDATORY): NEVER ask bare textbook comparisons like "What is the difference between A and B?" or "What is X?". Always turn them into clear, sense-making decision or failure scenarios calibrated to ${ladder.core} (e.g., "When would you pick A over B, when X happens?"):`,
         `     * BAD (plain textbook A vs B): "What is the difference between window functions and GROUP BY?"`,
-        `     * GOOD (scenario decision): "In analytics SQL, when would you pick a window function, over GROUP BY, on a 50-million-row orders table?"`,
-        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order from Q1–Q2 conceptual decision / core-behavior scenarios ("When would you pick A over B, under X constraint?") -> Q3–Q5+ real-world production scenarios ("Suppose X slows down or fails — how do you stop Y from breaking?"), all strictly at ${diffObj.label} difficulty.`,
-        `   - NATURAL SENSE-MAKING SENTENCE BREAKUP — NOT TOO SHORT, NOT TOO LONG (5–8 WORDS PER CHUNK — MANDATORY): The UI colors each pause-separated chunk. Keep each overall question concise (14–24 words total — never a long paragraph!), and place spaced commas (", " — always one space after every comma) or " — " ONLY at true sense-making clause boundaries so each colored chunk is a complete natural breath (~5–8 words, typically 2–4 smooth chunks per question). NEVER over-chop a sentence into tiny 2–3 word fragments (NEVER split subject from its verb, adjective from its noun, "thousands | of threads", or ", from calling write tools"!).`,
+        `     * GOOD (scenario decision): "In analytics SQL, when would you pick a window function over GROUP BY, on a 50-million-row orders table?"`,
+        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order from Q1–Q2 conceptual decision / core-behavior scenarios ("When would you pick A over B, under X constraint?") -> Q3–Q5+ real-world production scenarios ("Suppose X slows down or fails — how do you stop Y from breaking?"), with core questions matched strictly to ${ladder.core} difficulty.`,
+        `   - NATURAL SENSE-MAKING SENTENCE BREAKUP (~5–8 WORDS PER CHUNK — MANDATORY): The UI colors each pause-separated chunk. Place spaced commas (", " — always one space after every comma) or " — " ONLY at true sense-making clause boundaries so each colored chunk is a complete natural breath (~5–8 words). NEVER over-chop a sentence into tiny 2–3 word fragments (never split subject from its verb, adjective from its noun, "thousands | of threads", "between A | and B", or ", from calling write tools"!). If a deeper scenario needs more words, break it cleanly across natural clause pauses so it stays effortless to read aloud.`,
         `   - REPEAT THE SUBJECT AS A SUBJECT + KEEP ALL HELPING VERBS & MAIN VERBS (EVERYDAY SPOKEN STYLE — MANDATORY): In BOTH main questions and follow-ups, NEVER refer back to the subject using an object pronoun or indirect stand-in (NEVER "it", "them", "that", or vague "one blocking call" / "one broken line" / bare gerund "calling .filter()"). Repeat the REAL SUBJECT again as a subject ("that asyncio task", "your generator", "your Python service", "that read replica", "the Celery worker", "your code", "you"), AND repeat all necessary helping verbs ("is", "are", "does", "do", "did", "can", "will", "would", "has", "have", "was", "were") and full main verbs as-is — just like clear, natural everyday speech!`,
         `     * BAD (too choppy, indirect "one", vague pronoun): "Got it — why does one blocking call, inside an asyncio task, stall other users on that loop?"`,
         `     * GOOD (balanced sense-making chunks, subject repeated as subject + full helping verbs): "Got it — when an asyncio task runs a blocking call, why does that asyncio task stall other users on that event loop?"`,
@@ -5683,12 +5780,12 @@
         `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in ".".`,
         `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions — e.g., "Let’s start with...", "Moving into SQL, ...", "Now suppose...", "Imagine...", "Next up, ...", "Turning to...", "Switching over to...", "Sticking with...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
         `   - EVERY question and follow-up must be 100% SELF-CONTAINED. STRICTLY FORBIDDEN: vague back-references like "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", or "in that case"!`,
-        `3. EXACT DIFFICULTY CALIBRATION (${diffObj.label.toUpperCase()} — NOT HARDER THAN SELECTED) & ZERO PII:`,
-        `   - Keep technical depth of BOTH Unverified Claims / Resume questions AND EVERY JD category strictly at the selected ${diffObj.label} level (${diffObj.tip}) — do NOT artificially inflate difficulty above ${diffObj.label} (e.g., Easy stays genuinely foundational & accessible, Medium stays standard practical production, Hard stays deep scale/concurrency, Expert stays bar-raiser architecture).`,
+        `3. CORE DIFFICULTY CALIBRATION (${ladder.core.toUpperCase()}) + STEPPED FOLLOW-UPS & ZERO PII:`,
+        `   - Match ALL core questions strictly to ${ladder.core} (${diffObj.tip}) — do NOT artificially jump core questions above ${ladder.core}. Reserve the +1 step-up strictly for Follow-Up 2 (${ladder.f2}) as specified in Rule 4 below.`,
         `   - Include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
         isDeep
-          ? `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, NATURAL SUBJECT-REPEATING SPEECH, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, sense-making follow-ups (14–25 words each, ONE single ask per follow-up, BOTH ending with "?") calibrated strictly to ${diffObj.label} difficulty in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Keep the sentence short and breakup natural (~5–8 word sense-making chunks, NOT tiny choppy 2–3 word pieces!). Never refer to the subject as an object ("it"/"one") — repeat the real subject as a subject again and repeat required helping verbs & main verbs naturally as in everyday spoken English, keeping normal words simple and technical terms exact. Use varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Wait, when...", "Right, so ...") — NEVER repeating "Okay," — with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
-          : `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, NATURAL SUBJECT-REPEATING SPEECH, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short follow-ups (14–24 words each, ONE single ask each, BOTH ending with "?") calibrated strictly to ${diffObj.label} in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Use natural sense-making breakup (~5–8 word chunks, never overly tiny), repeat the real subject as a subject with all required helping verbs & main verbs (no indirect "it"/"one" stand-ins), simple everyday English + exact technical terms, varied bridges, and ZERO answers or hints.`,
+          ? `4. STRICTLY TWO STEPPED FOLLOW-UPS ON EVERY QUESTION (F1 = ${ladder.f1.toUpperCase()}, F2 = ${ladder.f2.toUpperCase()}, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 sense-making, self-contained interrogative follow-ups (ONE clear ask each, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1 · ${ladder.f1}", "question": "...?"}, {"depth": "Follow-Up 2 · ${ladder.f2}", "question": "...?"}]:\n   - Follow-Up 1 (${ladder.f1}): ${ladder.f1Tip}.\n   - Follow-Up 2 (${ladder.f2}): ${ladder.f2Tip}.${ladder.allowLongF2 ? '\n   - LENGTH NOTE FOR ABSOLUTE IN-DEPTH: Because Expert is selected, Follow-Up 2 MAY BE LONGER (multiple clean comma-separated clauses if needed) so you fully explain the deep production failure, internals, or constraint without any ambiguity.' : '\n   - LENGTH NOTE: Keep both follow-ups natural and clear — do NOT cut words awkwardly short if extra context is needed to make sense.'}\n   - Use natural sense-making breakup (~5–8 word chunks, never tiny choppy pieces), repeat the real subject as a subject again (NO object pronouns like "it"/"them" or indirect "one ...") along with all required helping verbs & main verbs, use simple everyday English + exact technical terms, varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Wait, when...", "Right, so ...") — NEVER repeating "Okay," — with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
+          : `4. STRICTLY TWO STEPPED FOLLOW-UPS ON EVERY QUESTION (F1 = ${ladder.f1.toUpperCase()}, F2 = ${ladder.f2.toUpperCase()}, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 sense-making follow-ups (ONE clear ask each, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1 · ${ladder.f1}", "question": "...?"}, {"depth": "Follow-Up 2 · ${ladder.f2}", "question": "...?"}] — Follow-Up 1 at ${ladder.f1} (${ladder.f1Tip}) and Follow-Up 2 at ${ladder.f2} (${ladder.f2Tip}).${ladder.allowLongF2 ? ' Follow-Up 2 may be longer whenever needed to explain the deep scenario clearly.' : ' Do not force artificially short wording if extra context is needed for clarity.'} Use natural sense-making breakup (~5–8 word chunks), repeat the real subject as a subject with all required helping verbs & main verbs, simple everyday English + exact technical terms, varied bridges, and ZERO answers or hints.`,
         `5. Output ONLY one valid \`\`\`json\`\`\` block matching schemaVersion "2.1" with keys: schemaVersion, title, subtitle, interviewProfile (include role, seniorityLevel, difficultyLevel, interviewFormat, durationMins, rubricScale, techStack, selectedCompetencies, levelExpectationSummary), categories [{id, label, color}], suggestedClaimsToProbe [], openingWarmup {minutes, script, icebreakerPrompt, interviewerCue}, questions [{id, stageType:"core", categoryId, categoryLabel, resumeClaimTag?, title, minutes, competencies[], candidatePrompt, generalizedPrompt?, candidateConstraints[], probes:[{depth, question}], rubricAnchors:{strong[], mixed[], concern[]}}], candidateQa {minutes, guidance, sampleTopics[]}, wrapUp {minutes, closingScript, calibrationChecklist[]}.`
       ].filter(Boolean).join('\n');
     }
@@ -7075,6 +7172,22 @@
 
           if (isTightOfSplit(nextW)) continue;
           if (isPhrasalSplit(prevW, nextW)) continue;
+          // Never split inside tight paired expressions ("between A and B", "both A and B", "either A or B", "neither A nor B", "from 300 MB to 4 GB")
+          const isTightPairSplit = (() => {
+            if (nextW === 'and' || nextW === 'or' || nextW === 'nor') {
+              for (let k = Math.max(0, i - 3); k < i; k++) {
+                const kw = normWord(words[k]);
+                if (kw === 'between' || kw === 'both' || kw === 'either' || kw === 'neither') return true;
+              }
+            }
+            if (nextW === 'to') {
+              for (let k = Math.max(0, i - 3); k < i; k++) {
+                if (normWord(words[k]) === 'from') return true;
+              }
+            }
+            return false;
+          })();
+          if (isTightPairSplit) continue;
           if ((prevW === 'before' || prevW === 'after' || prevW === 'since') && !coordStarters.has(nextW)) continue;
           const nextIsSubord = isSubordAt(i);
           if (nextW === 'once' && !nextIsSubord) continue;
@@ -7088,25 +7201,26 @@
           if (verbEndOnlyBeforeLink.has(prevW) && !nextIsClauseLink && !nonParticlePreps.has(nextW)) continue;
           if (nounModifiers.has(prevW) && !isSingularSubjVerb && !neverNounHead.has(nextW) && !nextIsClauseLink && !nextIsRelOrWh && !prepStarters.has(nextW)) continue;
           if (clauseEndOk.has(prevW) && !nextIsClauseLink && !prepStarters.has(nextW) && !nextIsRelOrWh) continue;
-          if (rightLen < 3 && !(words.length >= 9 && (nextIsClauseLink || (prepStarters.has(nextW) && words[words.length - 1].length >= 10)))) continue;
+          const rightChars = words.slice(i).join(' ').length;
+          if (rightLen < 3 && !(words.length >= 9 && (nextIsClauseLink || (prepStarters.has(nextW) && rightChars >= 16)))) continue;
 
           let score = -1;
           if (nextIsStickLink) {
-            score = 100;
+            score = 104;
           } else if (nextIsSubord) {
-            score = 96;
+            score = 98;
           } else if (relativeStarters.has(nextW) && !transitiveBeforeThat.has(prevW)) {
-            score = 86;
+            score = 88;
           } else if (coordStarters.has(nextW)) {
-            score = 80;
+            score = 82;
           } else if (prepStarters.has(nextW) && !softBadEndings.has(prevW)) {
-            score = 68;
+            score = 74;
           } else if (whStarters.has(nextW) && !allowStrictEight && rightLen >= 3) {
-            score = 64;
+            score = 68;
           } else if (words.length >= 10 && (actionVerbs.has(nextW) || (nextW === 'times' && nextNextW === 'out') || ((nextW === 'slow' || nextW === 'slows') && nextNextW === 'down')) && !softBadEndings.has(prevW)) {
-            score = 48;
+            score = 34;
           } else if (words.length >= 11 && !softBadEndings.has(prevW)) {
-            score = 22;
+            score = 18;
           }
 
           if (score < 0) continue;
@@ -7114,9 +7228,9 @@
           // On 8-word clauses, split ONLY at a genuine clause conjunction/relative link (otherwise keep whole)
           if (allowStrictEight && score < 76) continue;
 
-          score -= Math.abs(leftLen - ideal) * 5;
+          score -= Math.abs(leftLen - ideal) * 4.5;
           if (leftLen >= 4 && leftLen <= 8) score += 16;
-          if (rightLen >= 3 && rightLen <= 8) score += 14;
+          if ((rightLen >= 3 && rightLen <= 8) || (rightLen === 2 && rightChars >= 16)) score += 14;
           if (leftLen > 9) score -= (leftLen - 9) * 24;
           if (score > bestScore) { bestScore = score; bestIdx = i; }
         }
@@ -7167,7 +7281,8 @@
           const phrase = parts[p];
           const wCount = phrase.split(' ').length;
           const prev = finalPhrases.length ? finalPhrases[finalPhrases.length - 1] : null;
-          if (prev && wCount === 1 && prev.pauseType === 'breath' && (prev.text.split(' ').length + wCount) <= 6) {
+          const isTinyBreath = (wCount === 1 || (wCount === 2 && phrase.length < 16));
+          if (prev && isTinyBreath && prev.pauseType === 'breath' && (prev.text.split(' ').length + wCount) <= 9) {
             prev.text += ' ' + phrase;
             prev.pauseType = isLastInSeg ? segObj.pauseAfter : 'breath';
           } else {
@@ -7248,7 +7363,6 @@
               <button class="stage-shortcut-chip ${deck.activeCatId === 'stage:warmup' ? 'is-active' : ''}" type="button" data-select-cat="stage:warmup">Warm-up (${bp.openingWarmup.minutes}m)</button>
               <button class="stage-shortcut-chip ${deck.activeCatId === 'stage:qa' ? 'is-active' : ''}" type="button" data-select-cat="stage:qa">Candidate Q&amp;A (${bp.candidateQa.minutes}m)</button>
               <button class="stage-shortcut-chip ${deck.activeCatId === 'stage:wrapup' ? 'is-active' : ''}" type="button" data-select-cat="stage:wrapup">Wrap-up (${bp.wrapUp.minutes}m)</button>
-              <button class="stage-shortcut-chip iv-private-only" type="button" data-jump-stage="decision">Decision Summary ↓</button>
             </div>
           </div>
           <div class="print-legal-note">Structured Interview Studio · 100% client-side evaluation aid · Collect objective job-related behavioral &amp; technical evidence only; humans own all hiring decisions.</div>
@@ -7273,22 +7387,32 @@
           <div class="deck-top-row">
             <div class="deck-cat-tabs" role="tablist" aria-label="Question Category Pills">
               <span style="font-size:0.7rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;margin-right:2px">Categories:</span>
-              <button class="deck-cat-tab ${deck.activeCatId === 'all' ? 'is-active' : ''} ${summary.totalCore > 0 && summary.coveredCore === summary.totalCore ? 'is-complete' : (summary.coveredCore > 0 ? 'is-partial' : '')}"
-                      type="button" role="tab" aria-selected="${deck.activeCatId === 'all'}"
-                      data-select-cat="all">
-                <span class="cat-dot" data-color="all"></span>
-                <span>All</span>
-                <span class="cat-pill-count">${summary.coveredCore}/${summary.totalCore}</span>
-              </button>
+              ${(() => {
+                const allPct = summary.totalCore > 0 ? Math.min(100, Math.round((summary.coveredCore / summary.totalCore) * 100)) : 0;
+                const allDone = summary.totalCore > 0 && summary.coveredCore === summary.totalCore;
+                const allPart = !allDone && summary.coveredCore > 0;
+                return `
+                  <button class="deck-cat-tab ${deck.activeCatId === 'all' ? 'is-active' : ''} ${allDone ? 'is-complete' : (allPart ? 'is-partial' : '')}"
+                          type="button" role="tab" aria-selected="${deck.activeCatId === 'all'}"
+                          data-select-cat="all" data-cat-color="all"
+                          style="--pill-fill:${allPct}%"
+                          title="All Categories (${summary.coveredCore}/${summary.totalCore} asked · ${allPct}%)">
+                    <span class="cat-dot" data-color="all"></span>
+                    <span>All</span>
+                    <span class="cat-pill-count">${summary.coveredCore}/${summary.totalCore}${allDone ? ' ✓' : ''}</span>
+                  </button>`;
+              })()}
               ${catStats.map(cat => {
                 const isAct = deck.activeCatId === cat.id;
                 const isDone = cat.total > 0 && cat.asked === cat.total;
                 const isPart = !isDone && cat.asked > 0;
+                const pct = cat.total > 0 ? Math.min(100, Math.round((cat.asked / cat.total) * 100)) : 0;
                 return `
                   <button class="deck-cat-tab ${isAct ? 'is-active' : ''} ${isDone ? 'is-complete' : ''} ${isPart ? 'is-partial' : ''}"
                           type="button" role="tab" aria-selected="${isAct}"
-                          data-select-cat="${esc(cat.id)}"
-                          title="${esc(cat.label)} (${cat.asked}/${cat.total} asked · Click for unasked)">
+                          data-select-cat="${esc(cat.id)}" data-cat-color="${esc(cat.color)}"
+                          style="--pill-fill:${pct}%"
+                          title="${esc(cat.label)} (${cat.asked}/${cat.total} asked · ${pct}% · Click for unasked)">
                     <span class="cat-dot" data-color="${esc(cat.color)}"></span>
                     <span>${esc(cat.label)}</span>
                     <span class="cat-pill-count">${cat.asked}/${cat.total}${isDone ? ' ✓' : ''}</span>
@@ -7391,7 +7515,7 @@
                     <button class="btn btn-sm" type="button" id="btn-show-all-in-cat">Show Asked Questions</button>
                     ${nextCat
                       ? `<button class="btn btn-primary btn-sm" type="button" data-select-cat="${esc(nextCat.id)}">Next Category: ${esc(nextCat.label)} (${nextCat.remaining} left) →</button>`
-                      : `<button class="btn btn-primary btn-sm" type="button" data-jump-stage="decision">Go to Live Decision Summary →</button>`}
+                      : `<button class="btn btn-primary btn-sm" type="button" id="btn-dec-open-overview">Open Candidate Overview →</button>`}
                   </div>
                 </section>`;
             })()
@@ -7458,11 +7582,17 @@
                 <p class="spoken-question-flow">${renderHumanSpokenHtml(activePromptText, showingGen ? ['teal', 'blue', 'emerald', 'amber'] : ['blue', 'emerald', 'amber', 'violet'])}</p>
                 ${probeList.length ? `
                   <div class="iv-private-only core-followup-list">
-                    ${probeList.map((pr, idx) => `
+                    ${probeList.map((pr, idx) => {
+                      const rawDepth = String(pr.depth || '').trim();
+                      const tierMatch = rawDepth.includes('·') ? rawDepth.split('·').slice(1).join('·').trim() : '';
+                      const baseLbl = probeList.length > 1 ? `Follow-up ${idx + 1}` : 'Follow-up';
+                      const fullLbl = tierMatch ? `${baseLbl} · ${tierMatch} →` : `${baseLbl} →`;
+                      return `
                       <p class="spoken-question-flow is-followup">
-                        <span class="core-followup-label">${probeList.length > 1 ? `Follow-up ${idx + 1} →` : 'Follow-up →'}</span> ${renderHumanSpokenHtml(pr.question)}
+                        <span class="core-followup-label">${esc(fullLbl)}</span> ${renderHumanSpokenHtml(pr.question)}
                       </p>
-                    `).join('')}
+                    `;
+                    }).join('')}
                   </div>
                 ` : ''}
               </div>
@@ -7510,7 +7640,7 @@
                     ${st.kind === 'core' ? `
                       ${hasCatNext ? `<button class="btn btn-sm" type="button" data-deck-step="1" title="Go to next question without marking asked">Next →</button>` : ''}
                       <button class="btn btn-green btn-sm btn-ask-next" type="button" data-ask-and-next="${esc(st.key)}">
-                        ${hasCatNext ? `✓ Mark Asked &amp; Next →` : (sData.asked ? '✓ Asked · Go to Decision ↓' : '✓ Mark Asked &amp; Go to Decision ↓')}
+                        ${hasCatNext ? `✓ Mark Asked &amp; Next →` : (sData.asked ? '✓ Asked · Candidate Overview →' : '✓ Mark Asked &amp; Overview →')}
                       </button>
                     ` : `<button class="btn btn-primary btn-sm" type="button" data-select-cat="all">Return to Core Questions →</button>`}
                   </div>
@@ -7518,102 +7648,6 @@
               </div>
             </article>`;
         }).join('');
-      }
-
-      // 5. End-of-Interview Live Decision & Calibration Card (Collapsed by default during live questioning)
-      const decEl = document.getElementById('live-decision-card');
-      if (decEl) {
-        const d = sessionState.decision;
-        const unscored = summary.totalCompetencies - summary.scoredCount;
-        decEl.style.padding = '0';
-        decEl.innerHTML = `
-          <details class="live-collapse-drawer" data-drawer-kind="decision" ${uiState.decisionDrawerOpen ? 'open' : ''} style="border:none;background:transparent">
-            <summary style="padding:12px 16px">
-              <span>▸ Decision &amp; Calibration Summary (${summary.coveredCore}/${summary.totalCore} asked · ${summary.scoredCount}/${summary.totalCompetencies} scored${summary.overallAvg !== null ? ` · Avg ${summary.overallAvg}/${scale.maxVal}` : ''})</span>
-              <span style="font-size:0.72rem;color:var(--ink-muted)">Click to expand</span>
-            </summary>
-            <div class="live-collapse-body" style="padding:16px">
-              <div class="section-card-head" style="margin-bottom:12px">
-                <h2 style="font-size:0.96rem">
-                  <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                  <span>Live Decision &amp; Calibration Summary</span>
-                </h2>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <span class="chip chip-blue tabular">${summary.overallAvg !== null ? `Average: ${summary.overallAvg} / ${scale.maxVal}` : 'No scores yet'}</span>
-                  ${summary.belowBarItems.length ? `<span class="chip chip-red">⚠ Below-Bar Signal (${summary.belowBarItems.length})</span>` : ''}
-                  ${unscored > 0 ? `<span class="chip chip-amber">${unscored} unscored</span>` : '<span class="chip chip-green">All competencies scored ✓</span>'}
-                </div>
-              </div>
-
-              <div class="score-bars-list" style="margin-bottom:16px">
-                ${summary.items.map(it => {
-                  const pctW = it.avg !== null ? Math.round((it.avg / scale.maxVal) * 100) : 0;
-                  const targetPct = Math.round((scale.meetsThreshold / scale.maxVal) * 100);
-                  const barColor = it.avg === null ? 'var(--border-strong)' : (it.isBelowBar ? 'var(--accent-red)' : (it.avg >= scale.maxVal - 0.5 ? 'var(--accent-green)' : 'var(--accent-blue)'));
-                  return `
-                    <div class="score-bar-row">
-                      <span style="font-weight:600">${esc(it.label)} ${it.isBelowBar ? '<span style="color:var(--accent-red-text);font-size:0.72rem">(Below Bar)</span>' : ''}</span>
-                      <div class="score-bar-track">
-                        <div class="score-bar-fill" style="width:${pctW}%;background:${barColor}"></div>
-                        <div class="score-bar-target" style="left:${targetPct}%" title="Meets Bar threshold"></div>
-                      </div>
-                      <span class="tabular" style="font-weight:700;text-align:right;color:${it.avg === null ? 'var(--ink-muted)' : 'var(--ink-primary)'}">${it.avg !== null ? `${it.avg} / ${scale.maxVal}` : 'Unscored'}</span>
-                    </div>`;
-                }).join('')}
-              </div>
-
-              <div class="form-grid-3" style="margin-bottom:14px">
-                <div class="field-group">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-                    <label for="dec-strengths">Key Strengths</label>
-                    <button class="footer-link-btn no-print" type="button" data-insert-signals="strong" style="font-size:0.72rem">+ Insert Strong Signals</button>
-                  </div>
-                  <textarea class="field-textarea" id="dec-strengths" data-decision-field="strengths" placeholder="Summarize top concrete technical/behavioral strengths...">${esc(d.strengths)}</textarea>
-                </div>
-                <div class="field-group">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-                    <label for="dec-concerns">Concerns &amp; Gaps</label>
-                    <button class="footer-link-btn no-print" type="button" data-insert-signals="gap" style="font-size:0.72rem">+ Insert Gaps</button>
-                  </div>
-                  <textarea class="field-textarea" id="dec-concerns" data-decision-field="concerns" placeholder="Document concrete gaps, hints needed, or below-bar risks...">${esc(d.concerns)}</textarea>
-                </div>
-                <div class="field-group">
-                  <label for="dec-followups">Follow-Up Areas for Next Round</label>
-                  <textarea class="field-textarea" id="dec-followups" data-decision-field="nextRoundFollowups" placeholder="What should upcoming panelists probe deeper?">${esc(d.nextRoundFollowups)}</textarea>
-                </div>
-              </div>
-
-              <div class="planner-row">
-                <div class="planner-row-label"><span>Overall Hire Recommendation</span><span>Confidence</span></div>
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-                  <div class="rec-pill-row" role="group" aria-label="Overall Hire Recommendation">
-                    ${HIRE_RECOMMENDATIONS.map(rec => `
-                      <button class="rec-pill ${d.recommendation === rec.id ? 'is-selected' : ''}" type="button"
-                              data-rec-band="${esc(rec.band)}" data-set-rec="${esc(rec.id)}"
-                              aria-pressed="${d.recommendation === rec.id}">${esc(rec.label)}</button>
-                    `).join('')}
-                  </div>
-                  <div class="rec-pill-row" role="group" aria-label="Decision Confidence">
-                    ${['low','medium','high'].map(conf => `
-                      <button class="pick-pill ${d.confidence === conf ? 'is-selected' : ''}" type="button"
-                              data-set-conf="${conf}" aria-pressed="${d.confidence === conf}">${conf[0].toUpperCase() + conf.slice(1)} Conf.</button>
-                    `).join('')}
-                  </div>
-                </div>
-              </div>
-
-              <div class="field-group" style="margin-bottom:14px">
-                <label for="dec-rationale">Calibration Summary Rationale</label>
-                <textarea class="field-textarea" id="dec-rationale" data-decision-field="rationale" placeholder="Concise evidence-backed rationale ready for debrief calibration or ATS submission...">${esc(d.rationale)}</textarea>
-              </div>
-
-              <div class="no-print" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border-subtle)">
-                <button class="btn btn-sm" id="btn-dec-open-overview" type="button">Review in Candidate Overview →</button>
-                <button class="btn btn-primary btn-sm" type="button" data-export-pdf="scorecard">Export Scorecard PDF</button>
-              </div>
-            </div>
-          </details>
-        `;
       }
     }
 
@@ -8798,14 +8832,10 @@
         if (!(det instanceof HTMLDetailsElement)) return;
         const kind = det.getAttribute('data-drawer-kind');
         if (!kind) return;
-        if (kind === 'decision') {
-          uiState.decisionDrawerOpen = det.open;
-        } else {
-          const sk = det.getAttribute('data-drawer-stage');
-          if (!sk) return;
-          if (kind === 'followup') uiState.openFollowupStages[sk] = det.open;
-          else if (kind === 'notes') uiState.openNotesStages[sk] = det.open;
-        }
+        const sk = det.getAttribute('data-drawer-stage');
+        if (!sk) return;
+        if (kind === 'followup') uiState.openFollowupStages[sk] = det.open;
+        else if (kind === 'notes') uiState.openNotesStages[sk] = det.open;
       }, true);
       document.getElementById('btn-corner-minimize')?.addEventListener('click', () => {
         uiState.cornerTimerMinimized = true;
@@ -8969,7 +8999,6 @@
         uiState.deckCursorByCategory = {};
         uiState.openFollowupStages = {};
         uiState.openNotesStages = {};
-        uiState.decisionDrawerOpen = false;
         let addedClaims = 0;
         if (Array.isArray(parsed.suggestedClaims) && parsed.suggestedClaims.length) {
           parsed.suggestedClaims.forEach((txt, i) => {
@@ -9595,9 +9624,7 @@
             renderAll();
             focusActiveLiveQuestion(nxt?.key || '');
           } else {
-            uiState.decisionDrawerOpen = true;
-            renderAll();
-            document.getElementById('live-decision-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            switchView('overview');
           }
           return;
         }
@@ -9691,8 +9718,7 @@
           const sk = jumpBtn.getAttribute('data-jump-stage') || jumpBtn.getAttribute('data-jump-live-stage');
           if (uiState.activeView !== 'live') uiState.activeView = 'live';
           if (sk === 'decision') {
-            renderAll();
-            document.getElementById('live-decision-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            switchView('overview');
           } else if (sk === 'warmup' || sk === 'qa' || sk === 'wrapup') {
             selectCategoryPill(`stage:${sk}`);
             document.getElementById(`stage-${sk}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

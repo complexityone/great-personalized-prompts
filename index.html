@@ -1085,7 +1085,9 @@
     }
 
     body.is-auth-gated .access-gate {
-      display: flex;
+      display: flex !important;
+      position: relative;
+      z-index: 20;
     }
 
     .access-gate-shell {
@@ -8384,23 +8386,19 @@
 
         <form class="gate-form" id="gate-login-form" autocomplete="off" novalidate>
           <div class="gate-field">
-            <label for="gate-username">Username</label>
-            <input class="gate-input" id="gate-username" name="username" type="text" autocomplete="username" placeholder="Enter username" required>
-          </div>
-          <div class="gate-field">
             <label for="gate-password">Password</label>
             <div class="gate-pass-wrap">
-              <input class="gate-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+              <input class="gate-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" autofocus required>
               <button class="gate-pass-toggle" id="btn-gate-toggle-pass" type="button" aria-label="Show password">Show</button>
             </div>
           </div>
-          <div class="gate-error hidden" id="gate-error" role="alert">Invalid username or password. Please try again.</div>
+          <div class="gate-error hidden" id="gate-error" role="alert">Invalid password. Please try again.</div>
           <button class="btn btn-primary gate-submit-btn" id="btn-gate-login" type="submit">
-            <span>Sign In</span>
+            <span>Unlock Portal</span>
           </button>
         </form>
 
-        <p class="gate-helper-note">Attending a live session? Scan the QR code on the main screen or open your host's active session link directly — no sign-in required while the link is valid.</p>
+        <p class="gate-helper-note">Saved locally on this browser — you’ll only be asked once on this machine. Active shared session links open with no password.</p>
       </div>
 
       <div class="gate-legal-foot">
@@ -11220,19 +11218,43 @@
       return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
     }
 
-    const GATE_EXPECTED_DIGEST = hashSaltedDigest([103, 99, 108, 111, 117, 100, 58, 103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''), 'agy-gate-v1');
+    const STORAGE_KEY_PORTAL_UNLOCK = 'portal_machine_unlock_v1';
+    const GATE_EXPECTED_DIGEST = hashSaltedDigest([103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''), 'agy-gate-pw-v2');
     const GATE_SESSION_TOKEN = hashSaltedDigest(GATE_EXPECTED_DIGEST, 'agy-session-v1');
+    const SHARED_PORTAL_UNLOCK_TOKEN = '8f3c91a4d7b2e056';
+    const LEGACY_GATE_SESSION_TOKEN = hashSaltedDigest(
+      hashSaltedDigest([103, 99, 108, 111, 117, 100, 58, 103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''), 'agy-gate-v1'),
+      'agy-session-v1'
+    );
 
-    function verifyGateCredentials(user, pass) {
-      const u = String(user || '').trim();
-      const p = String(pass || '').trim();
-      if (!u || !p) return false;
-      return hashSaltedDigest(`${u}:${p}`, 'agy-gate-v1') === GATE_EXPECTED_DIGEST;
+    function verifyGateCredentials(passOrUser, maybePass) {
+      const p = String(maybePass !== undefined ? maybePass : passOrUser || '').trim();
+      if (!p) return false;
+      return hashSaltedDigest(p, 'agy-gate-pw-v2') === GATE_EXPECTED_DIGEST;
+    }
+
+    function readUnlockCookie() {
+      try {
+        const hit = (document.cookie || '').split(';').map(s => s.trim()).find(s => s.startsWith(`${STORAGE_KEY_PORTAL_UNLOCK}=`));
+        return hit ? hit.slice(STORAGE_KEY_PORTAL_UNLOCK.length + 1) : '';
+      } catch { return ''; }
+    }
+
+    function writeUnlockCookie(on) {
+      try {
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          document.cookie = on
+            ? `${STORAGE_KEY_PORTAL_UNLOCK}=${SHARED_PORTAL_UNLOCK_TOKEN}; Max-Age=315360000; Path=/; SameSite=Lax`
+            : `${STORAGE_KEY_PORTAL_UNLOCK}=; Max-Age=0; Path=/; SameSite=Lax`;
+        }
+      } catch { /* ignore */ }
     }
 
     function isSessionAuthenticated() {
-      if (safeStorageGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN) return true;
-      if (safeSessionGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN) {
+      if (safeStorageGet(STORAGE_KEY_PORTAL_UNLOCK, '') === SHARED_PORTAL_UNLOCK_TOKEN) return true;
+      const stored = safeStorageGet(STORAGE_KEY_AUTH_SESSION, '') || safeSessionGet(STORAGE_KEY_AUTH_SESSION, '');
+      if (stored === GATE_SESSION_TOKEN || stored === LEGACY_GATE_SESSION_TOKEN || readUnlockCookie() === SHARED_PORTAL_UNLOCK_TOKEN) {
+        safeStorageSet(STORAGE_KEY_PORTAL_UNLOCK, SHARED_PORTAL_UNLOCK_TOKEN);
         safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
         return true;
       }
@@ -11241,11 +11263,15 @@
 
     function setSessionAuthenticated(on) {
       if (on) {
+        safeStorageSet(STORAGE_KEY_PORTAL_UNLOCK, SHARED_PORTAL_UNLOCK_TOKEN);
         safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
         safeSessionSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
+        writeUnlockCookie(true);
       } else {
+        safeStorageRemove(STORAGE_KEY_PORTAL_UNLOCK);
         safeStorageRemove(STORAGE_KEY_AUTH_SESSION);
         safeSessionRemove(STORAGE_KEY_AUTH_SESSION);
+        writeUnlockCookie(false);
       }
     }
 
@@ -24024,9 +24050,8 @@ document.getElementById('q').addEventListener('input',async e=>{
 
       gateForm?.addEventListener('submit', e => {
         e.preventDefault();
-        const uVal = gateUserInp ? gateUserInp.value : '';
         const pVal = gatePassInp ? gatePassInp.value : '';
-        if (!verifyGateCredentials(uVal, pVal)) {
+        if (!verifyGateCredentials(pVal)) {
           if (gateErrEl) gateErrEl.classList.remove('hidden');
           if (gatePassInp) {
             gatePassInp.focus();
@@ -24037,7 +24062,6 @@ document.getElementById('q').addEventListener('input',async e=>{
         const prevReason = authGateState.reason;
         setSessionAuthenticated(true);
         if (gateErrEl) gateErrEl.classList.add('hidden');
-        if (gateUserInp) gateUserInp.value = '';
         if (gatePassInp) {
           gatePassInp.value = '';
           gatePassInp.type = 'password';
@@ -24072,7 +24096,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         setSessionAuthenticated(false);
         applyAccessGateDom();
         if (gateErrEl) gateErrEl.classList.add('hidden');
-        setTimeout(() => { try { gateUserInp?.focus(); } catch { /* ignore */ } }, 20);
+        setTimeout(() => { try { gatePassInp?.focus(); } catch { /* ignore */ } }, 20);
         showToast('Signed out');
       });
 

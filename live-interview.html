@@ -242,7 +242,7 @@
       grid-template-columns: repeat(4, 1fr);
       position: sticky;
       top: 0;
-      z-index: 60;
+      z-index: 110;
     }
     .top-accent-bar span:nth-child(1) { background: #1a73e8; }
     .top-accent-bar span:nth-child(2) { background: #137333; }
@@ -251,6 +251,7 @@
 
     /* Zero-Flash Landing Access Gate */
     body.is-auth-gated #site-header,
+    body.is-auth-gated #planner-switch-pop,
     body.is-auth-gated #live-session-bar,
     body.is-auth-gated #plan-switch-banner,
     body.is-auth-gated #page-live,
@@ -270,7 +271,7 @@
         radial-gradient(circle at 84% 82%, color-mix(in srgb, var(--accent-green-soft) 50%, transparent), transparent 46%),
         var(--bg-page);
     }
-    body.is-auth-gated .access-gate { display: flex; }
+    body.is-auth-gated .access-gate { display: flex !important; position: relative; z-index: 20; }
     .access-gate-shell {
       width: 100%;
       max-width: 444px;
@@ -345,7 +346,7 @@
     .site-header {
       position: sticky;
       top: 3px;
-      z-index: 50;
+      z-index: 100;
       background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
@@ -591,13 +592,16 @@
     }
     .font-size-btn:hover, .font-size-readout:hover { background: var(--bg-surface); }
 
-    /* Sibling Planner Passcode Popover */
+    /* Sibling Planner Passcode Popover (direct child of body so header backdrop-filter never traps fixed positioning) */
     .dropdown-pop.planner-switch-pop {
       position: fixed;
+      top: 64px;
+      right: 16px;
+      left: auto;
       min-width: 280px;
       max-width: 310px;
       padding: 12px;
-      z-index: 95;
+      z-index: 160;
     }
     .pop-input {
       width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
@@ -2596,23 +2600,19 @@
 
         <form class="gate-form" id="gate-login-form" autocomplete="off" novalidate>
           <div class="gate-field">
-            <label for="gate-username">Username</label>
-            <input class="gate-input" id="gate-username" name="username" type="text" autocomplete="username" placeholder="Enter username" required>
-          </div>
-          <div class="gate-field">
             <label for="gate-password">Password</label>
             <div class="gate-pass-wrap">
-              <input class="gate-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+              <input class="gate-input" id="gate-password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" autofocus required>
               <button class="gate-pass-toggle" id="btn-gate-toggle-pass" type="button" aria-label="Show password">Show</button>
             </div>
           </div>
-          <div class="gate-error hidden" id="gate-error" role="alert">Invalid username or password. Please try again.</div>
+          <div class="gate-error hidden" id="gate-error" role="alert">Invalid password. Please try again.</div>
           <button class="btn btn-primary gate-submit-btn" id="btn-gate-login" type="submit">
-            <span>Sign In</span>
+            <span>Unlock Portal</span>
           </button>
         </form>
 
-        <p class="gate-helper-note">Joining an interview panel? Scan the reusable plan QR code or open your panelist's active session link directly — zero sign-in required while valid, and zero candidate PII is ever stored in links.</p>
+        <p class="gate-helper-note">Saved locally on this browser — you’ll only be asked once on this machine. Joining via an active panel QR/link needs no password.</p>
       </div>
 
       <div class="gate-legal-foot">
@@ -2749,17 +2749,17 @@
       <!-- Zero-Layout-Shift Navbar Pill Explanation Inspector -->
       <div class="navbar-pill-inspector" id="navbar-pill-inspector" role="region" aria-live="polite" aria-label="Competency explanation" aria-hidden="true"></div>
     </div>
-
-    <!-- Sibling Planner Passcode Popover -->
-    <div class="dropdown-pop planner-switch-pop" id="planner-switch-pop" role="dialog" aria-label="Unlock Interview Planner">
-      <form id="planner-pass-form" onsubmit="return false" autocomplete="off">
-        <p style="margin:0 0 8px;font-size:0.83rem;font-weight:600">Enter Planner Passcode:</p>
-        <input id="input-planner-passcode" type="password" class="pop-input" placeholder="Passcode" autocomplete="off">
-        <div id="planner-pop-error" class="pop-error hidden">Incorrect passcode.</div>
-        <button class="btn btn-primary btn-sm" type="submit" style="width:100%;margin-top:8px">Unlock Planner</button>
-      </form>
-    </div>
   </header>
+
+  <!-- Sibling Planner Passcode Popover (outside sticky header to escape backdrop-filter stacking context) -->
+  <div class="dropdown-pop planner-switch-pop" id="planner-switch-pop" role="dialog" aria-label="Unlock Interview Planner">
+    <form id="planner-pass-form" onsubmit="return false" autocomplete="off">
+      <p style="margin:0 0 8px;font-size:0.83rem;font-weight:600">Enter Planner Passcode:</p>
+      <input id="input-planner-passcode" type="password" class="pop-input" placeholder="Passcode" autocomplete="off">
+      <div id="planner-pop-error" class="pop-error hidden">Incorrect passcode.</div>
+      <button class="btn btn-primary btn-sm" type="submit" style="width:100%;margin-top:8px">Unlock Planner</button>
+    </form>
+  </div>
 
   <!-- Non-Destructive Plan-Switch Warning Banner -->
   <div class="plan-switch-banner hidden" id="plan-switch-banner" role="status" aria-live="polite"></div>
@@ -3660,7 +3660,7 @@
         interviewFormat: 'coding',
         durationMins: 90,
         title: 'Unverified Claims, Python, SQL, RAG & Django Interview',
-        subtitle: '90-minute live bank with 5 short, harder 1-by-1 scenario questions per category (25 total, 2 follow-ups each) — includes unverified resume claim probes with 1-click Generalized Fallbacks.',
+        subtitle: '90-minute live bank with 5 short, 1-by-1 scenario questions per category (25 total, 2 follow-ups each) — includes unverified resume claim probes with 1-click Generalized Fallbacks.',
         competencies: ['concurrency-async', 'code-clarity-modularity', 'data-modeling-storage', 'performance-profiling', 'rag-grounding-retrieval', 'ai-evals-guardrails', 'consistency-resilience', 'rollout-cicd-safety'],
         categories: [
           { id: 'unverified-claims', label: 'Unverified Claims', color: 'rose' },
@@ -4538,22 +4538,44 @@
       return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
     }
 
-    // Landing credentials verified strictly via salted digest (zero plaintext hint in UI)
+    // One-time machine password verified strictly via salted digest (zero plaintext hint in UI)
+    const STORAGE_KEY_PORTAL_UNLOCK = 'portal_machine_unlock_v1';
     const GATE_EXPECTED_DIGEST = hashSaltedDigest(
-      [103, 99, 108, 111, 117, 100, 58, 103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''),
-      'iv-gate-v1'
+      [103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''),
+      'iv-gate-pw-v2'
     );
     const GATE_SESSION_TOKEN = hashSaltedDigest(GATE_EXPECTED_DIGEST, 'iv-session-v1');
+    const SHARED_PORTAL_UNLOCK_TOKEN = '8f3c91a4d7b2e056';
+    const LEGACY_GATE_SESSION_TOKEN = hashSaltedDigest(
+      hashSaltedDigest([103, 99, 108, 111, 117, 100, 58, 103, 99, 108, 111, 117, 100].map(c => String.fromCharCode(c)).join(''), 'iv-gate-v1'),
+      'iv-session-v1'
+    );
 
-    function verifyGateCredentials(user, pass) {
-      const u = String(user || '').trim();
-      const p = String(pass || '').trim();
-      if (!u || !p) return false;
-      return hashSaltedDigest(`${u}:${p}`, 'iv-gate-v1') === GATE_EXPECTED_DIGEST;
+    function verifyGateCredentials(passOrUser, maybePass) {
+      const p = String(maybePass !== undefined ? maybePass : passOrUser || '').trim();
+      if (!p) return false;
+      return hashSaltedDigest(p, 'iv-gate-pw-v2') === GATE_EXPECTED_DIGEST;
+    }
+    function readUnlockCookie() {
+      try {
+        const hit = (document.cookie || '').split(';').map(s => s.trim()).find(s => s.startsWith(`${STORAGE_KEY_PORTAL_UNLOCK}=`));
+        return hit ? hit.slice(STORAGE_KEY_PORTAL_UNLOCK.length + 1) : '';
+      } catch { return ''; }
+    }
+    function writeUnlockCookie(on) {
+      try {
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          document.cookie = on
+            ? `${STORAGE_KEY_PORTAL_UNLOCK}=${SHARED_PORTAL_UNLOCK_TOKEN}; Max-Age=315360000; Path=/; SameSite=Lax`
+            : `${STORAGE_KEY_PORTAL_UNLOCK}=; Max-Age=0; Path=/; SameSite=Lax`;
+        }
+      } catch { /* ignore */ }
     }
     function isSessionAuthenticated() {
-      if (safeStorageGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN) return true;
-      if (safeSessionGet(STORAGE_KEY_AUTH_SESSION, '') === GATE_SESSION_TOKEN) {
+      if (safeStorageGet(STORAGE_KEY_PORTAL_UNLOCK, '') === SHARED_PORTAL_UNLOCK_TOKEN) return true;
+      const stored = safeStorageGet(STORAGE_KEY_AUTH_SESSION, '') || safeSessionGet(STORAGE_KEY_AUTH_SESSION, '');
+      if (stored === GATE_SESSION_TOKEN || stored === LEGACY_GATE_SESSION_TOKEN || readUnlockCookie() === SHARED_PORTAL_UNLOCK_TOKEN) {
+        safeStorageSet(STORAGE_KEY_PORTAL_UNLOCK, SHARED_PORTAL_UNLOCK_TOKEN);
         safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
         return true;
       }
@@ -4561,11 +4583,15 @@
     }
     function setSessionAuthenticated(on) {
       if (on) {
+        safeStorageSet(STORAGE_KEY_PORTAL_UNLOCK, SHARED_PORTAL_UNLOCK_TOKEN);
         safeStorageSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
         safeSessionSet(STORAGE_KEY_AUTH_SESSION, GATE_SESSION_TOKEN);
+        writeUnlockCookie(true);
       } else {
+        safeStorageRemove(STORAGE_KEY_PORTAL_UNLOCK);
         safeStorageRemove(STORAGE_KEY_AUTH_SESSION);
         safeSessionRemove(STORAGE_KEY_AUTH_SESSION);
+        writeUnlockCookie(false);
       }
     }
 
@@ -4932,7 +4958,6 @@
     function persistPlanState() {
       const toStore = { ...planState };
       delete toStore.planLocked;
-      delete toStore.plannerUnlocked;
       delete toStore.linkExpiresOn;
       delete toStore.linkValidFrom;
       safeStorageSet(STORAGE_KEY_PLAN, JSON.stringify(toStore));
@@ -5447,19 +5472,8 @@
       ]
     });
 
-    function getHarderDifficultyBar(diffObj) {
-      const map = {
-        easy: 'Medium-Hard (+1 notch harder than Easy — sharp practical edge cases, never trivial syntax)',
-        medium: 'Hard / Senior+ (+1 notch harder than Medium — tricky concurrency, failure modes & internals)',
-        hard: 'Staff / Expert (+1 notch harder than Hard — runtime limits, distributed consistency & subtle prod bugs)',
-        expert: 'Principal / Bar-Raiser (+1 notch harder than Expert — extreme scale, novel failure cascades & deep internals)'
-      };
-      return map[diffObj?.id] || map.medium;
-    }
-
     function buildDiscoveryPrompt() {
       const diffObj = getDifficultyObj(planState.difficultyLevel);
-      const harderBar = getHarderDifficultyBar(diffObj);
       const jdClean = (jdText || '').trim();
       const resumeClean = (sessionState.candidate?.resumeRaw || '').trim();
       const notesClean = (panelNotesText || '').trim();
@@ -5479,8 +5493,7 @@
         `Your job in STAGE 1 (DISCOVERY) is NOT to write interview questions yet — instead, output ONE single fenced \`\`\`json\`\`\` block giving the interviewer a RICH, WIDE MENU of dynamic interview focus pills derived MAINLY from the JD, marking top priorities as "selected": true and giving MANY granular "selected": false optional pills so the interviewer can freely decide what to include or swap.`,
         '',
         `INTERVIEW PARAMETERS:`,
-        `- Selected Difficulty: ${diffObj.label} (${diffObj.tip})`,
-        `- Effective Question Bar (MANDATORY +1 NOTCH HARDER): ${harderBar}`,
+        `- Difficulty / Hardness Level (MATCH EXACTLY — DO NOT EXCEED): ${diffObj.label} (${diffObj.tip})`,
         `- Total Interview Duration: ${planState.durationMins} minutes`,
         jdBlock,
         resumeBlock,
@@ -5490,10 +5503,10 @@
         `   - STRICT JD-FIRST RATIO: Keep "jdCategories" anchored MAINLY in the JD (at least 80%+ directly extracted from JD responsibilities, required skills, sub-skills, architecture themes, preferred qualifications, and bonus tools, plus any must-cover topics in Interviewer Discovery Notes). Do NOT fill "jdCategories" with resume-only side tools absent from the JD unless noted by the interviewer.`,
         `   - WIDE, GRANULAR INTERVIEWER CHOICE (MANDATORY — 14 TO 22 JD PILLS): Do NOT lump the JD into 4–5 vague giant buckets! Split broad areas into crisp, focused, toggleable topic pills so the interviewer can decide the exact mix (for example, split "Backend" into separate pills like Language Core, Async & Concurrency, Framework Core, API Design & Idempotency, Caching & Rate Limits, Queues & Workers, SQL & Query Tuning, DB Locks & Migrations, System Design & Scale, Security & Multi-Tenancy, Observability & Debugging, Testing & CI, Cloud / K8s / Rollouts, Data Pipelines, etc. — matching what is actually in the JD!).`,
         `   - SMART DEFAULT SELECTION + RICH OPTIONAL MENU: Pick the top 5–7 highest-priority JD categories as "selected": true (best fit for this ${planState.durationMins}-minute ${diffObj.label} interview based on JD + Discovery Notes), AND include 10–16 additional JD topic pills as "selected": false (required sub-topics, deeper splits, preferred/nice-to-have JD skills, adjacent role depth) so the interviewer gets plenty of 1-click options to swap ON/OFF!`,
-        `   - Bias every pill toward ${harderBar} — prioritize high-signal internals, hard trade-offs, and production failure areas over shallow textbook buzzwords.`,
-        `   - MANDATORY BASIC/CORE JD CATEGORIES (ALWAYS "selected": true AT +1 NOTCH HARDER THAN ${diffObj.label.toUpperCase()}): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD focuses heavily on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS tested at the harder bar!`,
+        `   - EXACT DIFFICULTY MATCH: Calibrate pill focus strictly to ${diffObj.label} (${diffObj.tip}) — do NOT escalate harder than ${diffObj.label} and do not drop below it.`,
+        `   - MANDATORY BASIC/CORE JD CATEGORIES (ALWAYS "selected": true AT ${diffObj.label.toUpperCase()} DIFFICULTY): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD focuses heavily on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS tested at ${diffObj.label} difficulty!`,
         `   - LATEST AGENTIC AI STACK (IF JD INVOLVES AI / AGENTS / GENAI): Break agentic JD topics into separate crisp pills reflecting the LATEST 2025–2026 production stack (e.g., MCP & Tool Auth, A2A & Multi-Agent Handoffs, Durable Agent State & Checkpointing, LangGraph / ADK / Agent SDKs, Agentic RAG & Hybrid Search, Live RAG ACLs, Trajectory Evals & LLM Judge, Indirect Prompt-Injection Defense, Token Cost & Latency Routing) — mark the top 1–2 JD-core ones "selected": true and expose the rest as "selected": false options! NEVER propose outdated 2023 toy chaining.`,
-        `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 hard 1-by-1 questions in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
+        `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 crisp 1-by-1 questions at ${diffObj.label} difficulty in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
         `2. CANDIDATE RESUME CLAIMS & JD GAPS ("resumeClaims" — SECONDARY TO JD PILLS):`,
         `   - Cross-check the Candidate Profile against the JD requirements and Interviewer Discovery Notes.`,
         `   - Extract 3–5 highest-signal unverified resume claims or critical JD-vs-Resume gaps with "selected": true, plus 4–7 optional secondary claim/gap pills with "selected": false (so the interviewer can also toggle extra probes without overshadowing the JD pill menu).`,
@@ -5600,7 +5613,6 @@
 
     function buildAiCurationPrompt() {
       const diffObj = getDifficultyObj(planState.difficultyLevel);
-      const harderBar = getHarderDifficultyBar(diffObj);
       const isDeep = planState.aiMode !== 'quick';
       const hasDiscovery = Boolean(discoveryState && (discoveryState.jdCategories.length || discoveryState.resumeClaims.length));
       const includeFullCtx = !hasDiscovery || Boolean(uiState.includeFullContextInFinalPrompt);
@@ -5648,10 +5660,9 @@
         '',
         `INTERVIEW PROFILE:`,
         ...(hasDiscovery && discoveryState.inferredTitle ? [`- Target Title: ${discoveryState.inferredTitle}`] : []),
-        `- Selected Difficulty: ${diffObj.label} (${diffObj.tip})`,
-        `- Effective Question Bar (MANDATORY +1 NOTCH HARDER): ${harderBar}`,
+        `- Selected Difficulty (EXACT BAR — DO NOT MAKE HARDER THAN SELECTED): ${diffObj.label} (${diffObj.tip})`,
         `- Total Interview Time Budget: ${planState.durationMins} minutes (this is the live interview slot; your generated JSON is a pick-from live question bank so the panelist can navigate categories dynamically)`,
-        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 HARD FOLLOW-UPS ("probes" length = 2). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
+        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 FOLLOW-UPS ("probes" length = 2). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
         `- Rubric Scale: ${RUBRIC_SCALES[planState.rubricScale].label}`,
         sameChatNote,
         discoverySelectionBlock,
@@ -5660,33 +5671,34 @@
         resumeBlock,
         `STRICT RULES FOR LIVE INTERVIEW PANEL (SCHEMA v2.1):`,
         `1. UNVERIFIED RESUME CLAIMS + MANDATORY MAIN LANGUAGE, MAIN FRAMEWORK & LATEST AGENTIC CATEGORIES (>= 5 Qs EACH):`,
-        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short, sharp spoken questions challenging the selected Resume Claims & JD Gaps (benchmark isolation, solo vs team ownership, failure cascades, heavy-stack trade-offs, and outage proof) pushed to ${harderBar}.`,
-        `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions pushed +1 NOTCH HARDER than ${diffObj.label} (${harderBar}). ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — and calibrate EVEN basic/core categories to ${harderBar} (probe subtle internals, memory/concurrency edge cases, lock traps, and real production failures — NEVER softball trivia!).`,
+        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short, sharp spoken questions challenging the selected Resume Claims & JD Gaps (benchmark isolation, solo vs team ownership, failure cascades, stack trade-offs, and outage proof) matched strictly to ${diffObj.label} difficulty.`,
+        `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions matched STRICTLY to ${diffObj.label} difficulty (${diffObj.tip} — NEVER push harder than ${diffObj.label}!). ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — calibrated strictly to ${diffObj.label} difficulty (NOT harder than selected, NOT below selected).`,
         `   - LATEST AGENTIC / GENAI DEPTH (IF APPLICABLE): Whenever any selected category covers Agentic AI, LLMs, or RAG, write questions grounded in the LATEST 2025–2026 production agentic stack — MCP (Model Context Protocol) tool contracts & auth scoping, A2A multi-agent handoffs, durable state/checkpointing & idempotent write tools, runaway-loop & token-budget caps, modern agent runtimes (LangGraph / ADK / Agent SDKs), hybrid agentic RAG with live ACLs, trajectory/faithfulness evals, and indirect prompt-injection defense — NOT outdated 2023 prompt-chaining trivia.`,
         `   - Across the ENTIRE question bank, AT LEAST 20%–35% of all questions MUST directly reference specific projects, metrics, or technologies from the Candidate Profile (tag them with "resumeClaimTag": "Unverified Resume Claim" or "Resume Ref · <Tech>").`,
-        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a short, warm spoken "generalizedPrompt" (12–22 words, single crisp ask) with natural transitional pauses and explicit subject & object — e.g., "No worries — in general, how do you stop a worker, from running the same tool twice?" testing the exact same harder bar if the candidate forgets old details.`,
-        `2. SMALL 1-BY-1 SINGLE ASK + HARDER SCENARIO DECISIONS (NO BARE "A VS B"!) + SIMPLE EVERYDAY ENGLISH:`,
-        `   - SMALL, 1-BY-1 SINGLE ASK (12–22 WORDS — MANDATORY): Keep EVERY core question short, crisp, and hard (12–22 words). Ask strictly ONE sharp question at a time — NEVER cram 2 or 3 sub-questions joined by "and also how would you..." into one prompt! Move the extra angles into Follow-Up 1 and Follow-Up 2.`,
-        `     * BAD (bloated double ask + softball intro): "Sticking with Python, can you explain what generators are and how you’d use them to read an 8 GB log file without running out of memory?"`,
-        `     * GOOD (small, hard, 1-by-1 single ask): "Sticking with Python, how would a generator pipeline stop an 8 GB log parser from crashing RAM?"`,
-        `   - NO PLAIN "A VS B" OR "WHAT IS X?" TRIVIA — ALWAYS SCENARIO / DECISION BASED (MANDATORY): NEVER ask bare textbook comparisons like "What is the difference between A and B?" or "What is X?". Always turn them into tough, sense-making decision or failure scenarios (e.g., "When would you pick A over B, when X happens under load?" or "Why does X silently break, when Y spikes?"):`,
+        `   - GENERALIZED FALLBACK (MANDATORY ON RESUME QUESTIONS): For EVERY resume-referenced or unverified-claim question, ALWAYS include a short, warm spoken "generalizedPrompt" (12–24 words, single crisp ask) with clean transitional comma phrases and explicit subject & object — e.g., "No worries — in general, how do you stop a retry worker, from running the same tool twice?" testing the exact same ${diffObj.label} bar if the candidate forgets old details.`,
+        `2. SMALL 1-BY-1 SINGLE ASK + CLEAN TRANSITIONAL PHRASES + REUSE SUBJECT & OBJECT (NO CONFUSION!):`,
+        `   - SMALL, 1-BY-1 SINGLE ASK (12–25 WORDS — MANDATORY): Keep EVERY core question short, crisp, and sense-making. Ask strictly ONE clear question at a time — NEVER cram 2 or 3 sub-questions joined by "and also how would you..." into one prompt! Move extra angles into Follow-Up 1 and Follow-Up 2.`,
+        `     * BAD (bloated double ask): "Sticking with Python, can you explain what generators are and how you’d use them to read an 8 GB log file without running out of memory?"`,
+        `     * GOOD (small 1-by-1 single ask): "Sticking with Python, how does a generator pipeline stop an 8 GB log file, from crashing service RAM?"`,
+        `   - NO PLAIN "A VS B" OR "WHAT IS X?" TRIVIA — ALWAYS SCENARIO / DECISION BASED (MANDATORY): NEVER ask bare textbook comparisons like "What is the difference between A and B?" or "What is X?". Always turn them into clear, sense-making decision or failure scenarios calibrated to ${diffObj.label} (e.g., "When would you pick A over B, when X happens?"):`,
         `     * BAD (plain textbook A vs B): "What is the difference between window functions and GROUP BY?"`,
-        `     * GOOD (hard scenario decision): "In analytics SQL, when would you pick a window function over GROUP BY, on a 50-million-row orders table?"`,
-        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order from Q1–Q2 tough conceptual decision / internals scenarios ("When would you choose A over B, under X hard constraint?") -> Q3–Q5+ harder live production failure, race condition, and scale scenarios ("Suppose X breaks at 10,000 requests per second — how do you stop Y from failing?").`,
-        `   - MORE TRANSITIONAL PAUSES & SPACED-COMMA RULE (3–5 WORDS PER PHRASE, MAX 6 — MANDATORY): Insert natural transitional pauses using ", " (ALWAYS put ONE space after every comma — NEVER "claim,at" or "second,how") or " — " at topic shifts, scale modifiers, and failure conditions so the interviewer breathes smoothly across 3–5 word (max 6) sense-making phrases.`,
-        `   - EXPLICIT SUBJECT & OBJECT CLARITY — ZERO GLUED WORDS OR COMPRESSED NOUN-STACKS (MANDATORY): Explicitly name the subject (who/what acts: e.g., "a duplicate tool", "a retry worker", "the API server", "the agent") and the object (what is acted on: e.g., "the same order", "the payment row", "the user's card", "the write tool"). NEVER glue words into invented compounds (NEVER "toolruns", "jobretries", "cachewrites", "eventdrops") and unpack dense noun-stacks into clean spoken clauses:`,
-        `     * BAD (missing comma spaces, glued word): "Let’s start with your workflow claim,at 18,000+ events per second,how do you stop duplicate toolruns on timeouts?"`,
-        `     * GOOD (spaced commas, explicit subject & object): "Let’s start with your workflow claim, at 18,000+ events per second, how do you stop a duplicate tool, that runs on timeouts?"`,
+        `     * GOOD (scenario decision): "In analytics SQL, when would you pick a window function, over GROUP BY, on a 50-million-row orders table?"`,
+        `   - PROGRESSIVE ORDER INSIDE EVERY CATEGORY (MANDATORY): For EVERY technical category (>= 5 questions), order from Q1–Q2 conceptual decision / core-behavior scenarios ("When would you pick A over B, under X constraint?") -> Q3–Q5+ real-world production scenarios ("Suppose X slows down or fails — how do you stop Y from breaking?"), all strictly at ${diffObj.label} difficulty.`,
+        `   - EVERY COLORED PAUSE CHUNK = ONE COMPLETE TRANSITIONAL PHRASE (3–5 WORDS, MAX 6 — MANDATORY): The UI renders each pause-separated phrase in its own color block! Place spaced commas (", " — ALWAYS one space after every comma, NEVER "claim,at") or " — " ONLY at true clause/transition boundaries so EVERY colored chunk makes complete sense on its own and transitions smoothly into the next chunk. NEVER write phrasing that forces a break inside a noun phrase (NEVER split "one blocking | call" or "thousands | of threads" or a verb from its direct object)!`,
+        `   - REUSE SUBJECT & OBJECT EXPLICITLY ACROSS CLAUSES & FOLLOW-UPS — ZERO CONFUSION (MANDATORY): Explicitly name AND repeat/reuse the exact subject (who/what acts: e.g., "the Python service", "one blocking call", "a retry worker", "the agent") and the exact object (what is acted on: e.g., "the same asyncio event loop", "other user requests", "thousands of OS threads", "the same payment row") across phrases and follow-ups wherever a pronoun or shortened noun ("it", "that", "that loop", "those calls") could leave any confusion! NEVER glue words into invented compounds (NEVER "toolruns", "jobretries", "cachewrites").`,
+        `     * BAD (shortened vague reference "that loop", lacks transitional commas): "Got it — why does one blocking call inside an asyncio task, stall other users on that loop?"`,
+        `     * GOOD (each chunk is a clean transition + reuses exact subject & object): "Got it — in Python asyncio, why does one blocking call, inside an asyncio task, stall other user requests, on the same asyncio event loop?"`,
+        `     * GOOD (Follow-Up 2 reusing exact subject & object): "And what happens to service memory, when a Python service spawns, thousands of threads, for slow network calls?"`,
         `   - SIMPLEST EVERYDAY ENGLISH + EXACT TECHNICAL TERMS (MANDATORY): Use the SIMPLEST everyday English vocabulary for all normal words ("stop", "fix", "check", "pick", "load", "split", "slow down", "make sure", "break", "change" — NEVER fancy words like "mitigate", "remediate", "leverage", "degrade", "ensure", "guarantee", "ingest", "facilitate", "elucidate"). Keep EXACT real technical terms unchanged (e.g., GIL, asyncio, B-tree, OFFSET, SELECT FOR UPDATE, transaction.atomic(), select_related, MCP, A2A, RAG, BM25, ACL, OOM, deadlock, idempotency, Pydantic, Celery).`,
         `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in ".".`,
         `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions — e.g., "Let’s start with...", "Moving into SQL, ...", "Now suppose...", "Imagine...", "Next up, ...", "Turning to...", "Switching over to...", "Sticking with...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
-        `   - EVERY question and follow-up must be 100% SELF-CONTAINED and name the exact subject, object, system, action, and failure mode explicitly. STRICTLY FORBIDDEN: vague back-references like "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", or "in that case"!`,
-        `3. DIFFICULTY CALIBRATION (+1 NOTCH HARDER THAN ${diffObj.label.toUpperCase()}) & ZERO PII:`,
-        `   - Push technical depth of BOTH Unverified Claims / Resume questions AND EVERY JD category (including basic language/framework tabs) strictly to ${harderBar} — tough, sense-making, real-world engineering judgment, NEVER trick riddles or shallow definitions.`,
+        `   - EVERY question and follow-up must be 100% SELF-CONTAINED. STRICTLY FORBIDDEN: vague back-references like "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", or "in that case"!`,
+        `3. EXACT DIFFICULTY CALIBRATION (${diffObj.label.toUpperCase()} — NOT HARDER THAN SELECTED) & ZERO PII:`,
+        `   - Keep technical depth of BOTH Unverified Claims / Resume questions AND EVERY JD category strictly at the selected ${diffObj.label} level (${diffObj.tip}) — do NOT artificially inflate difficulty above ${diffObj.label} (e.g., Easy stays genuinely foundational & accessible, Medium stays standard practical production, Hard stays deep scale/concurrency, Expert stays bar-raiser architecture).`,
         `   - Include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
         isDeep
-          ? `4. STRICTLY TWO HARD 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (END WITH "?", NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, hard, sense-making follow-ups (12–22 words each, ONE single ask per follow-up, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] — escalating deeper each step! Use varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Now push that further — ...", "Wait, why does...", "Right, so ...") — NEVER repeating "Okay,"! Use spaced commas (", ") or " — ", explicit subject & object (zero glued words or vague "it"/"that"), with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
-          : `4. STRICTLY TWO HARD 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (END WITH "?", NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, hard follow-ups (12–20 words each, ONE single ask each, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}] — escalating deeper each step! Use varied bridges ("Got it — ...", "Makes sense — ...", "And what if...", "Wait, why does..."), spaced commas (", "), and explicit subject & object (zero glued words), with ZERO answers, solutions, or hints.`,
+          ? `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, REUSING SUBJECT & OBJECT, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short, sense-making follow-ups (12–25 words each, ONE single ask per follow-up, BOTH ending with "?") calibrated to ${diffObj.label} difficulty (do NOT jump above ${diffObj.label}) in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Use varied transitional bridges ("Got it — ...", "Makes sense — ...", "And if...", "Now building on that — ...", "Wait, why does...", "Right, so ...") — NEVER repeating "Okay,"! Put spaced commas (", ") ONLY at clean transition boundaries so every colored chunk reads smoothly, explicitly REUSE the core question's subject & object so there is zero confusion, and include ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
+          : `4. STRICTLY TWO 1-BY-1 FOLLOW-UPS ON EVERY QUESTION (AT ${diffObj.label.toUpperCase()} BAR, REUSING SUBJECT & OBJECT, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 short follow-ups (12–24 words each, ONE single ask each, BOTH ending with "?") calibrated strictly to ${diffObj.label} in "probes": [{"depth": "Follow-Up 1", "question": "...?"}, {"depth": "Follow-Up 2", "question": "...?"}]. Use varied bridges ("Got it — ...", "Makes sense — ...", "And what if...", "Wait, why does..."), spaced commas (", ") at clean transitions, and explicitly REUSE the subject & object to avoid any confusion, with ZERO answers, solutions, or hints.`,
         `5. Output ONLY one valid \`\`\`json\`\`\` block matching schemaVersion "2.1" with keys: schemaVersion, title, subtitle, interviewProfile (include role, seniorityLevel, difficultyLevel, interviewFormat, durationMins, rubricScale, techStack, selectedCompetencies, levelExpectationSummary), categories [{id, label, color}], suggestedClaimsToProbe [], openingWarmup {minutes, script, icebreakerPrompt, interviewerCue}, questions [{id, stageType:"core", categoryId, categoryLabel, resumeClaimTag?, title, minutes, competencies[], candidatePrompt, generalizedPrompt?, candidateConstraints[], probes:[{depth, question}], rubricAnchors:{strong[], mixed[], concern[]}}], candidateQa {minutes, guidance, sampleTopics[]}, wrapUp {minutes, closingScript, calibrationChecklist[]}.`
       ].filter(Boolean).join('\n');
     }
@@ -6774,7 +6786,9 @@
         'saves', 'save', 'loads', 'load', 'chunks', 'chunk', 'cuts', 'cut', 'picks', 'pick', 'uses', 'use',
         'expires', 'expire', 'delivers', 'deliver', 'finishes', 'finish',
         'revokes', 'revoke', 'detects', 'detect', 'causes', 'cause', 'affects', 'affect',
-        'avoids', 'avoid', 'enforces', 'enforce', 'executes', 'execute', 'recovers', 'recover'
+        'avoids', 'avoid', 'enforces', 'enforce', 'executes', 'execute', 'recovers', 'recover',
+        'spawns', 'spawn', 'creates', 'create', 'stalls', 'stall', 'returns', 'return',
+        'throws', 'throw', 'skips', 'skip', 'ignores', 'ignore', 'climbs', 'climb', 'grows', 'grow'
       ]);
       const transitiveBeforeThat = new Set([
         'change', 'changes', 'changed', 'fix', 'fixes', 'fixed', 'use', 'uses', 'used', 'using',
@@ -6952,7 +6966,11 @@
         'new', 'old', 'big', 'small', 'large', 'high', 'low', 'first', 'last', 'next', 'same', 'other', 'different',
         'exact', 'external', 'internal', 'main', 'single', 'double', 'multiple', 'slow', 'fast', 'real', 'heavy', 'plain', 'raw', 'busy', 'hot', 'long', 'short',
         'messy', 'bad', 'good', 'best', 'worst', 'major', 'core', 'simple', 'simpler', 'mutable', 'duplicate', 'extra', 'stale', 'partial', 'later', 'earlier', 'restricted', 'hidden', 'multi-column',
-        'concurrent', 'parallel', 'shared', 'atomic', 'idempotent', 'distributed', 'async', 'downstream', 'upstream', 'incoming', 'outgoing',
+        'concurrent', 'parallel', 'shared', 'atomic', 'idempotent', 'distributed', 'async', 'sync', 'downstream', 'upstream', 'incoming', 'outgoing',
+        'blocking', 'non-blocking', 'naive', 'broken', 'lagging', 'waiting', 'flaky', 'composite', 'fixed-size', 'cross-tenant', 'multi-tenant', 'multi-region', 'read-only',
+        'idle', 'active', 'live', 'open', 'uncommitted', 'untrusted', 'unknown', 'popular', 'early', 'risky', 'subtle', 'noisy', 'dense', 'hybrid', 'semantic', 'indirect',
+        'automated', 'explicit', 'optimistic', 'pessimistic', 'valid', 'invalid', 'full', 'deep', 'strict', 'safe', 'unsafe', 'fresh', 'blank', 'empty', 'missing', 'runaway',
+        'session-level', 'low-level', 'high-level', 'high-traffic', 'high-fan-out', 'zero-downtime', 'batched', 'bounded', 'unbounded', 'scoped', 'pooled', 'tuned', 'untouched',
         'suppose', 'imagine', 'walk', 'let', 'lets', "let's", 'try', 'trying', 'need', 'needs', 'want', 'wants', 'sure'
       ]);
       // Verbs that shouldn't split from their direct object or particle, but CAN pause cleanly before a clause link or non-particle adverbial prep (e.g. "can call · during", "that runs · when")
@@ -6981,6 +6999,10 @@
       const softBadEndings = new Set([
         'explain', 'change', 'handle', 'prevent', 'measure', 'check', 'fix', 'build', 'built', 'write', 'read', 'load', 'loading', 'chunk', 'scale', 'index', 'indexed', 'stored', 'saved', 'cached', 'running', 'calling', 'creating', 'using', 'picking', 'getting', 'sending'
       ]);
+      // Keep participle/gerund modifiers glued to their following noun ("blocking call", "cached value", "missing row") and never break right before "of" ("thousands of threads")
+      const isParticipleModifier = w => w.length >= 5 && (w.endsWith('ing') || w.endsWith('ed')) && !new Set(['thing', 'string', 'spring', 'during', 'speed', 'need', 'feed', 'seed', 'red', 'bed', 'led', 'fed', 'wed', 'used', 'based']).has(w);
+      const isTightOfSplit = (nextW) => nextW === 'of';
+
       const normWord = w => w.toLowerCase().replace(/[’‘]/g, "'").replace(/^[^a-z0-9'-]+|[^a-z0-9'.-]+$/g, '');
 
       function splitClause(text) {
@@ -7049,6 +7071,7 @@
           const rightLen = words.length - i;
 
           if (strictBadEndings.has(prevW)) continue;
+          if (isTightOfSplit(nextW)) continue;
           if (isPhrasalSplit(prevW, nextW)) continue;
           if ((prevW === 'before' || prevW === 'after' || prevW === 'since') && !coordStarters.has(nextW)) continue;
           const nextIsSubord = isSubordAt(i);
@@ -7056,6 +7079,7 @@
           const nextIsStickLink = stickToNextStarter.has(nextW) && (isSubordAt(i + 1) || coordStarters.has(nextNextW));
           const nextIsClauseLink = nextIsSubord || coordStarters.has(nextW) || nextIsStickLink;
           const nextIsRelOrWh = relativeStarters.has(nextW) || whStarters.has(nextW);
+          if (isParticipleModifier(prevW) && !nextIsClauseLink && !prepStarters.has(nextW) && !nextIsRelOrWh) continue;
           const prevPrevW = i >= 2 ? normWord(words[i - 2]) : '';
           const isSingularSubjVerb = singularDets.has(prevPrevW) && /s$/.test(nextW) && !/(?:ss|us|is)$/.test(nextW);
           if (verbEndOnlyBeforeLink.has(prevW) && !nextIsClauseLink && !nonParticlePreps.has(nextW)) continue;
@@ -7101,19 +7125,19 @@
             if (insideQuoteBefore[i]) continue;
             const prevW = normWord(words[i - 1]);
             const nextW = normWord(words[i]);
-            if (!strictBadEndings.has(prevW) && !verbEndOnlyBeforeLink.has(prevW) && (!nounModifiers.has(prevW) || isSgSubjVerbAt(i) || neverNounHead.has(nextW)) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
+            if (!strictBadEndings.has(prevW) && !isTightOfSplit(nextW) && !isParticipleModifier(prevW) && !verbEndOnlyBeforeLink.has(prevW) && (!nounModifiers.has(prevW) || isSgSubjVerbAt(i) || neverNounHead.has(nextW)) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
           }
           if (bestIdx === -1 && !insideQuoteBefore[2]) {
             const prevW = normWord(words[1]);
             const nextW = normWord(words[2]);
-            if (!strictBadEndings.has(prevW) && !verbEndOnlyBeforeLink.has(prevW) && !nounModifiers.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(2)) { bestIdx = 2; }
+            if (!strictBadEndings.has(prevW) && !isTightOfSplit(nextW) && !isParticipleModifier(prevW) && !verbEndOnlyBeforeLink.has(prevW) && !nounModifiers.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(2)) { bestIdx = 2; }
           }
           if (bestIdx === -1) {
             for (let i = Math.min(5, words.length - 2); i >= 2; i--) {
               if (insideQuoteBefore[i]) continue;
               const prevW = normWord(words[i - 1]);
               const nextW = normWord(words[i]);
-              if (!strictBadEndings.has(prevW) && !verbEndOnlyBeforeLink.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
+              if (!strictBadEndings.has(prevW) && !isTightOfSplit(nextW) && !verbEndOnlyBeforeLink.has(prevW) && !isPhrasalSplit(prevW, nextW) && !isAdvOnceAt(i)) { bestIdx = i; break; }
             }
           }
           if (bestIdx === -1) {
@@ -8618,6 +8642,10 @@
         pop.style.top = `${Math.round(r.bottom + 6)}px`;
         pop.style.left = `${Math.max(12, Math.min((window.innerWidth || 1280) - 300, Math.round(r.left)))}px`;
         pop.style.right = 'auto';
+      } else {
+        pop.style.top = '64px';
+        pop.style.left = 'auto';
+        pop.style.right = '16px';
       }
       document.getElementById('planner-pop-error')?.classList.add('hidden');
       const inp = document.getElementById('input-planner-passcode');
@@ -8686,17 +8714,16 @@
       });
       document.getElementById('gate-login-form')?.addEventListener('submit', e => {
         e.preventDefault();
-        const u = document.getElementById('gate-username')?.value || '';
         const p = gatePass?.value || '';
-        if (!verifyGateCredentials(u, p)) {
+        if (!verifyGateCredentials(p)) {
           document.getElementById('gate-error')?.classList.remove('hidden');
           gatePass?.focus();
+          gatePass?.select?.();
           return;
         }
         const prevReason = authGateState.reason;
         setSessionAuthenticated(true);
         document.getElementById('gate-error')?.classList.add('hidden');
-        if (document.getElementById('gate-username')) document.getElementById('gate-username').value = '';
         if (gatePass) { gatePass.value = ''; gatePass.type = 'password'; }
         if (gateToggle) gateToggle.textContent = 'Show';
         if (prevReason === 'expired' || prevReason === 'not-yet-active') {
@@ -8711,9 +8738,11 @@
         closeAllPopovers();
         closeAllModals();
         setTimerRunning(false);
+        planState.plannerUnlocked = false;
+        persistPlanState();
         setSessionAuthenticated(false);
         applyAccessGateDom();
-        setTimeout(() => { try { document.getElementById('gate-username')?.focus(); } catch { /* ignore */ } }, 20);
+        setTimeout(() => { try { document.getElementById('gate-password')?.focus(); } catch { /* ignore */ } }, 20);
         showToast('Signed out');
       });
 
@@ -8730,13 +8759,14 @@
       document.getElementById('btn-nav-live')?.addEventListener('click', () => switchView('live'));
       document.getElementById('btn-nav-overview')?.addEventListener('click', () => switchView('overview'));
       document.getElementById('btn-nav-planner')?.addEventListener('click', e => { e.stopPropagation(); switchView('planner'); });
-      document.getElementById('btn-footer-planner')?.addEventListener('click', () => switchView('planner'));
+      document.getElementById('btn-footer-planner')?.addEventListener('click', e => { e.stopPropagation(); switchView('planner'); });
 
       document.getElementById('planner-pass-form')?.addEventListener('submit', e => {
         e.preventDefault();
         const entered = document.getElementById('input-planner-passcode')?.value || '';
         if (verifyPlannerPasscode(entered)) {
           planState.plannerUnlocked = true;
+          persistPlanState();
           closeAllPopovers();
           uiState.activeView = 'planner';
           renderAll();
@@ -9314,7 +9344,7 @@
 
       // Delegated Clicks across all 3 pages & modals
       document.addEventListener('click', e => {
-        if (!e.target.closest('.menu-wrap') && !e.target.closest('#planner-switch-pop') && !e.target.closest('#btn-nav-planner')) {
+        if (!e.target.closest('.menu-wrap') && !e.target.closest('#planner-switch-pop') && !e.target.closest('#btn-nav-planner') && !e.target.closest('#btn-footer-planner')) {
           closeAllPopovers();
         }
         if (e.target.closest('#btn-npi-close')) { hideNavbarInspector(); return; }

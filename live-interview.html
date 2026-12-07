@@ -252,7 +252,6 @@
     /* Zero-Flash Landing Access Gate */
     body.is-auth-gated #site-header,
     body.is-auth-gated #live-session-bar,
-    body.is-auth-gated #screen-share-banner,
     body.is-auth-gated #plan-switch-banner,
     body.is-auth-gated #page-live,
     body.is-auth-gated #page-overview,
@@ -514,11 +513,6 @@
       color: var(--accent-red-text);
     }
     .btn-danger-outline:hover { background: var(--accent-red-soft); }
-    .btn-screen-safe.is-active {
-      background: var(--safe-share-bg);
-      border-color: var(--safe-share-bg);
-      color: var(--safe-share-ink);
-    }
     .timer-mini-btn {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -611,59 +605,7 @@
     }
     .pop-error { color: var(--accent-red-text); font-size: 0.78rem; margin-top: 6px; font-weight: 500; }
 
-    /* Screen Share Safe Banner & Plan-Switch Banner */
-    .screen-share-banner {
-      display: none;
-      background: var(--safe-share-bg);
-      color: var(--safe-share-ink);
-      padding: 8px 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .screen-share-banner-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    body.is-screen-share-safe .screen-share-banner { display: block; }
-    body.is-screen-share-safe #btn-nav-overview,
-    body.is-screen-share-safe #btn-nav-planner,
-    body.is-screen-share-safe .iv-private-only,
-    body.is-screen-share-safe #live-decision-card,
-    body.is-screen-share-safe #live-probes-banner,
-    body.is-screen-share-safe #live-progress-pie-card,
-    body.is-screen-share-safe #corner-pie-dock,
-    body.is-screen-share-safe .followup-q-box,
-    body.is-screen-share-safe .q-color-picker,
-    body.is-screen-share-safe .cat-pill-count,
-    body.is-screen-share-safe .btn-mark-asked,
-    body.is-screen-share-safe .btn-ask-next,
-    body.is-screen-share-safe .corner-timer-alert {
-      display: none !important;
-    }
-    body.is-screen-share-safe .stage-card[data-card-color] {
-      border-left: 1px solid var(--border-subtle) !important;
-    }
-    body.is-screen-share-safe .stage-card[data-card-color] .stage-head {
-      background: var(--bg-card-head) !important;
-    }
-    body.is-screen-share-safe .timer-mini-btn.is-over,
-    body.is-screen-share-safe .timer-mini-btn.is-warn,
-    body.is-screen-share-safe .stage-pace-pill.is-over,
-    body.is-screen-share-safe .stage-pace-pill.is-warn,
-    body.is-screen-share-safe .corner-timer-dock.is-warn,
-    body.is-screen-share-safe .corner-timer-dock.is-over {
-      background: var(--bg-surface) !important;
-      border-color: var(--border-subtle) !important;
-      color: var(--ink-secondary) !important;
-    }
-    body.is-screen-share-safe .corner-ring-fg {
-      stroke: var(--ink-muted) !important;
-    }
+    /* Plan Lock & Plan-Switch Banner */
     body.is-plan-locked #btn-nav-planner,
     body.is-plan-locked .planner-only-btn {
       display: none !important;
@@ -2550,7 +2492,6 @@
       .beat-toolbar-controls,
       .btn-mark-asked,
       .btn-ask-next,
-      #screen-share-banner,
       #plan-switch-banner,
       .modal-backdrop,
       .toast,
@@ -2716,11 +2657,6 @@
           <span>Rubric Guide</span>
         </button>
 
-        <button class="btn btn-screen-safe" id="btn-screen-share-safe" type="button" aria-pressed="false" title="Hide rubrics, probes, notes & scores while screen-sharing (Alt+S)">
-          <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
-          <span id="screen-share-btn-label">Screen Share</span>
-        </button>
-
         <button class="btn timer-mini-btn" id="btn-header-timer-mini" type="button" title="Click: Start/Pause · Double-click: Reset" style="padding:3px 7px;font-size:0.74rem;gap:4px;min-height:28px">
           <svg class="inline-svg-icon" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
           <span id="header-timer-text" class="tabular">00:00</span>
@@ -2824,17 +2760,6 @@
       </form>
     </div>
   </header>
-
-  <!-- Candidate-Safe Screen Share Active Banner -->
-  <div class="screen-share-banner" id="screen-share-banner" role="status" aria-live="polite">
-    <div class="screen-share-banner-inner">
-      <span style="display:inline-flex;align-items:center;gap:8px">
-        <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9.5 12.2l1.8 1.8 3.5-3.8"/></svg>
-        <span>Screen Share Safe Mode Active · Rubrics, probes, hints, evidence notes &amp; scores are hidden</span>
-      </span>
-      <button class="btn btn-sm" id="btn-exit-screen-share" type="button" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.45)">Exit Screen Share Mode</button>
-    </div>
-  </div>
 
   <!-- Non-Destructive Plan-Switch Warning Banner -->
   <div class="plan-switch-banner hidden" id="plan-switch-banner" role="status" aria-live="polite"></div>
@@ -4906,7 +4831,6 @@
     const isNarrowBoot = (window.innerWidth || 1280) < 640;
     const uiState = {
       activeView: 'live', // 'live' | 'overview' | 'planner'
-      screenShareSafe: false,
       focusMode: Boolean(savedUiPrefs.focusMode),
       contentScale: Math.max(0.85, Math.min(1.25, Number(savedUiPrefs.contentScale) || 1)),
       contextDrawerOpen: false,
@@ -5484,21 +5408,32 @@
       inferredTitle: 'Senior Backend, SQL & RAG Systems Interview',
       summary: 'JD centers on high-throughput Python/Django APIs, Postgres tuning, and production RAG grounding. Candidate resume claims major latency wins and RAG architecture ownership — prioritize verifying core JD pillars plus claimed production metrics.',
       jdCategories: [
-        { id: 'python-core', label: 'Python Core & Internals', selected: true, color: 'blue', reason: 'Mandatory basic/core category for main JD language — verify GIL, async, generators & memory at selected difficulty.' },
-        { id: 'django-core', label: 'Django / FastAPI Core', selected: true, color: 'emerald', reason: 'Mandatory basic/core category for main JD framework — test ORM, transactions, middleware & multi-tenant APIs.' },
-        { id: 'sql-core', label: 'SQL & PostgreSQL Core', selected: true, color: 'amber', reason: 'Core JD database foundation — indexes, window functions, locking & zero-downtime migrations.' },
-        { id: 'agentic-rag', label: 'Agentic AI, MCP & RAG', selected: true, color: 'violet', reason: 'Latest 2025–2026 JD AI focus — MCP tool contracts, hybrid retrieval, ACL grounding & trajectory evals.' },
-        { id: 'redis-caching', label: 'Redis Caching & Rate Limiting', selected: false, color: 'teal', reason: 'Secondary JD nice-to-have; toggle ON if extra time or strong cache focus is needed.' },
-        { id: 'k8s-cicd', label: 'Kubernetes & CI/CD Rollouts', selected: false, color: 'blue', reason: 'Listed as bonus platform familiarity in JD; optional unless probing DevOps depth.' }
+        { id: 'python-core', label: 'Python Core & Internals', selected: true, color: 'blue', reason: 'Main JD language — probe GIL, generators, memory leaks & runtime internals.' },
+        { id: 'django-core', label: 'Django / FastAPI Core', selected: true, color: 'emerald', reason: 'Main JD framework — test ORM, transactions, middleware & query safety.' },
+        { id: 'sql-core', label: 'SQL & Query Tuning', selected: true, color: 'amber', reason: 'Core JD database skill — composite indexes, EXPLAIN plans & window functions.' },
+        { id: 'agentic-rag', label: 'Agentic RAG & Hybrid Search', selected: true, color: 'violet', reason: 'Core JD AI requirement — BM25 + dense fusion, reranking & ACL grounding.' },
+        { id: 'mcp-tools', label: 'MCP & Agent Tool Auth', selected: true, color: 'teal', reason: 'Latest 2025–2026 JD agentic skill — tool contracts, scopes & safe writes.' },
+        { id: 'async-concurrency', label: 'Asyncio & Concurrency', selected: false, color: 'blue', reason: 'Optional JD deep-dive — event-loop blocking, backpressure & worker caps.' },
+        { id: 'sql-locks-migrations', label: 'DB Locks & Zero-Downtime Migrations', selected: false, color: 'amber', reason: 'Optional JD deep-dive — deadlocks, MVCC bloat & lock-free schema changes.' },
+        { id: 'agent-evals-safety', label: 'Agent Evals & Prompt-Injection Defense', selected: false, color: 'violet', reason: 'Optional JD AI focus — trajectory evals, LLM judge bias & indirect injection.' },
+        { id: 'durable-agent-state', label: 'Durable Agent State & Checkpointing', selected: false, color: 'rose', reason: 'Optional JD AI focus — retries, idempotent tools & human-in-the-loop.' },
+        { id: 'api-contracts', label: 'API Design & Idempotency', selected: false, color: 'emerald', reason: 'Optional JD backend topic — versioning, pagination & safe webhook retries.' },
+        { id: 'redis-caching', label: 'Redis Caching & Rate Limiting', selected: false, color: 'teal', reason: 'Optional JD topic — cache stampedes, invalidation & sliding-window limits.' },
+        { id: 'queues-workers', label: 'Async Queues & Background Workers', selected: false, color: 'blue', reason: 'Optional JD topic — Celery/Kafka retries, outbox pattern & dead-letter queues.' },
+        { id: 'multi-tenant-security', label: 'Auth & Multi-Tenant Security', selected: false, color: 'rose', reason: 'Optional JD requirement — fail-closed scoping, RBAC & instant revocation.' },
+        { id: 'system-design-scale', label: 'System Design & Scaling Limits', selected: false, color: 'amber', reason: 'Optional JD topic — partitioning, read replicas & tail-latency bottlenecks.' },
+        { id: 'observability-debugging', label: 'Observability & Prod Debugging', selected: false, color: 'emerald', reason: 'Optional JD topic — tracing, p99 latency hunts & outage isolation.' },
+        { id: 'testing-ci-rollouts', label: 'Testing, CI & K8s Rollouts', selected: false, color: 'teal', reason: 'Optional JD bonus — flaky test isolation, canary deploys & safe rollbacks.' }
       ],
       resumeClaims: [
         { id: 'claim-ownership', label: 'Solo Architecture Ownership of Core RAG Pipeline', selected: true, reason: 'Resume claims end-to-end ownership — verify what candidate personally coded vs. team.' },
-        { id: 'claim-latency', label: 'Claimed 70% API Latency Reduction', selected: true, reason: 'Bold unverified speedup claim; verify baseline measurement, profiling tool, and top fix.' },
+        { id: 'claim-latency', label: 'Claimed 70% API Latency Reduction', selected: true, reason: 'Bold unverified speedup claim; check baseline isolation & p99 latency impact.' },
         { id: 'claim-scale', label: '120M-Row Postgres Table Optimization', selected: true, reason: 'High-scale SQL claim; probe exact EXPLAIN ANALYZE findings and write trade-offs.' },
-        { id: 'claim-outage', label: 'Zero-Downtime Migration & Prod Incident Recovery', selected: true, reason: 'Check real debugging methodology and post-incident guardrails.' },
-        { id: 'claim-stack', label: 'Why Heavy Microservices Stack Was Chosen', selected: true, reason: 'Verify real trade-off judgment vs. resume buzzwords.' },
-        { id: 'gap-testing', label: 'Missing CI Query-Budget & Eval Automation Details', selected: false, reason: 'JD emphasizes automated CI guardrails not clearly shown on resume; optional extra probe.' },
-        { id: 'gap-security', label: 'Multi-Tenant ACL Enforcement Depth', selected: false, reason: 'JD requires strict enterprise isolation; toggle ON to probe deeper on authz.' }
+        { id: 'gap-acl-revocation', label: 'JD Gap: Instant RAG ACL Revocation', selected: true, reason: 'JD requires strict enterprise isolation not detailed on resume.' },
+        { id: 'claim-outage', label: 'Zero-Downtime Migration & Prod Incident Recovery', selected: false, reason: 'Optional claim probe — check root-cause proof and lasting guardrails.' },
+        { id: 'claim-stack', label: 'Why Heavy Microservices Stack Was Chosen', selected: false, reason: 'Optional claim probe — verify real trade-off judgment vs. buzzwords.' },
+        { id: 'gap-testing', label: 'JD Gap: CI Query-Budget & Eval Automation', selected: false, reason: 'JD asks for automated CI eval gates missing from resume.' },
+        { id: 'gap-mcp-auth', label: 'JD Gap: Production MCP Tool Scoping', selected: false, reason: 'JD asks for scoped agent tools; resume only mentions basic function calling.' }
       ]
     });
 
@@ -5520,10 +5455,10 @@
       const notesClean = (panelNotesText || '').trim();
 
       const jdBlock = jdClean
-        ? `\nJOB DESCRIPTION (JD — PRIMARY SOURCE FOR SKILL & TOPIC PILLS):\n${jdClean.slice(0, 6000)}\n`
-        : `\nJOB DESCRIPTION (JD): [Not pasted yet — infer balanced core backend/systems JD categories from Discovery Notes & Difficulty.]\n`;
+        ? `\nJOB DESCRIPTION (JD — MAIN SOURCE FOR DISCOVERY PILLS — EXTRACT WIDE MENU OF OPTIONS):\n${jdClean.slice(0, 10000)}\n`
+        : `\nJOB DESCRIPTION (JD): [Not pasted yet — propose a wide menu of 14–18 balanced backend/systems category pills from Discovery Notes & Difficulty.]\n`;
       const resumeBlock = resumeClean
-        ? `\nCANDIDATE PROFILE / RESUME (EXTRACT UNVERIFIED CLAIMS & JD-VS-RESUME GAPS — NEVER ECHO CANDIDATE PII INTO JSON):\n${resumeClean.slice(0, 6000)}\n`
+        ? `\nCANDIDATE PROFILE / RESUME (SECONDARY — USE FOR UNVERIFIED CLAIMS & JD-VS-RESUME GAPS ONLY; DO NOT CROWD OUT JD PILLS — NEVER ECHO PII):\n${resumeClean.slice(0, 6000)}\n`
         : `\nCANDIDATE PROFILE / RESUME: [Not pasted yet — propose general ownership, production-debugging, and metric-verification claim probes.]\n`;
       const notesBlock = notesClean
         ? `\nINTERVIEWER DISCOVERY NOTES (HIGHEST PRIORITY STEERING — USE ALONGSIDE JD TO DECIDE SELECTED VS. UNSELECTED PILLS):\n${notesClean.slice(0, 2500)}\n`
@@ -5531,7 +5466,7 @@
 
       return [
         `You are a Principal Structured Interview Architect. Analyze the Job Description (JD), Candidate Profile, Difficulty Level, Minutes, and Interviewer Discovery Notes below.`,
-        `Your job in STAGE 1 (DISCOVERY) is NOT to write interview questions yet — instead, output ONE single fenced \`\`\`json\`\`\` block recommending dynamic interview focus pills (which pills should be SELECTED vs. UNSELECTED/OPTIONAL).`,
+        `Your job in STAGE 1 (DISCOVERY) is NOT to write interview questions yet — instead, output ONE single fenced \`\`\`json\`\`\` block giving the interviewer a RICH, WIDE MENU of dynamic interview focus pills derived MAINLY from the JD, marking top priorities as "selected": true and giving MANY granular "selected": false optional pills so the interviewer can freely decide what to include or swap.`,
         '',
         `INTERVIEW PARAMETERS:`,
         `- Selected Difficulty: ${diffObj.label} (${diffObj.tip})`,
@@ -5541,16 +5476,17 @@
         resumeBlock,
         notesBlock,
         `STRICT STAGE-1 DISCOVERY RULES (SCHEMA "discovery-1.0"):`,
-        `1. MOST PILLS MUST COME FROM THE JD ("jdCategories") — MANDATORY LANGUAGE, FRAMEWORK & LATEST AGENTIC CATEGORIES:`,
-        `   - Extract the key technical skills, systems, and domain topics directly from the JD (and any must-cover topics in the Interviewer Discovery Notes).`,
+        `1. PILLS MUST COME MAINLY FROM THE JD ("jdCategories") — GIVE LOTS OF OPTIONS (14–22 PILLS TOTAL!):`,
+        `   - STRICT JD-FIRST RATIO: Keep "jdCategories" anchored MAINLY in the JD (at least 80%+ directly extracted from JD responsibilities, required skills, sub-skills, architecture themes, preferred qualifications, and bonus tools, plus any must-cover topics in Interviewer Discovery Notes). Do NOT fill "jdCategories" with resume-only side tools absent from the JD unless noted by the interviewer.`,
+        `   - WIDE, GRANULAR INTERVIEWER CHOICE (MANDATORY — 14 TO 22 JD PILLS): Do NOT lump the JD into 4–5 vague giant buckets! Split broad areas into crisp, focused, toggleable topic pills so the interviewer can decide the exact mix (for example, split "Backend" into separate pills like Language Core, Async & Concurrency, Framework Core, API Design & Idempotency, Caching & Rate Limits, Queues & Workers, SQL & Query Tuning, DB Locks & Migrations, System Design & Scale, Security & Multi-Tenancy, Observability & Debugging, Testing & CI, Cloud / K8s / Rollouts, Data Pipelines, etc. — matching what is actually in the JD!).`,
+        `   - SMART DEFAULT SELECTION + RICH OPTIONAL MENU: Pick the top 5–7 highest-priority JD categories as "selected": true (best fit for this ${planState.durationMins}-minute ${diffObj.label} interview based on JD + Discovery Notes), AND include 10–16 additional JD topic pills as "selected": false (required sub-topics, deeper splits, preferred/nice-to-have JD skills, adjacent role depth) so the interviewer gets plenty of 1-click options to swap ON/OFF!`,
         `   - Bias every pill toward ${harderBar} — prioritize high-signal internals, hard trade-offs, and production failure areas over shallow textbook buzzwords.`,
-        `   - MANDATORY BASIC/CORE CATEGORIES (ALWAYS SELECTED AT +1 NOTCH HARDER THAN ${diffObj.label.toUpperCase()}): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD/Resume (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD/Resume (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD is heavily focused on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS tested at the harder bar!`,
-        `   - LATEST AGENTIC AI STACK (IF AGENTIC / GENAI ROLE): If the JD or Resume involves Agentic AI, LLMs, or GenAI, ALWAYS include dedicated "selected": true categories reflecting the LATEST 2025–2026 production agentic stack relevant to the role (e.g., MCP / Model Context Protocol & Tool Auth, A2A & Multi-Agent Orchestration, Durable Agent State / Checkpointing / Human-in-the-Loop, LangGraph / ADK / Modern Agent SDKs, Agentic RAG & Hybrid Grounding, Agent Trajectory Evals & Indirect Prompt-Injection Guardrails) — NEVER outdated 2023 toy chaining!`,
-        `   - Automatically decide which 4–6 core JD categories should have "selected": true (highest priority for this ${planState.durationMins}-minute ${diffObj.label} interview based on JD + Discovery Notes) and which 3–5 secondary/nice-to-have JD topics should have "selected": false so the interviewer can optionally toggle them ON.`,
-        `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 questions in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
-        `2. CANDIDATE RESUME CLAIMS & JD GAPS ("resumeClaims"):`,
-        `   - Cross-check the Candidate Profile against the JD and Interviewer Discovery Notes.`,
-        `   - Extract 4–6 high-signal unverified resume claims, claimed metrics/speedups, solo-ownership claims, or JD-vs-Resume gaps with "selected": true, plus 2–4 optional secondary probes with "selected": false.`,
+        `   - MANDATORY BASIC/CORE JD CATEGORIES (ALWAYS "selected": true AT +1 NOTCH HARDER THAN ${diffObj.label.toUpperCase()}): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD focuses heavily on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS tested at the harder bar!`,
+        `   - LATEST AGENTIC AI STACK (IF JD INVOLVES AI / AGENTS / GENAI): Break agentic JD topics into separate crisp pills reflecting the LATEST 2025–2026 production stack (e.g., MCP & Tool Auth, A2A & Multi-Agent Handoffs, Durable Agent State & Checkpointing, LangGraph / ADK / Agent SDKs, Agentic RAG & Hybrid Search, Live RAG ACLs, Trajectory Evals & LLM Judge, Indirect Prompt-Injection Defense, Token Cost & Latency Routing) — mark the top 1–2 JD-core ones "selected": true and expose the rest as "selected": false options! NEVER propose outdated 2023 toy chaining.`,
+        `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 hard 1-by-1 questions in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
+        `2. CANDIDATE RESUME CLAIMS & JD GAPS ("resumeClaims" — SECONDARY TO JD PILLS):`,
+        `   - Cross-check the Candidate Profile against the JD requirements and Interviewer Discovery Notes.`,
+        `   - Extract 3–5 highest-signal unverified resume claims or critical JD-vs-Resume gaps with "selected": true, plus 4–7 optional secondary claim/gap pills with "selected": false (so the interviewer can also toggle extra probes without overshadowing the JD pill menu).`,
         `3. CLEAR 1-LINE REASONING + ZERO PII:`,
         `   - Every pill in BOTH arrays MUST include a crisp 1-line "reason" (<= 22 words) in the simplest everyday English (keeping exact technical terms unchanged) explaining why you marked it selected or unselected.`,
         `   - STRICT ZERO PII: NEVER include candidate names, emails, phone numbers, employer street addresses, or protected-class attributes anywhere in the JSON.`,
@@ -5587,7 +5523,7 @@
 
       const seenJd = new Set();
       const jdCategories = [];
-      rawJd.slice(0, 24).forEach((item, idx) => {
+      rawJd.slice(0, 40).forEach((item, idx) => {
         const isStr = typeof item === 'string';
         const label = String(isStr ? item : (item?.label || item?.name || item?.title || '')).trim();
         if (!label) return;
@@ -5607,7 +5543,7 @@
 
       const seenClaim = new Set();
       const resumeClaims = [];
-      rawClaims.slice(0, 24).forEach((item, idx) => {
+      rawClaims.slice(0, 30).forEach((item, idx) => {
         const isStr = typeof item === 'string';
         const label = String(isStr ? item : (item?.label || item?.name || item?.claim || item?.title || '')).trim();
         if (!label) return;
@@ -6567,7 +6503,6 @@
       document.body.classList.toggle('view-live', uiState.activeView === 'live');
       document.body.classList.toggle('view-overview', uiState.activeView === 'overview');
       document.body.classList.toggle('view-planner', uiState.activeView === 'planner');
-      document.body.classList.toggle('is-screen-share-safe', uiState.screenShareSafe);
       document.body.classList.toggle('is-plan-locked', Boolean(planState.planLocked));
       document.body.classList.toggle('focus-mode', Boolean(uiState.focusMode));
 
@@ -6577,14 +6512,6 @@
 
       const hdrSub = document.getElementById('header-sub');
       if (hdrSub) hdrSub.textContent = `${bp.interviewProfile.seniorityLevel} · ${bp.interviewProfile.difficultyLevel || 'Medium'} · ${bp.interviewProfile.role} (${bp.interviewProfile.durationMins}m)`;
-
-      const ssBtn = document.getElementById('btn-screen-share-safe');
-      const ssLbl = document.getElementById('screen-share-btn-label');
-      if (ssBtn) {
-        ssBtn.classList.toggle('is-active', uiState.screenShareSafe);
-        ssBtn.setAttribute('aria-pressed', String(uiState.screenShareSafe));
-      }
-      if (ssLbl) ssLbl.textContent = uiState.screenShareSafe ? 'Screen Safe: ON' : 'Screen Share';
 
       const fontReset = document.getElementById('btn-font-reset');
       if (fontReset) fontReset.textContent = `${Math.round(uiState.contentScale * 100)}%`;
@@ -6599,7 +6526,7 @@
       // Plan-Switch Non-Destructive Banner
       const swBanner = document.getElementById('plan-switch-banner');
       if (swBanner) {
-        if (uiState.planSwitchNotice && !uiState.screenShareSafe) {
+        if (uiState.planSwitchNotice) {
           swBanner.classList.remove('hidden');
           swBanner.innerHTML = `
             <div class="plan-switch-card">
@@ -8063,8 +7990,12 @@
             <!-- Zone 1: JD Skill & Topic Categories -->
             <div class="disc-zone">
               <div class="disc-zone-head">
-                <strong style="font-size:0.88rem">JD Skill &amp; Topic Categories <span class="chip chip-blue" style="margin-left:4px">${jdSel.length} selected · ${jdUnsel.length} optional</span></strong>
-                <span style="font-size:0.74rem;color:var(--ink-muted)">Each selected pill → Live Interview category tab (≥ 5 Qs)</span>
+                <strong style="font-size:0.88rem">JD Skill &amp; Topic Categories <span class="chip chip-blue" style="margin-left:4px">${jdSel.length} selected · ${jdUnsel.length} options</span></strong>
+                <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span style="font-size:0.74rem;color:var(--ink-muted)">Mainly from JD · pick your focus tabs (≥ 5 Qs each)</span>
+                  ${jdUnsel.length ? `<button class="btn btn-sm" type="button" data-bulk-disc-zone="jdCategories" data-bulk-disc-val="1" style="padding:1px 7px;font-size:0.68rem;min-height:22px">All</button>` : ''}
+                  ${jdSel.length ? `<button class="btn btn-sm" type="button" data-bulk-disc-zone="jdCategories" data-bulk-disc-val="0" style="padding:1px 7px;font-size:0.68rem;min-height:22px">Clear</button>` : ''}
+                </span>
               </div>
 
               <div>
@@ -8689,7 +8620,6 @@
     function switchView(nextView) {
       closeAllPopovers();
       hideNavbarInspector();
-      if (uiState.screenShareSafe && nextView !== 'live') return;
       if (nextView === 'planner') {
         if (planState.planLocked) return;
         if (hasConfiguredPlannerPasscode() && !planState.plannerUnlocked) {
@@ -8808,19 +8738,6 @@
 
       document.getElementById('btn-open-rubric-guide')?.addEventListener('click', e => openModal('modal-rubric-guide', e.currentTarget));
       document.getElementById('btn-header-qr')?.addEventListener('click', e => openQrModal({ defaultTarget: 'plan', triggerEl: e.currentTarget }));
-
-      const toggleScreenSafe = () => {
-        uiState.screenShareSafe = !uiState.screenShareSafe;
-        if (uiState.screenShareSafe) {
-          uiState.activeView = 'live';
-          closeAllPopovers();
-          hideNavbarInspector();
-        }
-        renderAll();
-        showToast(uiState.screenShareSafe ? 'Screen Share Safe Mode ON — rubrics & notes hidden' : 'Screen Share Safe Mode OFF');
-      };
-      document.getElementById('btn-screen-share-safe')?.addEventListener('click', toggleScreenSafe);
-      document.getElementById('btn-exit-screen-share')?.addEventListener('click', toggleScreenSafe);
 
       // Timer Controls (Navbar mini pill: click = Start/Pause, double-click = Reset)
       const toggleTimer = () => setTimerRunning(!sessionState.timer.running);
@@ -10022,6 +9939,18 @@
           showToast('Dynamic pills cleared (Discovery Notes preserved)');
           return;
         }
+        const bulkDiscBtn = e.target.closest('[data-bulk-disc-zone][data-bulk-disc-val]');
+        if (bulkDiscBtn && discoveryState) {
+          const zone = bulkDiscBtn.getAttribute('data-bulk-disc-zone');
+          const nextVal = bulkDiscBtn.getAttribute('data-bulk-disc-val') === '1';
+          const arr = Array.isArray(discoveryState[zone]) ? discoveryState[zone] : null;
+          if (arr) {
+            arr.forEach(x => { x.selected = nextVal; });
+            persistDiscoveryState();
+            renderInterviewPlannerPage(getActiveBlueprint());
+          }
+          return;
+        }
         const discPillBtn = e.target.closest('[data-toggle-disc-zone][data-toggle-disc-id]');
         if (discPillBtn && discoveryState) {
           const zone = discPillBtn.getAttribute('data-toggle-disc-zone');
@@ -10402,11 +10331,6 @@
           const pieEl = e.target.closest('[data-pie-focus-cat]');
           if (pieEl) { e.preventDefault(); selectCategoryPill(pieEl.getAttribute('data-pie-focus-cat')); return; }
           if (e.target.closest('#btn-corner-pie-expand')) { e.preventDefault(); uiState.cornerPieMinimized = false; persistPlanState(); renderAll(); return; }
-        }
-        if ((e.altKey && e.key.toLowerCase() === 's') || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 's')) {
-          e.preventDefault();
-          toggleScreenSafe();
-          return;
         }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'h') {
           e.preventDefault();

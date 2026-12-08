@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Google Antigravity · Hands-On Masterclass</title>
   <meta name="description" content="From Business Vision to Guided Delivery — Universal Hands-On Masterclass covering Easy, Medium, Hard, Pro, and Complete End-to-End Workbooks.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23eef1f5'/%3E%3Ccircle cx='11' cy='11' r='4.5' fill='%234285f4'/%3E%3Ccircle cx='21' cy='11' r='4.5' fill='%23ea4335'/%3E%3Ccircle cx='11' cy='21' r='4.5' fill='%23fbbc04'/%3E%3Ccircle cx='21' cy='21' r='4.5' fill='%2334a853'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23188038'/%3E%3Cstop offset='100%25' stop-color='%230d5324'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M8.5 11.5L14.5 16L8.5 20.5' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 9.5L22.3 13.7L26.5 15L22.3 16.3L21 20.5L19.7 16.3L15.5 15L19.7 13.7Z' fill='%23b7e4c4'/%3E%3Crect x='15.5' y='21.5' width='9' height='2.4' rx='1.2' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans+Code:wght@400..700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap" rel="stylesheet">
@@ -543,7 +543,7 @@
       box-shadow: 0 0 8px rgba(255, 23, 23, 0.85), 0 0 2px #ffffff inset;
     }
 
-    /* Subtle ChatGPT-Style In-Button "Copied" / "Opened" Feedback */
+    /* Subtle Gemini / AGY In-Button "Copied" / "Opened" Feedback */
     .btn-copied,
     .btn-copied:hover {
       background: var(--g-green-soft) !important;
@@ -9172,7 +9172,7 @@
 
           <section class="legal-section-item">
             <h4>6. Third-Party Trademarks</h4>
-            <p>Google, Google Cloud, Antigravity, Chrome, Firestore, Compute Engine, GitHub, GitHub Copilot, Cursor, Claude, Amazon Web Services (AWS), Microsoft Azure, Kubernetes, Docker, Node.js, Python, and any other product names or logos mentioned are trademarks or registered trademarks of their respective owners. All references are strictly nominative for educational interoperability and do not imply sponsorship or endorsement.</p>
+            <p>Google, Google Cloud, Gemini, Antigravity (AGY), Chrome, Firestore, Compute Engine, GitHub, Kubernetes, Docker, Node.js, Python, and any other product names or logos mentioned are trademarks or registered trademarks of their respective owners. All references are strictly nominative for educational interoperability and do not imply sponsorship or endorsement.</p>
           </section>
 
           <section class="legal-section-item">
@@ -9587,7 +9587,7 @@
         uiBrief: 'clean interactive card + table view switcher, live search & filter chips, 4 summary metrics (#kpi-grid), and a slide-over action/detail drawer',
         bonusChallenge: 'Include a responsive card-grid toggle for customer self-service browsing alongside the executive table.'
       },
-      'copilot-triage': {
+      'agent-triage': {
         label: 'AI Ops & Triage Workbench',
         uiBrief: '4 live triage KPI cards (#kpi-grid), priority queue filters, sortable incident/item table, and an action-ready triage drawer with next-step recommendations',
         bonusChallenge: 'Add an "Escalation Priority" indicator and 1-click "Mark Reviewed" workflow inside the detail drawer.'
@@ -10568,52 +10568,45 @@
 
     const DESIGNER_AI_TOOLS = [
       {
-        id: 'copilot',
-        label: 'GitHub Copilot',
-        short: 'GitHub Copilot',
-        bridgeAngle: 'Start from familiar inline coding and repo instructions, then expand naturally into whole-repo codebase mapping, reviewable /plan blueprints, reusable SKILL.md standards, and autonomous Chrome verification.',
-        firstSkills: ['agents-md', 'codesearch', 'owl', 'plan', 'diff-open', 'skill-md', 'goal', 'browser']
-      },
-      {
-        id: 'cursor',
-        label: 'Cursor',
-        short: 'Cursor',
-        bridgeAngle: 'Bridge multi-file composer and rules habits into concise AGENTS.md + portable SKILL.md packs, deterministic fail-closed hooks, live Chrome DevTools QA, and parallel multi-agent swarms.',
-        firstSkills: ['agents-md', 'skill-md', 'plan', 'hooks', 'owl', 'browser', 'swarm', 'diff-open']
-      },
-      {
-        id: 'claude-code',
-        label: 'Claude Code',
-        short: 'Claude Code',
-        bridgeAngle: 'Connect terminal-first agent loops into persistent team skills, visual inline UI prototyping (/generative_ui), live Chrome verification, and coordinated multi-agent swarms.',
-        firstSkills: ['agents-md', 'codesearch', 'plan', 'skill-md', 'hooks', 'generative-ui', 'browser', 'swarm']
-      },
-      {
         id: 'gemini-code-assist',
         label: 'Gemini Code Assist',
         short: 'Gemini Code Assist',
-        bridgeAngle: 'Elevate existing Gemini IDE assistance into full agentic blueprints (/plan), live MCP integrations, autonomous /goal test loops, and Chrome proof artifacts.',
+        bridgeAngle: 'Elevate existing Gemini Code Assist IDE workflows into full AGY agentic blueprints (/plan), whole-repo mapping (/codesearch), reusable SKILL.md packs, autonomous /goal test loops, and live Chrome verification.',
         firstSkills: ['agents-md', 'codesearch', 'mcp', 'plan', 'goal', 'browser', 'artifact', 'skill-md']
       },
       {
-        id: 'amazon-q',
-        label: 'Amazon Q',
-        short: 'Amazon Q',
-        bridgeAngle: 'Bridge cloud assistant habits into whole-repo discovery, least-privilege /permissions and fail-closed /hooks, structured /plan refactors, and live end-to-end verification.',
-        firstSkills: ['agents-md', 'codesearch', 'permissions', 'hooks', 'plan', 'goal', 'browser', 'diff-open']
+        id: 'agy-ide',
+        label: 'Google Antigravity (AGY)',
+        short: 'AGY',
+        bridgeAngle: 'Unlock advanced AGY patterns: concise AGENTS.md + portable SKILL.md packs, deterministic fail-closed hooks, visual inline prototyping (/generative_ui), live Chrome DevTools QA, and parallel multi-agent swarms.',
+        firstSkills: ['agents-md', 'skill-md', 'plan', 'hooks', 'owl', 'browser', 'swarm', 'diff-open']
       },
       {
-        id: 'chatgpt-ent',
-        label: 'ChatGPT Enterprise',
-        short: 'ChatGPT',
-        bridgeAngle: 'Move smoothly from copy-paste chat workflows into direct read-only codebase scanning (/codesearch), guided scope interviews (/grill-me), live edits, and fearless /rewind checkpoints.',
+        id: 'gemini-cli',
+        label: 'Gemini CLI',
+        short: 'Gemini CLI',
+        bridgeAngle: 'Connect terminal-first Gemini CLI workflows into persistent team skills, visual inline UI prototyping (/generative_ui), live Chrome verification, and coordinated AGY multi-agent swarms.',
+        firstSkills: ['agents-md', 'codesearch', 'plan', 'skill-md', 'hooks', 'generative-ui', 'browser', 'swarm']
+      },
+      {
+        id: 'gemini-app',
+        label: 'Gemini (Web / Enterprise)',
+        short: 'Gemini',
+        bridgeAngle: 'Move smoothly from Gemini chat workflows into direct read-only codebase scanning (/codesearch), guided scope interviews (/grill-me), live AGY edits, and fearless /rewind checkpoints.',
         firstSkills: ['grill-me', 'codesearch', 'agents-md', 'plan', 'generative-ui', 'owl', 'browser', 'rescue-kit']
       },
       {
+        id: 'vertex-ai-studio',
+        label: 'Vertex AI Studio',
+        short: 'Vertex AI Studio',
+        bridgeAngle: 'Bridge Gemini prompt engineering and evaluation in Vertex AI Studio directly into production AGY workflows: least-privilege /permissions, fail-closed /hooks, structured /plan refactors, and end-to-end verification.',
+        firstSkills: ['agents-md', 'codesearch', 'permissions', 'hooks', 'plan', 'goal', 'browser', 'diff-open']
+      },
+      {
         id: 'starting-fresh',
-        label: 'None / Starting Fresh',
+        label: 'Starting Fresh with AGY',
         short: 'Starting Fresh',
-        bridgeAngle: 'Introduce agentic engineering with crystal clarity: plain-English scope interviews, read-only repo mapping, reviewable plans before code edits, and safe /rewind rollback.',
+        bridgeAngle: 'Introduce Gemini-powered agentic engineering in AGY with crystal clarity: plain-English scope interviews, read-only repo mapping, reviewable plans before code edits, and safe /rewind rollback.',
         firstSkills: ['agents-md', 'codesearch', 'grill-me', 'plan', 'generative-ui', 'goal', 'browser', 'rescue-kit']
       }
     ];
@@ -10932,7 +10925,7 @@
       designerDuration: '2h',
       designerAiMode: 'deep',
       designerTechStack: ['ts-node-react'],
-      designerAiTools: ['copilot'],
+      designerAiTools: ['gemini-code-assist'],
       designerObjectives: ['auto-testing', 'custom-skills'],
       designerTeamSize: '15–50 engineers',
       designerDeliveryMode: 'live-hands-on',
@@ -20116,7 +20109,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       const primaryStack = stackList[0];
       const testCmd = i.primaryTestCmd || 'npm test';
       const pains = i.painLabels.length ? i.painLabels : ['Legacy Refactoring & Tech Debt', 'Testing Gaps & Flaky QA'];
-      const toolList = i.nonFreshAi.length ? i.nonFreshAi : ['GitHub Copilot'];
+      const toolList = i.nonFreshAi.length ? i.nonFreshAi : ['Gemini Code Assist'];
       const primaryTool = toolList[0];
       const notes = (state.customGoal || '').trim();
       const desiredK = Math.max(1, Math.min(6, plan.targetPromptCount || 3));
@@ -21639,7 +21632,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    // ChatGPT-style subtle in-button feedback ("✓ Copied" / "✓ Copied — Paste in AGY")
+    // Gemini / AGY subtle in-button feedback ("✓ Copied" / "✓ Copied — Paste in AGY")
     function flashButtonState(btn, { icon = 'check', text = 'Copied', duration = 1800, cueCls = '' } = {}) {
       if (!btn) return;
       if (!btn._origHtml) btn._origHtml = btn.innerHTML;
@@ -22377,7 +22370,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       '3. AI Outputs & Human Review: Always review AI-generated diffs, enforce least-privilege IAM/permissions, run automated tests, and obtain internal approvals before production use.',
       '4. Privacy & Synthetic Data Only: 100% client-side with zero analytics or server uploads. Use synthetic demo data only; never enter secrets, credentials, API keys, proprietary code, or real PII.',
       '5. Cloud & API Cost Responsibility: Optional cloud/API exercises may incur provider billing charges; attendees are solely responsible for quotas, budgets, and cleanup.',
-      '6. Third-Party Trademarks: Google, Google Cloud, Antigravity, Chrome, GitHub Copilot, Cursor, Claude, AWS, Azure, Kubernetes, and other mentioned marks belong to their respective owners.',
+      '6. Third-Party Trademarks: Google, Google Cloud, Gemini, Antigravity (AGY), Chrome, GitHub, Kubernetes, and other mentioned marks belong to their respective owners.',
       '7. Educational Reuse: Free to reuse, print, and customize for educational workshops provided this unofficial educational disclaimer remains intact.'
     ].join('\n');
 

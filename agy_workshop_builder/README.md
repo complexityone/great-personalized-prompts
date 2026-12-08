@@ -4,7 +4,7 @@
 
 *"If you want to use AGY Workshop Builder as a product."*
 
-A standalone, zero-dependency, single-file HTML workshop studio paired with reusable `.agents/` workspace starter templates (`templates/`). Built across **three clean views** — **Workshop**, **Cheat Book**, and **Host & Designer**.
+A standalone, zero-dependency, single-file HTML **Gemini & Google Antigravity (AGY)** workshop studio paired with reusable `.agents/` workspace starter templates (`templates/`). Built across **three clean views** — **Workshop**, **Cheat Book**, and **Host & Designer**.
 
 ## Contents
 
@@ -24,7 +24,7 @@ A standalone, zero-dependency, single-file HTML workshop studio paired with reus
    - Multi-keyword search supporting space/comma `AND` and `|` / `OR` with live `<mark>` highlighting, clickable `/command` pills, bookmarks (`★`), starter snippets, deep links (`?view=cheatbook&q=dark+select`), and an **All 34 Commands** quick table.
 3. **Host & Designer (`?view=host` / `Ctrl+Shift+H` / `Cmd+Shift+H`):**
    - **Step 1 — Context, Platform & 42 Skills:** Starter presets (`45m Exec` · `2h Hands-On` · `6h Full-Day` · `Multi-Day`), target platforms, pain points, collapsible environment constraints drawer (Cloud, Security, OS, Repo, CI/CD, Host Passcode), navbar pill explanation overlay, and **42 platform-aware skills** with inline `Auto-match` and `Clear`.
-   - **Step 2 — Curate with AI:** Copy a Deep Analysis or Quick curation prompt and paste/upload the single-sequence JSON reply (`schemaVersion: "2.0"`).
+   - **Step 2 — Curate with Gemini / AGY:** Copy a Deep Analysis or Quick curation prompt to run in **Gemini** or **AGY**, then paste/upload the single-sequence JSON reply (`schemaVersion: "2.0"`).
    - **Step 3 — Launch, Export & Share:** Toggle **Execution Prompts | Host Talk Track**, open **Live Prompter**, export exact **webpage-format PDF** (Workshop Guide or Host Runbook; HTML downloads disabled), or generate **per-day expiring Attendee QR codes** (built-in offline ISO/IEC 18004 QR generator with **Projector Mode**, PNG, and SVG export).
 
 ## Standard Built-In Tracks

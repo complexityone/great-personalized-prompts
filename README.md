@@ -1,14 +1,14 @@
 # Great Personalized Prompt
 
-A public, zero-dependency hub of **standalone, single-file HTML personalized prompt builders** and interactive AI skills. Every app lives in its own self-contained folder with its own `README.md` for effortless browsing on GitHub, tied together by the searchable root homepage (`index.html`).
+A public, zero-dependency hub of **standalone, single-file HTML personalized prompt builders** crafted for **Gemini** and **Google Antigravity (AGY)**. Every app lives in its own self-contained folder with its own `README.md` for effortless browsing on GitHub, tied together by the searchable root homepage (`index.html`).
 
 ## Apps & Folders
 
 | # | Folder / File | Product | Summary | Guide |
 | :-: | :--- | :--- | :--- | :--- |
-| **Hub** | [`index.html`](./index.html) | **Great Personalized Prompt** | Searchable homepage with keyword filters (`AND` / `OR`), live `<mark>` highlighting, Light/Dark theme, and product cards | This file |
-| **1** | [`live-interview/`](./live-interview/) | **Live Interview Studio** | JD-first 2-stage dynamic interview builder, local PDF/DOCX resume parser, color-phrased spoken questions, and 2 follow-ups per question | [`live-interview/README.md`](./live-interview/README.md) |
-| **2** | [`agy_workshop_builder/`](./agy_workshop_builder/) | **AGY Workshop Builder** | Hands-on AI coding workshop studio (`Workshop`, 32-card `Cheat Book`, `Host & Designer`), expiring attendee QR links, and `.agents/` starter templates | [`agy_workshop_builder/README.md`](./agy_workshop_builder/README.md) |
+| **Hub** | [`index.html`](./index.html) | **Great Personalized Prompt** | Searchable homepage with keyword filters (`AND` / `OR`), live `<mark>` highlighting, Light/Dark theme, and 3D flip product cards | This file |
+| **1** | [`live-interview/`](./live-interview/) | **Live Interview Studio** | Gemini & AGY powered JD-first 2-stage dynamic interview builder, local PDF/DOCX resume parser, project-anchored Unverified Claims, color-phrased spoken questions, and 2 same-difficulty follow-ups per question | [`live-interview/README.md`](./live-interview/README.md) |
+| **2** | [`agy_workshop_builder/`](./agy_workshop_builder/) | **AGY Workshop Builder** | Hands-on Gemini & Google Antigravity (AGY) coding workshop studio (`Workshop`, 32-card `Cheat Book`, `Host & Designer`), expiring attendee QR links, and `.agents/` starter templates | [`agy_workshop_builder/README.md`](./agy_workshop_builder/README.md) |
 
 > **Backward compatibility:** Old shared workshop URLs pointing to `index.html?w=...` or `index.html?view=...` automatically redirect to `agy_workshop_builder/agy_workshop_builder.html` with all query/hash parameters intact.
 

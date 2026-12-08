@@ -4,7 +4,7 @@
 
 *"If you want to use Live Builder as a product."*
 
-A standalone, zero-dependency, single-file HTML structured technical interviewing studio featuring a **2-stage dynamic JD-first prompt builder**, local resume/JD parsing, human-speed color-phrased spoken question cards, and **2 self-contained follow-ups** on every question.
+A standalone, zero-dependency, single-file HTML structured technical interviewing studio built for **Gemini** and **Google Antigravity (AGY)** — featuring a **2-stage dynamic JD-first prompt builder**, local resume/JD parsing, project-referenced Unverified Claims, human-speed color-phrased spoken question cards, and **2 self-contained same-difficulty follow-ups** on every question.
 
 ## Contents
 
@@ -35,7 +35,7 @@ A standalone, zero-dependency, single-file HTML structured technical interviewin
 - **Natural color-phrased spoken pauses:** Questions and both follow-ups render in balanced sense-making (`~5–8` word) colored chunks so you never hit choppy 2–3 word fragments, broken adjective-noun pairs, or glued words when selecting/copying text.
 - **Clear everyday spoken grammar:** Direct subjective clauses (`Subject + Helping Verb + Main Verb + Object`), repeating the real subject as a subject with full helping verbs & main verbs, simple everyday English paired with exact technical terms, scenario/decision asks (no bare textbook "A vs B" trivia), and interrogative `?` endings.
 - **2 follow-ups visible immediately:** Every question displays **Follow-up 1 →** and **Follow-up 2 →** with zero extra clicks.
-- **Built-in 25-question starter bank (`python-django-60`):** 5 categories (`Unverified Claims`, `Python`, `SQL`, `RAG`, `Django`), 5 short 1-by-1 scenario questions each, 2 self-contained follow-ups each, and 1-click **Generalized Fallbacks** on resume-anchored probes.
+- **Built-in 25-question starter bank (`python-django-60`):** 5 categories (`Unverified Claims` anchored to concrete sample resume projects, `Python`, `SQL`, `RAG`, `Django`), 5 focused 1-by-1 scenario questions each, and 2 self-contained follow-ups each — ready to customize in **Gemini** or **AGY**.
 
 ## Privacy, Access & Exports
 

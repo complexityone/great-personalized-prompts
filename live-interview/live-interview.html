@@ -1652,7 +1652,7 @@
     .live-deck-nav-inner {
       max-width: 100%;
       margin: 0 auto;
-      padding: 8px clamp(16px, 2.4vw, 36px);
+      padding: 8px clamp(10px, 1.4vw, 28px);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1723,19 +1723,20 @@
       border-right: 1px solid color-mix(in srgb, var(--sig-strong-border) 62%, transparent);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
     }
-    /* Proportional wrap-around progress border (matches Next .btn-green): fills left + top + bottom, closes right at 100% */
+    /* Proportional wrap-around progress border (matches Next .btn-green): uses inset box-shadow at z-index:2 (above ::before) to avoid Blink fractional border-width snapping */
     .deck-cat-tab::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      border: 1px solid var(--sig-strong-border);
+      border: none;
+      box-shadow: inset 0 0 0 1px var(--sig-strong-border);
       box-sizing: border-box;
       background: transparent;
       z-index: 2;
       pointer-events: none;
       clip-path: inset(0 calc(100% - var(--pill-fill, 0%)) 0 0);
-      transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease;
+      transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .deck-cat-tab:not(.is-partial):not(.is-complete)::before {
       border-right-color: transparent;
@@ -1748,7 +1749,7 @@
       background: var(--bg-tonal);
       color: var(--ink-primary);
     }
-    /* Partial unfocused (1..N-1 asked): crisp surface + proportional soft-green fill + wrap-around green border */
+    /* Partial unfocused (1..N-1 asked): crisp surface + proportional soft-green fill + wrap-around green border (::after at z-index:2 paints cleanly above ::before) */
     .deck-cat-tab.is-partial:not(.is-active):not(.is-complete) {
       --tab-ring: var(--border-subtle);
       background: var(--bg-surface);
@@ -1763,22 +1764,18 @@
       --tab-ring: var(--border-strong);
       background: var(--bg-surface-alt);
     }
-    /* Relaxed "All" pill when locked onto a single category tab */
-    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope) {
-      font-weight: 500;
-      color: var(--ink-secondary);
-      background: var(--bg-surface-alt);
-    }
-    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope) .cat-pill-count {
-      color: var(--ink-muted);
-      font-weight: 500;
+    .deck-cat-tab.is-partial:not(.is-active):not(.is-complete):hover::after {
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-green) 58%, var(--sig-strong-border));
     }
     /* Completed unfocused (N/N asked): calm muted-sage tint at full opacity (WCAG AA+, visually recedes below partial/active) */
     .deck-cat-tab.is-complete:not(.is-active) {
-      --tab-ring: transparent;
+      --tab-ring: color-mix(in srgb, var(--sig-strong-border) 66%, var(--border-subtle));
       background: var(--bg-surface-alt);
       color: color-mix(in srgb, var(--accent-green-text) 80%, var(--ink-muted));
       font-weight: 500;
+    }
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-complete:not(.is-active) {
+      color: color-mix(in srgb, var(--accent-green-text) 76%, var(--ink-muted));
     }
     .deck-cat-tab.is-complete:not(.is-active) .cat-pill-count {
       color: color-mix(in srgb, var(--accent-green-text) 82%, var(--ink-muted));
@@ -1789,56 +1786,103 @@
       background: color-mix(in srgb, var(--accent-green-soft) 72%, var(--bg-surface-alt));
       border-right-color: transparent;
     }
-    .deck-cat-tab.is-complete:not(.is-active)::after {
-      clip-path: inset(0 0 0 0);
-      border-color: color-mix(in srgb, var(--sig-strong-border) 66%, var(--border-subtle));
-      opacity: 1;
-    }
-    .deck-cat-tab.is-complete:not(.is-active):hover,
-    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active) {
-      color: var(--accent-green-text);
-    }
-    .deck-cat-tab.is-complete:not(.is-active):hover .cat-pill-count,
-    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active) .cat-pill-count {
-      color: var(--accent-green-text);
-    }
-    .deck-cat-tab.is-complete:not(.is-active):hover::before,
-    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::before {
-      background: var(--accent-green-soft);
-    }
-    .deck-cat-tab.is-complete:not(.is-active):hover::after,
-    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::after {
-      border-color: var(--sig-strong-border);
-    }
-    html[data-theme="dark"] .deck-cat-tab.is-complete:not(.is-active) {
-      color: color-mix(in srgb, var(--accent-green-text) 76%, var(--ink-muted));
-    }
-    html[data-theme="dark"] .deck-cat-tab.is-complete:not(.is-active)::before {
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-complete:not(.is-active)::before {
       background: color-mix(in srgb, var(--accent-green-soft) 76%, var(--bg-surface-alt));
     }
-    /* Bidirectional cross-highlight when hovering/focusing matching pagination group (wins over uncovered/partial/complete) */
+    .deck-cat-tab.is-complete:not(.is-active)::after {
+      clip-path: inset(0 0 0 0);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sig-strong-border) 66%, var(--border-subtle));
+      opacity: 1;
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover {
+      --tab-ring: var(--sig-strong-border);
+      background: var(--bg-tonal);
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover .cat-pill-count {
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover::before {
+      background: var(--accent-green-soft);
+    }
+    .deck-cat-tab.is-complete:not(.is-active):hover::after {
+      box-shadow: inset 0 0 0 1px var(--sig-strong-border);
+    }
+    /* Relaxed "All" pill when locked onto a single category tab (preserves clear :hover feedback across 0/N, partial, and complete) */
+    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope) {
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-surface-alt);
+    }
+    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope) .cat-pill-count {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope):hover {
+      --tab-ring: var(--border-strong);
+      background: var(--bg-tonal);
+      color: var(--ink-primary);
+    }
+    .deck-cat-tab[data-select-cat="all"]:not(.is-active):not(.is-all-scope):hover .cat-pill-count {
+      color: var(--ink-secondary);
+    }
+    .deck-cat-tab[data-select-cat="all"].is-partial:not(.is-active):not(.is-all-scope):hover .cat-pill-count {
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab[data-select-cat="all"].is-complete:not(.is-active):not(.is-all-scope):hover {
+      --tab-ring: var(--sig-strong-border);
+      background: var(--bg-tonal);
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab[data-select-cat="all"].is-complete:not(.is-active):not(.is-all-scope):hover .cat-pill-count {
+      color: var(--accent-green-text);
+    }
+    .deck-cat-tab[data-select-cat="all"].is-complete:not(.is-active):not(.is-all-scope):hover::before {
+      background: var(--accent-green-soft);
+    }
+    .deck-cat-tab[data-select-cat="all"].is-complete:not(.is-active):not(.is-all-scope):hover::after {
+      box-shadow: inset 0 0 0 1px var(--sig-strong-border);
+    }
+    /* Bidirectional cross-highlight when hovering/focusing matching pagination group: unbroken 1.5px green ring on ::after above ::before */
     .deck-cat-tab.is-linked-hover:not(.is-active),
-    .deck-cat-tab.is-partial.is-linked-hover:not(.is-active):not(.is-complete) {
+    .deck-cat-tab.is-partial.is-linked-hover:not(.is-active):not(.is-complete),
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active) {
       --tab-ring: var(--accent-green);
       --tab-ring-w: 1.5px;
       background: color-mix(in srgb, var(--accent-green-soft) 50%, var(--bg-surface));
       color: var(--ink-primary);
     }
-    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::after {
-      border-width: 1.5px;
-      border-color: var(--accent-green);
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active),
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active) .cat-pill-count {
+      color: var(--accent-green-text);
     }
-    /* Distinct "All" scope pill (separated by | divider): crisp neutral outline so it never mimics a partial category pill */
-    .deck-cat-tab.is-all-scope:not(.is-active) {
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::before {
+      background: var(--accent-green-soft);
+    }
+    .deck-cat-tab.is-linked-hover:not(.is-active)::after,
+    .deck-cat-tab.is-partial.is-linked-hover:not(.is-active):not(.is-complete)::after,
+    .deck-cat-tab.is-complete.is-linked-hover:not(.is-active)::after {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      box-shadow: inset 0 0 0 var(--tab-ring-w) var(--tab-ring);
+    }
+    /* Distinct active "All" scope pill (separated by | divider): unbroken 1.5px neutral outline rendered on ::after above ::before across 0/N, partial, and N/N */
+    .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active),
+    .deck-cat-tab.is-all-scope.is-partial:not(.is-active):not(.is-complete),
+    .deck-cat-tab.is-all-scope.is-complete:not(.is-active) {
       --tab-ring: var(--ink-secondary);
       --tab-ring-w: 1.5px;
       background: var(--bg-surface);
       color: var(--ink-primary);
       font-weight: 700;
     }
-    html[data-theme="dark"] .deck-cat-tab.is-all-scope:not(.is-active) {
+    :where(html[data-theme="dark"]) .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active),
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-all-scope.is-partial:not(.is-active):not(.is-complete),
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-all-scope.is-complete:not(.is-active) {
       --tab-ring: color-mix(in srgb, var(--ink-secondary) 78%, var(--border-strong));
+      color: var(--ink-primary);
     }
+    .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active) .cat-pill-count,
     .deck-cat-tab.is-all-scope:not(.is-active) .cat-pill-count {
       color: var(--ink-secondary);
       font-weight: 600;
@@ -1846,13 +1890,33 @@
     .deck-cat-tab.is-all-scope.is-partial:not(.is-active) .cat-pill-count,
     .deck-cat-tab.is-all-scope.is-complete:not(.is-active) .cat-pill-count {
       color: var(--accent-green-text);
+      font-weight: 600;
     }
-    .deck-cat-tab.is-all-scope:not(.is-active)::after {
-      opacity: 0;
+    .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active)::after,
+    .deck-cat-tab.is-all-scope.is-partial:not(.is-active):not(.is-complete)::after,
+    .deck-cat-tab.is-all-scope.is-complete:not(.is-active)::after {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      box-shadow: inset 0 0 0 var(--tab-ring-w) var(--tab-ring);
     }
-    .deck-cat-tab.is-all-scope:not(.is-active):hover {
-      --tab-ring: var(--ink-secondary);
+    .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active):hover,
+    .deck-cat-tab.is-all-scope.is-partial:not(.is-active):not(.is-complete):hover,
+    .deck-cat-tab.is-all-scope.is-complete:not(.is-active):hover {
+      --tab-ring: var(--ink-primary);
       background: var(--bg-surface-alt);
+      color: var(--ink-primary);
+    }
+    :where(html[data-theme="dark"]) .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active):hover,
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-all-scope.is-partial:not(.is-active):not(.is-complete):hover,
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-all-scope.is-complete:not(.is-active):hover {
+      background: var(--bg-tonal);
+    }
+    .deck-cat-tab[data-select-cat="all"].is-all-scope:not(.is-active):hover::after,
+    .deck-cat-tab.is-all-scope.is-partial:not(.is-active):not(.is-complete):hover::after,
+    .deck-cat-tab.is-all-scope.is-complete:not(.is-active):hover::after {
+      opacity: 1;
+      clip-path: inset(0 0 0 0);
+      box-shadow: inset 0 0 0 var(--tab-ring-w) var(--tab-ring);
     }
     /* Single focused category pill: THE ONLY solid green pill in the top row, with high-contrast progress sweep + sleek bottom track */
     .deck-cat-tab.is-active {
@@ -1882,6 +1946,7 @@
       width: var(--pill-fill, 0%);
       height: 2.5px;
       border: none;
+      box-shadow: none;
       border-radius: 0;
       clip-path: none;
       background: rgba(255, 255, 255, 0.72);
@@ -1890,18 +1955,18 @@
       width: 100%;
       opacity: 0.85;
     }
-    html[data-theme="dark"] .deck-cat-tab.is-active {
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-active {
       color: #061c0f;
     }
-    html[data-theme="dark"] .deck-cat-tab.is-active::before {
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-active::before {
       background: rgba(6, 28, 15, 0.14);
       border-right-color: rgba(6, 28, 15, 0.28);
     }
-    html[data-theme="dark"] .deck-cat-tab.is-active:not(.is-partial)::before {
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-active:not(.is-partial)::before {
       background: transparent;
       border-right-color: transparent;
     }
-    html[data-theme="dark"] .deck-cat-tab.is-active::after {
+    :where(html[data-theme="dark"]) .deck-cat-tab.is-active::after {
       background: rgba(6, 28, 15, 0.45);
     }
     @keyframes catTabPulse {
@@ -1938,16 +2003,6 @@
     .deck-cat-tab.is-active.is-just-activated {
       animation: catTabPulseActive 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @media (prefers-reduced-motion: reduce) {
-      .deck-cat-tab,
-      .deck-cat-tab::before,
-      .deck-cat-tab::after,
-      .deck-cat-group,
-      .deck-cat-group::after,
-      .deck-jump-chip { transition: none; }
-      .deck-cat-tab.is-just-activated,
-      .deck-cat-tab.is-active.is-just-activated { animation: none; }
-    }
     .deck-nav-controls {
       display: flex;
       align-items: center;
@@ -1968,6 +2023,64 @@
     .deck-prev-pills-next > .btn {
       flex-shrink: 0;
       margin-bottom: 5px;
+    }
+    .deck-next-btn { gap: 0; }
+    .deck-next-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .deck-next-arrow {
+      flex-shrink: 0;
+      white-space: pre;
+    }
+    /* Responsive Prev/Next compaction triggered only when needed to keep 100% of Q1..QN on one line */
+    .deck-prev-pills-next[data-nav-compact="1"] {
+      gap: 5px;
+      padding: 4px 4px 2px;
+    }
+    .deck-prev-pills-next[data-nav-compact="1"] > .btn {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+    .deck-prev-pills-next[data-nav-compact="2"] {
+      gap: 4px;
+      padding: 4px 4px 2px;
+    }
+    .deck-prev-pills-next[data-nav-compact="2"] > .btn {
+      padding: 3.5px 7px;
+      font-size: 0.69rem;
+    }
+    .deck-prev-pills-next[data-nav-compact="2"] > .btn[data-deck-step="1"] {
+      max-width: 118px;
+    }
+    .deck-prev-pills-next[data-nav-compact="2"] > .btn[data-deck-step="1"]:not(.deck-next-btn) {
+      display: inline-block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .deck-prev-pills-next[data-nav-compact="3"] {
+      gap: 3px;
+      padding: 4px 4px 2px;
+    }
+    .deck-prev-pills-next[data-nav-compact="3"] > .btn {
+      padding: 3px 5.5px;
+      font-size: 0.66rem;
+    }
+    .deck-prev-pills-next[data-nav-compact="3"] > .btn[data-deck-step="1"] {
+      max-width: 92px;
+    }
+    .deck-prev-pills-next[data-nav-compact="3"] > .btn[data-deck-step="1"]:not(.deck-next-btn) {
+      display: inline-block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.3;
     }
     .deck-jump-chips {
       display: inline-flex;
@@ -2019,7 +2132,7 @@
       padding: 4px 6px 9px;
       background: color-mix(in srgb, var(--accent-green) 7%, var(--bg-surface-2));
     }
-    html[data-theme="dark"] .deck-cat-group.is-focused-group {
+    :where(html[data-theme="dark"]) .deck-cat-group.is-focused-group {
       background: color-mix(in srgb, var(--accent-green) 10%, var(--bg-surface-2));
     }
     .deck-cat-group.is-focused-group::after {
@@ -2089,23 +2202,20 @@
       color: color-mix(in srgb, var(--accent-green-text) 78%, var(--ink-muted));
       font-weight: 500;
     }
-    html[data-theme="dark"] .deck-jump-chip.is-asked:not(.is-active) {
+    :where(html[data-theme="dark"]) .deck-jump-chip.is-asked:not(.is-active) {
       background: color-mix(in srgb, var(--accent-green-soft) 58%, var(--bg-surface));
       color: color-mix(in srgb, var(--accent-green-text) 74%, var(--ink-muted));
     }
-    /* Hover / linked-hover on unfocused group lifts all siblings toward full legibility */
-    .deck-cat-group:not(.is-focused-group):hover .deck-jump-chip:not(.is-active):not(.is-asked),
-    .deck-cat-group.is-linked-hover:not(.is-focused-group) .deck-jump-chip:not(.is-active):not(.is-asked) {
+    /* Hover / linked-hover on unfocused group lifts all siblings toward full legibility (:where() preserves clean override by individual chip :hover) */
+    :where(.deck-cat-group:not(.is-focused-group):hover, .deck-cat-group.is-linked-hover:not(.is-focused-group)) .deck-jump-chip:not(.is-active):not(.is-asked) {
       background: var(--bg-surface);
       border-color: var(--border-strong);
       color: var(--ink-primary);
     }
-    html[data-theme="dark"] .deck-cat-group:not(.is-focused-group):hover .deck-jump-chip:not(.is-active):not(.is-asked),
-    html[data-theme="dark"] .deck-cat-group.is-linked-hover:not(.is-focused-group) .deck-jump-chip:not(.is-active):not(.is-asked) {
+    :where(html[data-theme="dark"]) :where(.deck-cat-group:not(.is-focused-group):hover, .deck-cat-group.is-linked-hover:not(.is-focused-group)) .deck-jump-chip:not(.is-active):not(.is-asked) {
       background: var(--bg-surface-2);
     }
-    .deck-cat-group:not(.is-focused-group):hover .deck-jump-chip.is-asked:not(.is-active),
-    .deck-cat-group.is-linked-hover:not(.is-focused-group) .deck-jump-chip.is-asked:not(.is-active) {
+    :where(.deck-cat-group:not(.is-focused-group):hover, .deck-cat-group.is-linked-hover:not(.is-focused-group)) .deck-jump-chip.is-asked:not(.is-active) {
       background: var(--accent-green-soft);
       border-color: var(--sig-strong-border);
       color: var(--accent-green-text);
@@ -2118,7 +2228,7 @@
       font-weight: 700;
       box-shadow: 0 1px 2px rgba(32, 33, 36, 0.06);
     }
-    html[data-theme="dark"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active):not(.is-asked) {
+    :where(html[data-theme="dark"]) .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active):not(.is-asked) {
       background: var(--bg-surface-2);
       border-color: color-mix(in srgb, var(--accent-green) 44%, var(--border-strong));
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -2130,15 +2240,17 @@
       color: var(--accent-green-text);
       font-weight: 700;
     }
-    /* Individual chip hover (both focused and unfocused) */
+    /* Individual chip hover (beats both unfocused group-hover lift and focused resting states in Light & Dark) */
     .deck-jump-chip:hover:not(.is-active),
-    .deck-cat-group.is-focused-group .deck-jump-chip:hover:not(.is-active) {
+    .deck-cat-group .deck-jump-chip:hover:not(.is-active):not(.is-asked),
+    .deck-cat-group.is-focused-group .deck-jump-chip:hover:not(.is-active):not(.is-asked) {
       border-color: var(--accent-green);
       color: var(--accent-green-text);
       background: color-mix(in srgb, var(--accent-green-soft) 72%, var(--bg-surface));
     }
+    .deck-cat-group .deck-jump-chip.is-asked:hover:not(.is-active),
     .deck-cat-group.is-focused-group .deck-jump-chip.is-asked:hover:not(.is-active) {
-      background: var(--accent-green-soft);
+      background: color-mix(in srgb, var(--accent-green) 8%, var(--accent-green-soft));
       border-color: var(--accent-green);
       color: var(--accent-green-text);
     }
@@ -2156,8 +2268,8 @@
       z-index: 2;
       box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 3px var(--accent-green), 0 2px 7px color-mix(in srgb, var(--accent-green) 34%, transparent);
     }
-    html[data-theme="dark"] .deck-jump-chip.is-active,
-    html[data-theme="dark"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+    :where(html[data-theme="dark"]) .deck-jump-chip.is-active,
+    :where(html[data-theme="dark"]) .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
       color: #061c0f;
     }
     /* Progressive single-line density tiers (set by fitDeckJumpChips before ever truncating with ellipses) */
@@ -2189,6 +2301,71 @@
     .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
       padding: 2.5px 5.5px; font-size: 0.68rem; margin: 0 1.5px;
       box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 2.5px var(--accent-green), 0 2px 6px color-mix(in srgb, var(--accent-green) 30%, transparent);
+    }
+    .deck-jump-chips[data-density="tight"] { gap: 0.5px; }
+    .deck-jump-chips[data-density="tight"] .deck-cat-group { gap: 0.5px; padding: 4px 0.5px 9px; }
+    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group { gap: 1px; padding: 4px 1.5px 9px; }
+    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group::after { left: 1.5px; right: 1.5px; height: 2px; }
+    .deck-jump-chips[data-density="tight"] .deck-group-sep { height: 11px; margin: 0 0.75px 5px; }
+    .deck-jump-chips[data-density="tight"] .deck-group-sep.is-focus-edge { height: 13px; margin: 0 1px 5px; }
+    .deck-jump-chips[data-density="tight"] .deck-jump-chip {
+      padding: 2px 1.4px; font-size: 0.56rem; letter-spacing: -0.03em; gap: 0.5px;
+    }
+    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
+      padding: 2px 2.2px; font-size: 0.595rem;
+    }
+    .deck-jump-chips[data-density="tight"] .deck-chip-check { font-size: 0.72em; }
+    .deck-jump-chips[data-density="tight"] .deck-jump-chip.is-active,
+    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+      padding: 2.5px 4.5px; font-size: 0.64rem; margin: 0 1.5px;
+      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 2.5px var(--accent-green), 0 2px 5px color-mix(in srgb, var(--accent-green) 28%, transparent);
+    }
+    .deck-jump-chips[data-density="snug"] { gap: 0; }
+    .deck-jump-chips[data-density="snug"] .deck-cat-group { gap: 0.5px; padding: 4px 0 9px; }
+    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group { gap: 0.75px; padding: 4px 1.5px 9px; }
+    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group::after { left: 1.5px; right: 1.5px; height: 2px; }
+    .deck-jump-chips[data-density="snug"] .deck-group-sep { height: 11px; margin: 0 0.75px 5px; }
+    .deck-jump-chips[data-density="snug"] .deck-group-sep.is-focus-edge { height: 13px; margin: 0 1px 5px; }
+    .deck-jump-chips[data-density="snug"] .deck-jump-chip {
+      padding: 1.75px 1.1px; font-size: 0.535rem; letter-spacing: -0.035em; gap: 0.25px;
+    }
+    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
+      padding: 1.75px 1.75px; font-size: 0.57rem;
+    }
+    .deck-jump-chips[data-density="snug"] .deck-chip-check { font-size: 0.72em; }
+    .deck-jump-chips[data-density="snug"] .deck-jump-chip.is-active,
+    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+      padding: 2px 4px; font-size: 0.62rem; margin: 0 1px;
+      box-shadow: 0 0 0 1.25px var(--bg-surface), 0 0 0 2.25px var(--accent-green), 0 1px 4px color-mix(in srgb, var(--accent-green) 26%, transparent);
+    }
+    .deck-jump-chips[data-density="micro"] { gap: 0; }
+    .deck-jump-chips[data-density="micro"] .deck-cat-group { gap: 0.3px; padding: 4px 0 9px; }
+    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group { gap: 0.6px; padding: 4px 1.1px 9px; }
+    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group::after { left: 1.1px; right: 1.1px; height: 2px; }
+    .deck-jump-chips[data-density="micro"] .deck-group-sep { height: 10px; margin: 0 0.5px 5px; }
+    .deck-jump-chips[data-density="micro"] .deck-group-sep.is-focus-edge { height: 12px; margin: 0 0.8px 5px; }
+    .deck-jump-chips[data-density="micro"] .deck-jump-chip {
+      padding: 1.5px 0.75px; font-size: 0.50rem; letter-spacing: -0.048em; gap: 0;
+    }
+    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
+      padding: 1.5px 1.3px; font-size: 0.535rem;
+    }
+    .deck-jump-chips[data-density="micro"] .deck-chip-check { font-size: 0.68em; margin-left: -0.4px; }
+    .deck-jump-chips[data-density="micro"] .deck-jump-chip.is-active,
+    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
+      padding: 2px 3.4px; font-size: 0.58rem; margin: 0 0.8px;
+      box-shadow: 0 0 0 1.25px var(--bg-surface), 0 0 0 2.25px var(--accent-green), 0 1px 4px color-mix(in srgb, var(--accent-green) 26%, transparent);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deck-cat-tab,
+      .deck-cat-tab::before,
+      .deck-cat-tab::after,
+      .deck-cat-group,
+      .deck-cat-group::after,
+      .deck-group-sep,
+      .deck-jump-chip { transition: none; }
+      .deck-cat-tab.is-just-activated,
+      .deck-cat-tab.is-active.is-just-activated { animation: none; }
     }
     .deck-view-controls {
       display: flex;
@@ -6815,7 +6992,7 @@
 
     let _lastDeckJumpCtx = null;
     let _deckJumpFitRaf = null;
-    function buildDeckJumpIndices(totalN, actPos, maxChips, focusRange = null) {
+    function buildDeckJumpIndices(totalN, actPos, maxChips, focusRange = null, extraFocusIndices = null) {
       if (totalN <= 0) return [];
       const limit = Math.max(1, Math.floor(Number(maxChips) || 1));
       if (limit >= totalN) {
@@ -6834,12 +7011,19 @@
         const [fStart, fEnd] = focusRange;
         const focusLen = fEnd - fStart + 1;
         if (focusLen <= limit) {
-          // Priority 1: keep 100% of the focused category's chips visible
+          // Priority 1: keep 100% of the active focused category cluster visible
           for (let i = fStart; i <= fEnd; i++) pick.add(i);
+          // Priority 1b: if non-contiguous blueprint splits focused category across multiple runs, prioritize sibling clusters without pulling intervening categories
+          if (Array.isArray(extraFocusIndices)) {
+            for (const ei of extraFocusIndices) {
+              if (pick.size >= limit) break;
+              if (ei >= 0 && ei < totalN) pick.add(ei);
+            }
+          }
           // Priority 2: anchor Q1 and QN if budget permits
           if (pick.size < limit && !pick.has(0)) pick.add(0);
           if (pick.size < limit && !pick.has(totalN - 1)) pick.add(totalN - 1);
-          // Priority 3: expand outward symmetrically around the focused category range
+          // Priority 3: expand outward symmetrically around the active focused cluster
           let left = fStart - 1;
           let right = fEnd + 1;
           let takeLeft = true;
@@ -6856,7 +7040,7 @@
             takeLeft = !takeLeft;
           }
         } else {
-          // Ultra-narrow viewport: keep active question centered inside its category
+          // Ultra-narrow viewport: keep active question centered inside its category cluster
           let s = safeAct - Math.floor(limit / 2);
           let e = s + limit - 1;
           if (s < fStart) { s = fStart; e = Math.min(fEnd, s + limit - 1); }
@@ -6889,22 +7073,42 @@
 
     function renderDeckJumpChipsHtml(allItems, actPos, activeDeckKey, maxChips, focusedCatId = '', catLabelMap = {}) {
       if (!allItems || !allItems.length) return '';
-      const catRangeMap = {};
-      let focusRange = null;
-      allItems.forEach((st, i) => {
+      // Compute contiguous category runs so interleaved/non-contiguous custom blueprints show accurate per-cluster tooltip ranges & focus preservation
+      const runs = [];
+      const idxToRun = new Array(allItems.length);
+      for (let i = 0; i < allItems.length; i++) {
+        const st = allItems[i];
         const cid = st.question?.categoryId || '';
-        if (!catRangeMap[cid]) {
-          catRangeMap[cid] = { startIdx: i, endIdx: i, firstBadge: st.badge, lastBadge: st.badge };
+        const prev = runs[runs.length - 1];
+        if (prev && prev.cid === cid) {
+          prev.endIdx = i;
+          prev.lastBadge = st.badge;
         } else {
-          catRangeMap[cid].endIdx = i;
-          catRangeMap[cid].lastBadge = st.badge;
+          runs.push({ cid, startIdx: i, endIdx: i, firstBadge: st.badge, lastBadge: st.badge });
         }
-      });
-      if (focusedCatId && catRangeMap[focusedCatId]) {
-        focusRange = [catRangeMap[focusedCatId].startIdx, catRangeMap[focusedCatId].endIdx];
+        idxToRun[i] = runs.length - 1;
       }
 
-      const indices = buildDeckJumpIndices(allItems.length, actPos, maxChips, focusRange);
+      let focusRange = null;
+      let extraFocusIndices = null;
+      if (focusedCatId) {
+        const matchingRuns = runs.filter(r => r.cid === focusedCatId);
+        if (matchingRuns.length) {
+          const primaryRun = matchingRuns.find(r => actPos >= r.startIdx && actPos <= r.endIdx) || matchingRuns[0];
+          focusRange = [primaryRun.startIdx, primaryRun.endIdx];
+          if (matchingRuns.length > 1) {
+            const extras = [];
+            for (const r of matchingRuns) {
+              if (r === primaryRun) continue;
+              for (let i = r.startIdx; i <= r.endIdx; i++) extras.push(i);
+            }
+            extras.sort((a, b) => Math.abs(a - actPos) - Math.abs(b - actPos) || a - b);
+            extraFocusIndices = extras;
+          }
+        }
+      }
+
+      const indices = buildDeckJumpIndices(allItems.length, actPos, maxChips, focusRange, extraFocusIndices);
       const renderChip = (st) => {
         const sd = getStageSession(st.key);
         const isActivePill = activeDeckKey === st.key && uiState.liveViewMode === 'deck';
@@ -6919,20 +7123,21 @@
           </button>`;
       };
 
-      // Group adjacent tokens into category clusters (<span class="deck-cat-group">) separated by subtle hairlines / ellipses
+      // Group adjacent tokens into contiguous category clusters (<span class="deck-cat-group">) separated by subtle hairlines / ellipses
       const parts = [];
-      let openCat = null;
+      let openRunIdx = null;
       let groupBuf = [];
       const flushGroup = () => {
-        if (openCat === null) return;
-        const isFocused = Boolean(focusedCatId && openCat === focusedCatId);
-        const r = catRangeMap[openCat];
-        const label = catLabelMap[openCat] || openCat || 'Questions';
-        const rangeTxt = r ? (r.firstBadge === r.lastBadge ? r.firstBadge : `${r.firstBadge}–${r.lastBadge}`) : '';
+        if (openRunIdx === null) return;
+        const r = runs[openRunIdx];
+        const cid = r.cid;
+        const isFocused = Boolean(focusedCatId && cid === focusedCatId);
+        const label = catLabelMap[cid] || cid || 'Questions';
+        const rangeTxt = r.firstBadge === r.lastBadge ? r.firstBadge : `${r.firstBadge}–${r.lastBadge}`;
         parts.push(
-          `<span class="deck-cat-group ${isFocused ? 'is-focused-group' : 'is-unfocused-group'}" data-group-cat="${esc(openCat)}" title="${esc(label)}${rangeTxt ? ` (${esc(rangeTxt)})` : ''}">${groupBuf.join('')}</span>`
+          `<span class="deck-cat-group ${isFocused ? 'is-focused-group' : 'is-unfocused-group'}" data-group-cat="${esc(cid)}" title="${esc(label)}${rangeTxt ? ` (${esc(rangeTxt)})` : ''}">${groupBuf.join('')}</span>`
         );
-        openCat = null;
+        openRunIdx = null;
         groupBuf = [];
       };
 
@@ -6941,10 +7146,10 @@
         if (idx === -1) {
           const prevIdx = t > 0 ? indices[t - 1] : -1;
           const nextIdx = t + 1 < indices.length ? indices[t + 1] : -1;
-          const prevCat = prevIdx >= 0 ? (allItems[prevIdx].question?.categoryId || '') : null;
-          const nextCat = nextIdx >= 0 ? (allItems[nextIdx].question?.categoryId || '') : null;
-          if (openCat !== null && prevCat !== null && prevCat === nextCat) {
-            // Keep intra-category ellipsis inside the same cluster
+          const prevRun = prevIdx >= 0 ? idxToRun[prevIdx] : -1;
+          const nextRun = nextIdx >= 0 ? idxToRun[nextIdx] : -2;
+          if (openRunIdx !== null && prevRun >= 0 && prevRun === nextRun) {
+            // Keep intra-run ellipsis inside the exact same contiguous cluster
             groupBuf.push('<span class="deck-ellipsis" aria-hidden="true">…</span>');
           } else {
             flushGroup();
@@ -6953,13 +7158,15 @@
           continue;
         }
         const st = allItems[idx];
+        const runIdx = idxToRun[idx];
         const cid = st.question?.categoryId || '';
-        if (openCat !== null && openCat !== cid) {
-          const isFocusEdge = Boolean(focusedCatId && (openCat === focusedCatId || cid === focusedCatId));
+        if (openRunIdx !== null && openRunIdx !== runIdx) {
+          const prevCid = runs[openRunIdx].cid;
+          const isFocusEdge = Boolean(focusedCatId && (prevCid === focusedCatId || cid === focusedCatId));
           flushGroup();
           parts.push(`<span class="deck-group-sep${isFocusEdge ? ' is-focus-edge' : ''}" aria-hidden="true"></span>`);
         }
-        openCat = cid;
+        openRunIdx = runIdx;
         groupBuf.push(renderChip(st));
       }
       flushGroup();
@@ -6968,10 +7175,10 @@
 
     function estimateDeckJumpChipBudget(deckNavEl) {
       const containerW = (deckNavEl && deckNavEl.clientWidth > 0)
-        ? deckNavEl.clientWidth - 48
-        : Math.max(320, (window.innerWidth || 1280) - 48);
-      const estAvail = Math.max(120, containerW - 220);
-      return Math.max(3, Math.floor(estAvail / 34));
+        ? deckNavEl.clientWidth - 40
+        : Math.max(320, (window.innerWidth || 1280) - 40);
+      const estAvail = Math.max(120, containerW - 200);
+      return Math.max(3, Math.floor(estAvail / 28));
     }
 
     function fitDeckJumpChips() {
@@ -6982,57 +7189,154 @@
       if (!rowEl || !chipsEl) return;
       const rowW = rowEl.clientWidth || 0;
       if (rowW <= 0) return;
-      const rowStyle = getComputedStyle(rowEl);
-      const padX = (parseFloat(rowStyle.paddingLeft) || 0) + (parseFloat(rowStyle.paddingRight) || 0);
-      const gapX = parseFloat(rowStyle.columnGap || rowStyle.gap) || 8;
-      const prevBtn = rowEl.querySelector('[data-deck-step="-1"]');
-      const nextBtn = rowEl.querySelector('[data-deck-step="1"]');
-      const fixedW = (prevBtn?.offsetWidth || 0) + (nextBtn?.offsetWidth || 0) + padX + (gapX * 2) + 8;
-      const availW = Math.floor(rowW - fixedW);
-      if (availW <= 40) return;
+
+      const navRoot = rowEl.closest('#live-deck-nav') || document.getElementById('live-deck-nav');
+      const activeEl = document.activeElement;
+      const focusedJumpKey = (activeEl && chipsEl.contains(activeEl))
+        ? (activeEl.getAttribute('data-deck-jump-key') || '')
+        : '';
 
       const totalN = ctx.items.length;
       const prevHtml = chipsEl.innerHTML;
       const prevDensity = chipsEl.getAttribute('data-density');
+      const prevNavCompact = rowEl.getAttribute('data-nav-compact');
+      const prevFitSig = chipsEl.getAttribute('data-fit-sig');
+      const itemsSig = ctx.items.map(s => [
+        s.key,
+        s.question?.categoryId || '',
+        s.badge || '',
+        s.label || '',
+        getStageSession(s.key).asked ? 1 : 0,
+      ]);
+      const catLabelSig = Object.keys(ctx.catLabelMap || {}).sort().map(k => [k, ctx.catLabelMap[k] || '']);
+      const fullSig = JSON.stringify([totalN, ctx.actPos, ctx.activeKey, ctx.focusedCatId, uiState.liveViewMode, itemsSig, catLabelSig]);
+
       const paint = (k) => renderDeckJumpChipsHtml(ctx.items, ctx.actPos, ctx.activeKey, k, ctx.focusedCatId, ctx.catLabelMap);
       const setDensity = (tier) => {
         if (tier) chipsEl.setAttribute('data-density', tier);
         else chipsEl.removeAttribute('data-density');
       };
+      const setNavCompact = (lvl) => {
+        if (lvl) rowEl.setAttribute('data-nav-compact', lvl);
+        else rowEl.removeAttribute('data-nav-compact');
+      };
+      const measureAvailW = () => {
+        const rs = getComputedStyle(rowEl);
+        const padX = (parseFloat(rs.paddingLeft) || 0) + (parseFloat(rs.paddingRight) || 0);
+        const gapX = parseFloat(rs.columnGap || rs.gap) || 8;
+        const prevBtn = rowEl.querySelector('[data-deck-step="-1"]');
+        const nextBtn = rowEl.querySelector('[data-deck-step="1"]');
+        const fixedW = (prevBtn?.offsetWidth || 0) + (nextBtn?.offsetWidth || 0) + padX + (gapX * 2) + 4;
+        return Math.floor((rowEl.clientWidth || rowW) - fixedW);
+      };
 
-      // Step 1: keep 100% of Q1..QN visible by stepping through progressive density tiers before truncating
-      const densityTiers = ['', 'compact', 'dense'];
-      for (const tier of densityTiers) {
-        setDensity(tier);
-        chipsEl.innerHTML = paint(totalN);
-        const fullW = chipsEl.scrollWidth || 0;
-        if (fullW <= 0) {
+      const syncLinkedGroups = () => {
+        if (!navRoot) return;
+        const rawLinked = navRoot.dataset.linkedCat
+          || navRoot.querySelector('.deck-cat-tab.is-linked-hover[data-select-cat]')?.getAttribute('data-select-cat')
+          || '';
+        const linkedCat = (rawLinked && rawLinked !== 'all') ? rawLinked : '';
+        chipsEl.querySelectorAll('.deck-cat-group[data-group-cat]').forEach(el => {
+          el.classList.toggle('is-linked-hover', Boolean(linkedCat) && el.getAttribute('data-group-cat') === linkedCat);
+        });
+      };
+
+      let replacedDom = false;
+      if (navRoot) navRoot.dataset.deckNavFitting = '1';
+      try {
+        // Render all totalN chips once if not already mounted with the exact same signature (avoids DOM churn on resize)
+        if (prevFitSig !== fullSig) {
+          chipsEl.innerHTML = paint(totalN);
+          chipsEl.setAttribute('data-fit-sig', fullSig);
+          replacedDom = true;
+        }
+
+        // Step 1: keep 100% of Q1..QN visible by stepping through progressive density + nav-button compaction tiers
+        const ladder = [
+          { tier: '', navCompact: '' },
+          { tier: 'compact', navCompact: '' },
+          { tier: 'compact', navCompact: '1' },
+          { tier: 'dense', navCompact: '' },
+          { tier: 'dense', navCompact: '1' },
+          { tier: 'dense', navCompact: '2' },
+          { tier: 'tight', navCompact: '1' },
+          { tier: 'tight', navCompact: '2' },
+          { tier: 'snug', navCompact: '2' },
+          { tier: 'snug', navCompact: '3' },
+          { tier: 'micro', navCompact: '3' },
+        ];
+        let lastNavCompact = null;
+        let availW = 0;
+        for (const step of ladder) {
+          setDensity(step.tier);
+          if (step.navCompact !== lastNavCompact) {
+            setNavCompact(step.navCompact);
+            lastNavCompact = step.navCompact;
+            availW = measureAvailW();
+          }
+          const fullW = chipsEl.scrollWidth || 0;
+          if (fullW <= 0) {
+            setDensity(prevDensity);
+            setNavCompact(prevNavCompact);
+            if (replacedDom) {
+              chipsEl.innerHTML = prevHtml;
+              if (prevFitSig) chipsEl.setAttribute('data-fit-sig', prevFitSig);
+              else chipsEl.removeAttribute('data-fit-sig');
+            }
+            return;
+          }
+          if (availW > 40 && fullW <= availW && rowEl.scrollWidth <= rowEl.clientWidth) {
+            return;
+          }
+        }
+
+        // Step 2: ultra-narrow viewports — stay in the densest tier (no abrupt cliff revert) and binary-search max chips
+        if (availW <= 40) {
           setDensity(prevDensity);
-          chipsEl.innerHTML = prevHtml;
+          setNavCompact(prevNavCompact);
+          if (replacedDom) {
+            chipsEl.innerHTML = prevHtml;
+            if (prevFitSig) chipsEl.setAttribute('data-fit-sig', prevFitSig);
+            else chipsEl.removeAttribute('data-fit-sig');
+          }
           return;
         }
-        if (fullW <= availW) return;
-      }
-
-      // Step 2: ultra-narrow viewports — use legible compact density and binary-search max chips (preserving focused category first)
-      setDensity('compact');
-      let lo = 1;
-      let hi = totalN - 1;
-      let best = 1;
-      let lastRendered = -1;
-      while (lo <= hi) {
-        const mid = (lo + hi) >> 1;
-        chipsEl.innerHTML = paint(mid);
-        lastRendered = mid;
-        if ((chipsEl.scrollWidth || 0) <= availW) {
-          best = mid;
-          lo = mid + 1;
-        } else {
-          hi = mid - 1;
+        setDensity('micro');
+        setNavCompact('3');
+        availW = measureAvailW();
+        let lo = 1;
+        let hi = totalN - 1;
+        let best = 1;
+        let lastRendered = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          chipsEl.innerHTML = paint(mid);
+          replacedDom = true;
+          lastRendered = mid;
+          if ((chipsEl.scrollWidth || 0) <= availW && rowEl.scrollWidth <= rowEl.clientWidth) {
+            best = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
         }
-      }
-      if (lastRendered !== best) {
-        chipsEl.innerHTML = paint(best);
+        if (lastRendered !== best) {
+          chipsEl.innerHTML = paint(best);
+          replacedDom = true;
+        }
+        chipsEl.setAttribute('data-fit-sig', `${best}|${fullSig}`);
+      } finally {
+        if (replacedDom && focusedJumpKey) {
+          const targetBtn = Array.from(chipsEl.querySelectorAll('.deck-jump-chip[data-deck-jump-key]'))
+            .find(el => el.getAttribute('data-deck-jump-key') === focusedJumpKey)
+            || chipsEl.querySelector('.deck-jump-chip.is-active')
+            || chipsEl.querySelector('.deck-jump-chip');
+          if (targetBtn && typeof targetBtn.focus === 'function') {
+            try { targetBtn.focus({ preventScroll: true }); } catch { targetBtn.focus(); }
+          }
+        }
+        syncLinkedGroups();
+        if (navRoot) delete navRoot.dataset.deckNavFitting;
       }
     }
 
@@ -8156,6 +8460,13 @@
           : (navNextTarget.kind === 'tab'
               ? `Next tab: ${navNextTarget.cat.label} (${navNextTarget.stage.badge}) (Alt+→)`
               : `Next ${navNextTarget.isUnasked ? 'unasked ' : ''}question (${navNextTarget.stage.badge}) in ${deck.activeCatLabel} (Alt+→)`);
+        const navHostEl = document.getElementById('live-deck-nav');
+        if (navHostEl) {
+          delete navHostEl.dataset.linkedCat;
+          if (typeof navHostEl._resetDeckNavCrossHighlight === 'function') {
+            navHostEl._resetDeckNavCrossHighlight();
+          }
+        }
         deckNavEl.innerHTML = `
           <div class="deck-top-row">
             <div class="deck-cat-tabs" role="tablist" aria-label="Question Category Pills">
@@ -8218,7 +8529,7 @@
                     return renderDeckJumpChipsHtml(allCoreItems, actPos, activeDeckKey, initBudget, focusedCatId, catLabelMap);
                   })()}
                 </div>
-                <button class="btn btn-green btn-sm" type="button" data-deck-step="1" ${hasNext ? '' : 'disabled'} title="${esc(nextTitle)}">${navNextTarget?.kind === 'tab' ? `Next: ${esc(navNextTarget.cat.label)} →` : 'Next →'}</button>
+                <button class="btn btn-green btn-sm deck-next-btn" type="button" data-deck-step="1" ${hasNext ? '' : 'disabled'} title="${esc(nextTitle)}">${navNextTarget?.kind === 'tab' ? `<span class="deck-next-label">Next: ${esc(navNextTarget.cat.label)}</span><span class="deck-next-arrow" aria-hidden="true"> →</span>` : 'Next →'}</button>
               `}
           </div>
         `;
@@ -10044,18 +10355,17 @@
       bindInspectorHover(document.getElementById('planner-root'));
       bindInspectorHover(document.getElementById('page-live'));
 
-      // Bidirectional Category Pill <-> Pagination Group Cross-Highlight (Hover & Keyboard Focus)
+      // Bidirectional Category Pill <-> Pagination Group Cross-Highlight (Separate Hover & Keyboard Focus State)
       const bindDeckNavCrossHighlight = (navEl) => {
         if (!navEl) return;
-        const setLinkedCat = (catId) => {
-          const next = (catId && catId !== 'all') ? catId : '';
-          navEl.querySelectorAll('.deck-cat-tab[data-select-cat]').forEach(el => {
-            el.classList.toggle('is-linked-hover', Boolean(next) && el.getAttribute('data-select-cat') === next);
-          });
-          navEl.querySelectorAll('.deck-cat-group[data-group-cat]').forEach(el => {
-            el.classList.toggle('is-linked-hover', Boolean(next) && el.getAttribute('data-group-cat') === next);
-          });
-        };
+        let hoveredCat = '';
+        let hoveredEl = null;
+        let focusedCat = '';
+        let focusedEl = null;
+        let activeSource = '';
+        let lastPtrX = NaN;
+        let lastPtrY = NaN;
+        const normalizeCat = (catId) => (catId && catId !== 'all') ? catId : '';
         const readCatFromEl = (target) => {
           const tab = target?.closest?.('.deck-cat-tab[data-select-cat]');
           if (tab) return tab.getAttribute('data-select-cat') || '';
@@ -10063,21 +10373,108 @@
           if (grp) return grp.getAttribute('data-group-cat') || '';
           return '';
         };
-        navEl.addEventListener('pointerover', e => {
+        const resetState = () => {
+          hoveredCat = '';
+          hoveredEl = null;
+          focusedCat = '';
+          focusedEl = null;
+          activeSource = '';
+          delete navEl.dataset.linkedCat;
+        };
+        navEl._resetDeckNavCrossHighlight = resetState;
+        const applyLinkedCat = () => {
+          let liveHovered = '';
+          if (hoveredEl && navEl.contains(hoveredEl)) {
+            liveHovered = hoveredCat;
+          } else {
+            hoveredEl = null;
+            hoveredCat = '';
+          }
+          const activeEl = document.activeElement;
+          let liveFocused = '';
+          if (activeEl && navEl.contains(activeEl)) {
+            liveFocused = normalizeCat(readCatFromEl(activeEl));
+            focusedEl = activeEl;
+            focusedCat = liveFocused;
+          } else if (focusedEl && !navEl.contains(focusedEl)) {
+            focusedEl = null;
+            focusedCat = '';
+          } else {
+            liveFocused = focusedCat;
+          }
+          const next = activeSource === 'focus'
+            ? (liveFocused || liveHovered)
+            : (liveHovered || liveFocused);
+          if (next) navEl.dataset.linkedCat = next;
+          else delete navEl.dataset.linkedCat;
+          navEl.querySelectorAll('.deck-cat-tab[data-select-cat]').forEach(el => {
+            el.classList.toggle('is-linked-hover', Boolean(next) && el.getAttribute('data-select-cat') === next);
+          });
+          navEl.querySelectorAll('.deck-cat-group[data-group-cat]').forEach(el => {
+            el.classList.toggle('is-linked-hover', Boolean(next) && el.getAttribute('data-group-cat') === next);
+          });
+        };
+        const handlePointerEnterOrMove = (e, isMove) => {
           if (e.pointerType === 'touch') return;
-          setLinkedCat(readCatFromEl(e.target));
-        });
+          const isStationary = e.isTrusted
+            && Number.isFinite(lastPtrX)
+            && Math.abs(e.clientX - lastPtrX) < 1
+            && Math.abs(e.clientY - lastPtrY) < 1;
+          if (e.isTrusted) {
+            lastPtrX = e.clientX;
+            lastPtrY = e.clientY;
+          }
+          // Ignore Chromium's synthetic post-innerHTML hit-test pointerover while pointer stays stationary
+          if (isStationary) {
+            if (isMove) return;
+            if (activeSource === 'focus' || !hoveredEl || !navEl.contains(hoveredEl)) return;
+          }
+          const cat = normalizeCat(readCatFromEl(e.target));
+          hoveredCat = cat;
+          hoveredEl = cat ? e.target : null;
+          if (cat) activeSource = 'hover';
+          applyLinkedCat();
+        };
+        navEl.addEventListener('pointerover', e => handlePointerEnterOrMove(e, false));
+        navEl.addEventListener('pointermove', e => handlePointerEnterOrMove(e, true));
         navEl.addEventListener('pointerout', e => {
           if (e.pointerType === 'touch') return;
-          const nextCat = navEl.contains(e.relatedTarget) ? readCatFromEl(e.relatedTarget) : '';
-          setLinkedCat(nextCat);
+          if (e.relatedTarget && navEl.contains(e.relatedTarget)) {
+            const cat = normalizeCat(readCatFromEl(e.relatedTarget));
+            hoveredCat = cat;
+            hoveredEl = cat ? e.relatedTarget : null;
+          } else {
+            hoveredCat = '';
+            hoveredEl = null;
+          }
+          applyLinkedCat();
+        });
+        navEl.addEventListener('pointerleave', e => {
+          if (e.pointerType === 'touch') return;
+          hoveredCat = '';
+          hoveredEl = null;
+          lastPtrX = NaN;
+          lastPtrY = NaN;
+          applyLinkedCat();
         });
         navEl.addEventListener('focusin', e => {
-          setLinkedCat(readCatFromEl(e.target));
+          focusedEl = e.target;
+          focusedCat = normalizeCat(readCatFromEl(e.target));
+          if (focusedCat) activeSource = 'focus';
+          applyLinkedCat();
         });
         navEl.addEventListener('focusout', e => {
-          const nextCat = navEl.contains(e.relatedTarget) ? readCatFromEl(e.relatedTarget) : '';
-          setLinkedCat(nextCat);
+          if (navEl.dataset.deckNavFitting === '1') return;
+          if (e.relatedTarget && navEl.contains(e.relatedTarget)) {
+            focusedEl = e.relatedTarget;
+            focusedCat = normalizeCat(readCatFromEl(e.relatedTarget));
+            if (focusedCat) activeSource = 'focus';
+          } else {
+            focusedEl = null;
+            focusedCat = '';
+            if (activeSource === 'focus') activeSource = '';
+          }
+          applyLinkedCat();
         });
       };
       bindDeckNavCrossHighlight(document.getElementById('live-deck-nav'));
@@ -11208,6 +11605,12 @@
         syncStickyMetrics();
         scheduleFitDeckJumpChips();
       });
+      if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+        document.fonts.ready.then(() => {
+          syncStickyMetrics();
+          scheduleFitDeckJumpChips();
+        }).catch(() => {});
+      }
     }
 
     // Boot

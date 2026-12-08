@@ -2035,57 +2035,19 @@
       flex-shrink: 0;
       white-space: pre;
     }
-    /* Responsive Prev/Next compaction triggered only when needed to keep 100% of Q1..QN on one line */
+    /* Mild Prev/Next spacing compaction (keeps comfortable button readability) */
     .deck-prev-pills-next[data-nav-compact="1"] {
       gap: 5px;
       padding: 4px 4px 2px;
     }
     .deck-prev-pills-next[data-nav-compact="1"] > .btn {
-      padding: 4px 8px;
-      font-size: 0.72rem;
-    }
-    .deck-prev-pills-next[data-nav-compact="2"] {
-      gap: 4px;
-      padding: 4px 4px 2px;
-    }
-    .deck-prev-pills-next[data-nav-compact="2"] > .btn {
-      padding: 3.5px 7px;
-      font-size: 0.69rem;
-    }
-    .deck-prev-pills-next[data-nav-compact="2"] > .btn[data-deck-step="1"] {
-      max-width: 118px;
-    }
-    .deck-prev-pills-next[data-nav-compact="2"] > .btn[data-deck-step="1"]:not(.deck-next-btn) {
-      display: inline-block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      text-align: center;
-      line-height: 1.3;
-    }
-    .deck-prev-pills-next[data-nav-compact="3"] {
-      gap: 3px;
-      padding: 4px 4px 2px;
-    }
-    .deck-prev-pills-next[data-nav-compact="3"] > .btn {
-      padding: 3px 5.5px;
-      font-size: 0.66rem;
-    }
-    .deck-prev-pills-next[data-nav-compact="3"] > .btn[data-deck-step="1"] {
-      max-width: 92px;
-    }
-    .deck-prev-pills-next[data-nav-compact="3"] > .btn[data-deck-step="1"]:not(.deck-next-btn) {
-      display: inline-block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      text-align: center;
-      line-height: 1.3;
+      padding: 4px 9px;
+      font-size: 0.74rem;
     }
     .deck-jump-chips {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       flex-wrap: nowrap;
       flex: 0 1 auto;
       min-width: 0;
@@ -2128,7 +2090,7 @@
     }
     /* Single focused category range: whisper-soft tinted cradle + crisp solid green bottom rail (no heavy box border) */
     .deck-cat-group.is-focused-group {
-      gap: 3.5px;
+      gap: 4px;
       padding: 4px 6px 9px;
       background: color-mix(in srgb, var(--accent-green) 7%, var(--bg-surface-2));
     }
@@ -2144,40 +2106,40 @@
     }
     .deck-group-sep {
       width: 1px;
-      height: 14px;
+      height: 15px;
       margin: 0 3px 5px;
       background: var(--border-strong);
-      opacity: 0.55;
+      opacity: 0.58;
       flex-shrink: 0;
       transition: background 0.16s ease, opacity 0.16s ease;
     }
     .deck-group-sep.is-focus-edge {
-      height: 16px;
+      height: 17px;
       margin: 0 4px 5px;
       background: var(--sig-strong-border);
-      opacity: 0.72;
+      opacity: 0.78;
     }
     .deck-ellipsis {
       color: var(--ink-muted);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0 2px 5px;
+      padding: 0 3px 5px;
       flex-shrink: 0;
       user-select: none;
     }
-    /* Base (Unfocused Unasked) chip: quiet flat recessed neutral pill with >= 6.5:1 WCAG contrast */
+    /* Base (Unfocused Unasked) chip: comfortable readable neutral pill with >= 6.5:1 WCAG contrast */
     .deck-jump-chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 3px 7px;
+      padding: 3.5px 8px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-subtle);
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 0.71rem;
+      font-size: 0.74rem;
       font-weight: 500;
       font-variant-numeric: tabular-nums;
       line-height: 1.2;
@@ -2187,7 +2149,7 @@
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
     }
     .deck-chip-check {
-      font-size: 0.86em;
+      font-size: 0.88em;
       font-weight: 700;
       line-height: 1;
     }
@@ -2254,107 +2216,35 @@
       border-color: var(--accent-green);
       color: var(--accent-green-text);
     }
-    /* Single active question chip: THE ONLY solid green chip in the pagination bar, crisp halo ring */
+    /* Single active question chip: THE ONLY solid green chip in the pagination bar, comfortable larger pill + crisp halo ring */
     .deck-jump-chip.is-active,
     .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
       background: var(--accent-green);
       border-color: var(--accent-green);
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 3.5px 9px;
-      margin: 0 2px;
+      padding: 4px 10px;
+      margin: 0 3px;
       position: relative;
       z-index: 2;
-      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 3px var(--accent-green), 0 2px 7px color-mix(in srgb, var(--accent-green) 34%, transparent);
+      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 3.5px var(--accent-green), 0 2px 7px color-mix(in srgb, var(--accent-green) 34%, transparent);
     }
     :where(html[data-theme="dark"]) .deck-jump-chip.is-active,
     :where(html[data-theme="dark"]) .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
       color: #061c0f;
     }
-    /* Progressive single-line density tiers (set by fitDeckJumpChips before ever truncating with ellipses) */
-    .deck-jump-chips[data-density="compact"] { gap: 2px; }
-    .deck-jump-chips[data-density="compact"] .deck-cat-group { gap: 2px; padding: 4px 1px 9px; }
-    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group { gap: 2.5px; padding: 4px 4px 9px; }
-    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group::after { left: 4px; right: 4px; }
-    .deck-jump-chips[data-density="compact"] .deck-group-sep { height: 13px; margin: 0 2px 5px; }
-    .deck-jump-chips[data-density="compact"] .deck-group-sep.is-focus-edge { height: 15px; margin: 0 2.5px 5px; }
-    .deck-jump-chips[data-density="compact"] .deck-jump-chip { padding: 2.5px 5px; font-size: 0.67rem; gap: 1px; }
+    /* Single gentle compact step (never shrinks below comfortable 0.70rem; ellipses handle extra chips cleanly) */
+    .deck-jump-chips[data-density="compact"] { gap: 2.5px; }
+    .deck-jump-chips[data-density="compact"] .deck-cat-group { gap: 2.5px; padding: 4px 1.5px 9px; }
+    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group { gap: 3px; padding: 4px 5px 9px; }
+    .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group::after { left: 5px; right: 5px; }
+    .deck-jump-chips[data-density="compact"] .deck-group-sep { height: 14px; margin: 0 2.5px 5px; }
+    .deck-jump-chips[data-density="compact"] .deck-group-sep.is-focus-edge { height: 16px; margin: 0 3px 5px; }
+    .deck-jump-chips[data-density="compact"] .deck-jump-chip { padding: 3px 6.5px; font-size: 0.70rem; gap: 1.5px; }
     .deck-jump-chips[data-density="compact"] .deck-jump-chip.is-active,
     .deck-jump-chips[data-density="compact"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
-      padding: 3px 7px; font-size: 0.72rem; margin: 0 1.5px;
-    }
-    .deck-jump-chips[data-density="dense"] { gap: 0.5px; }
-    .deck-jump-chips[data-density="dense"] .deck-cat-group { gap: 1px; padding: 4px 0.5px 9px; }
-    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group { gap: 1.5px; padding: 4px 2.5px 9px; }
-    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group::after { left: 2.5px; right: 2.5px; height: 2px; }
-    .deck-jump-chips[data-density="dense"] .deck-group-sep { height: 12px; margin: 0 1px 5px; }
-    .deck-jump-chips[data-density="dense"] .deck-group-sep.is-focus-edge { height: 14px; margin: 0 1.5px 5px; }
-    .deck-jump-chips[data-density="dense"] .deck-jump-chip {
-      padding: 2px 2.5px; font-size: 0.605rem; letter-spacing: -0.025em; gap: 0.5px;
-    }
-    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
-      padding: 2px 3.5px; font-size: 0.635rem;
-    }
-    .deck-jump-chips[data-density="dense"] .deck-chip-check { font-size: 0.75em; }
-    .deck-jump-chips[data-density="dense"] .deck-jump-chip.is-active,
-    .deck-jump-chips[data-density="dense"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
-      padding: 2.5px 5.5px; font-size: 0.68rem; margin: 0 1.5px;
-      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 2.5px var(--accent-green), 0 2px 6px color-mix(in srgb, var(--accent-green) 30%, transparent);
-    }
-    .deck-jump-chips[data-density="tight"] { gap: 0.5px; }
-    .deck-jump-chips[data-density="tight"] .deck-cat-group { gap: 0.5px; padding: 4px 0.5px 9px; }
-    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group { gap: 1px; padding: 4px 1.5px 9px; }
-    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group::after { left: 1.5px; right: 1.5px; height: 2px; }
-    .deck-jump-chips[data-density="tight"] .deck-group-sep { height: 11px; margin: 0 0.75px 5px; }
-    .deck-jump-chips[data-density="tight"] .deck-group-sep.is-focus-edge { height: 13px; margin: 0 1px 5px; }
-    .deck-jump-chips[data-density="tight"] .deck-jump-chip {
-      padding: 2px 1.4px; font-size: 0.56rem; letter-spacing: -0.03em; gap: 0.5px;
-    }
-    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
-      padding: 2px 2.2px; font-size: 0.595rem;
-    }
-    .deck-jump-chips[data-density="tight"] .deck-chip-check { font-size: 0.72em; }
-    .deck-jump-chips[data-density="tight"] .deck-jump-chip.is-active,
-    .deck-jump-chips[data-density="tight"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
-      padding: 2.5px 4.5px; font-size: 0.64rem; margin: 0 1.5px;
-      box-shadow: 0 0 0 1.5px var(--bg-surface), 0 0 0 2.5px var(--accent-green), 0 2px 5px color-mix(in srgb, var(--accent-green) 28%, transparent);
-    }
-    .deck-jump-chips[data-density="snug"] { gap: 0; }
-    .deck-jump-chips[data-density="snug"] .deck-cat-group { gap: 0.5px; padding: 4px 0 9px; }
-    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group { gap: 0.75px; padding: 4px 1.5px 9px; }
-    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group::after { left: 1.5px; right: 1.5px; height: 2px; }
-    .deck-jump-chips[data-density="snug"] .deck-group-sep { height: 11px; margin: 0 0.75px 5px; }
-    .deck-jump-chips[data-density="snug"] .deck-group-sep.is-focus-edge { height: 13px; margin: 0 1px 5px; }
-    .deck-jump-chips[data-density="snug"] .deck-jump-chip {
-      padding: 1.75px 1.1px; font-size: 0.535rem; letter-spacing: -0.035em; gap: 0.25px;
-    }
-    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
-      padding: 1.75px 1.75px; font-size: 0.57rem;
-    }
-    .deck-jump-chips[data-density="snug"] .deck-chip-check { font-size: 0.72em; }
-    .deck-jump-chips[data-density="snug"] .deck-jump-chip.is-active,
-    .deck-jump-chips[data-density="snug"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
-      padding: 2px 4px; font-size: 0.62rem; margin: 0 1px;
-      box-shadow: 0 0 0 1.25px var(--bg-surface), 0 0 0 2.25px var(--accent-green), 0 1px 4px color-mix(in srgb, var(--accent-green) 26%, transparent);
-    }
-    .deck-jump-chips[data-density="micro"] { gap: 0; }
-    .deck-jump-chips[data-density="micro"] .deck-cat-group { gap: 0.3px; padding: 4px 0 9px; }
-    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group { gap: 0.6px; padding: 4px 1.1px 9px; }
-    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group::after { left: 1.1px; right: 1.1px; height: 2px; }
-    .deck-jump-chips[data-density="micro"] .deck-group-sep { height: 10px; margin: 0 0.5px 5px; }
-    .deck-jump-chips[data-density="micro"] .deck-group-sep.is-focus-edge { height: 12px; margin: 0 0.8px 5px; }
-    .deck-jump-chips[data-density="micro"] .deck-jump-chip {
-      padding: 1.5px 0.75px; font-size: 0.50rem; letter-spacing: -0.048em; gap: 0;
-    }
-    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group .deck-jump-chip:not(.is-active) {
-      padding: 1.5px 1.3px; font-size: 0.535rem;
-    }
-    .deck-jump-chips[data-density="micro"] .deck-chip-check { font-size: 0.68em; margin-left: -0.4px; }
-    .deck-jump-chips[data-density="micro"] .deck-jump-chip.is-active,
-    .deck-jump-chips[data-density="micro"] .deck-cat-group.is-focused-group .deck-jump-chip.is-active {
-      padding: 2px 3.4px; font-size: 0.58rem; margin: 0 0.8px;
-      box-shadow: 0 0 0 1.25px var(--bg-surface), 0 0 0 2.25px var(--accent-green), 0 1px 4px color-mix(in srgb, var(--accent-green) 26%, transparent);
+      padding: 3.5px 8.5px; font-size: 0.76rem; margin: 0 2px;
     }
     @media (prefers-reduced-motion: reduce) {
       .deck-cat-tab,
@@ -4339,7 +4229,7 @@
         interviewFormat: 'coding',
         durationMins: 90,
         title: 'Unverified Claims, Python, SQL, RAG & Django Interview',
-        subtitle: '90-minute live bank with 5 short, 1-by-1 scenario questions per category (25 total, 2 follow-ups each) — includes unverified resume claim probes with 1-click Generalized Fallbacks.',
+        subtitle: '90-minute live bank with 5 focused 1-by-1 scenario questions per category (25 total, 2 follow-ups each) — starts with project-referenced Unverified Claims from the resume.',
         competencies: ['concurrency-async', 'code-clarity-modularity', 'data-modeling-storage', 'performance-profiling', 'rag-grounding-retrieval', 'ai-evals-guardrails', 'consistency-resilience', 'rollout-cicd-safety'],
         categories: [
           { id: 'unverified-claims', label: 'Unverified Claims', color: 'rose' },
@@ -4352,77 +4242,77 @@
           minutes: 5,
           script: 'Welcome! Today we have 90 minutes covering your resume projects & claims plus Python, SQL, RAG, and Django. Keep answers natural and think aloud.',
           icebreakerPrompt: 'In 90 seconds, which project on your resume are you most proud of building yourself?',
-          interviewerCue: 'Start in Unverified Claims or click any category pill live. Toggle "Generalized" if the candidate forgets old details.'
+          interviewerCue: 'Start in Unverified Claims grounded in the candidate’s resume projects, or click any category pill live.'
         },
         questions: [
-          // ── UNVERIFIED CLAIMS (5 Hard 1-by-1 Scenario Questions + 2 Follow-Ups Each) ──
+          // ── UNVERIFIED CLAIMS (5 Resume-Project-Referenced Scenario Questions + 2 Follow-Ups Each) ──
           {
             id: 101, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 8,
-            resumeClaimTag: 'Unverified Claim · Ownership',
-            title: 'Unverified Claim: Solo Ownership & Risky Boundary',
+            resumeClaimTag: 'Enterprise Docs RAG Pipeline · Ownership',
+            title: 'Unverified Claim: Enterprise Docs RAG Pipeline Ownership',
             competencies: ['code-clarity-modularity', 'consistency-resilience'],
-            candidatePrompt: 'Let’s start with your main resume project, which risky module did you personally build, that could break live users?',
+            candidatePrompt: 'Let’s start with your Enterprise Docs RAG Pipeline on your resume — which risky module did you personally build, that could break live users?',
             generalizedPrompt: 'No worries — when you start a new backend API, which risky boundary do you lock down first?',
             candidateConstraints: ['Separate what you personally built from what the wider team shipped.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Got it — if a teammate edits your main service module tomorrow, which hidden contract breaks first?' },
-              { depth: 'Follow-Up 2', question: 'Now push that further — which subtle bug in your own module escaped code review, and hit production?' }
+              { depth: 'Follow-Up 1', question: 'Got it — if a teammate edits that Enterprise Docs RAG Pipeline module tomorrow, which hidden contract breaks first?' },
+              { depth: 'Follow-Up 2', question: 'Now push that further — which subtle bug in your Enterprise Docs RAG Pipeline module escaped code review, and hit production?' }
             ],
             rubricAnchors: { strong: ['Crisp mental model, clear personal ownership, names concrete failure boundaries and hidden invariants.'], mixed: ['High-level team summary; fuzzy on low-level implementation details.'], concern: ['Cannot explain internals of the project they claimed to lead.'] }
           },
           {
             id: 102, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
-            resumeClaimTag: 'Unverified Claim · Tech Stack',
-            title: 'Unverified Claim: Heavy Stack vs Simple Monolith',
-            competencies: ['data-modeling-storage', 'consistency-resilience'],
-            candidatePrompt: 'Looking at your resume stack, when would a simpler Postgres monolith fail, so you had to pick heavy frameworks?',
-            generalizedPrompt: 'That’s totally fine — when would you pick microservices over a Postgres monolith, under real team load?',
-            candidateConstraints: ['Probe real trade-offs, not textbook definitions.'],
-            probes: [
-              { depth: 'Follow-Up 1', question: 'Makes sense — where did your chosen database or framework slow down your team, during live traffic?' },
-              { depth: 'Follow-Up 2', question: 'Wait, if your service traffic stayed flat, which heavy tool on your resume would you remove first?' }
-            ],
-            rubricAnchors: { strong: ['Articulates real workload-driven trade-offs and concrete pain points experienced firsthand.'], mixed: ['Cites generic pros without tying them to the project workload.'], concern: ['Picked buzzwords without understanding alternatives or downsides.'] }
-          },
-          {
-            id: 103, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 8,
-            resumeClaimTag: 'Unverified Claim · Prod Incident',
-            title: 'Unverified Claim: Hardest Production Outage Signal',
-            competencies: ['performance-profiling', 'consistency-resilience'],
-            candidatePrompt: 'Next up, during the worst outage on your resume, which exact metric proved your first guess wrong?',
-            generalizedPrompt: 'No problem — if an API jumps from 150ms to 6 seconds after deploy, what proves the culprit first?',
-            candidateConstraints: ['Ask for exact logs, metrics, or debugging steps used.'],
-            probes: [
-              { depth: 'Follow-Up 1', question: 'Right, so while your live API was failing, how did you stop bad requests from spreading?' },
-              { depth: 'Follow-Up 2', question: 'And after you fixed that production outage, which automated guardrail stopped the same failure from returning?' }
-            ],
-            rubricAnchors: { strong: ['Clear debugging story with disproven hypotheses, blast-radius containment, and lasting prevention.'], mixed: ['Fixed the symptom with trial-and-error; light on prevention.'], concern: ['Claims no real bugs ever occurred or cannot recall how it was diagnosed.'] }
-          },
-          {
-            id: 104, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
-            resumeClaimTag: 'Unverified Claim · Metrics & Scale',
-            title: 'Unverified Claim: Isolating Claimed Speed Gains',
+            resumeClaimTag: 'Order Checkout API · 70% Speedup Claim',
+            title: 'Unverified Claim: Order Checkout API Speed Gain Isolation',
             competencies: ['performance-profiling', 'data-modeling-storage'],
-            candidatePrompt: 'On your resume speed claim, when you measured speed gains, how did you isolate your code change from caching?',
+            candidatePrompt: 'In your Order Checkout API on your resume, when you measured your 70% speed gain, how did you isolate your code change from Redis caching?',
             generalizedPrompt: 'No worries — before you tune a 2-second API, how do you stop noisy cache hits from faking speed gains?',
             candidateConstraints: ['Check whether numbers are real measured benchmarks or rough guesses.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Interesting — if live traffic on your tuned service jumps 10 times tomorrow, which resource fills up first?' },
-              { depth: 'Follow-Up 2', question: 'Wait, what happened to p99 latency on your service, when your change improved average speed?' }
+              { depth: 'Follow-Up 1', question: 'Interesting — if live traffic on your Order Checkout API jumps 10 times tomorrow, which resource fills up first?' },
+              { depth: 'Follow-Up 2', question: 'Wait, what happened to p99 latency on your Order Checkout API, when your code change improved average speed?' }
             ],
             rubricAnchors: { strong: ['Explains controlled baseline measurement, isolates tail latency, identifies next 10x limit clearly.'], mixed: ['Roughly remembers the change but vague on baseline measurement.'], concern: ['Metric was guessed or owned by someone else with no technical grounding.'] }
           },
           {
+            id: 103, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
+            resumeClaimTag: 'Billing Ledger Service · Stack Choice',
+            title: 'Unverified Claim: Billing Ledger Stack vs Postgres Monolith',
+            competencies: ['data-modeling-storage', 'consistency-resilience'],
+            candidatePrompt: 'In your Billing Ledger Postgres Service on your resume, where did a simpler Postgres monolith fail, so your team had to pick extra frameworks?',
+            generalizedPrompt: 'That’s totally fine — when would you pick microservices over a Postgres monolith, under real team load?',
+            candidateConstraints: ['Probe real trade-offs, not textbook definitions.'],
+            probes: [
+              { depth: 'Follow-Up 1', question: 'Makes sense — where did that extra framework or database layer slow down your Billing Ledger team during live traffic?' },
+              { depth: 'Follow-Up 2', question: 'Wait, if traffic on your Billing Ledger Postgres Service stayed flat, which heavy tool in that project would you remove first?' }
+            ],
+            rubricAnchors: { strong: ['Articulates real workload-driven trade-offs and concrete pain points experienced firsthand.'], mixed: ['Cites generic pros without tying them to the project workload.'], concern: ['Picked buzzwords without understanding alternatives or downsides.'] }
+          },
+          {
+            id: 104, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 8,
+            resumeClaimTag: 'Multi-Tenant Webhook Worker · Outage',
+            title: 'Unverified Claim: Multi-Tenant Webhook Worker Outage Signal',
+            competencies: ['performance-profiling', 'consistency-resilience'],
+            candidatePrompt: 'During the worst outage in your Multi-Tenant Webhook Worker on your resume, which exact metric proved your first guess wrong?',
+            generalizedPrompt: 'No problem — if an API jumps from 150ms to 6 seconds after deploy, what proves the culprit first?',
+            candidateConstraints: ['Ask for exact logs, metrics, or debugging steps used.'],
+            probes: [
+              { depth: 'Follow-Up 1', question: 'Right, so while your Multi-Tenant Webhook Worker was failing in production, how did you stop bad retries from spreading?' },
+              { depth: 'Follow-Up 2', question: 'And after you fixed that Multi-Tenant Webhook Worker outage, which automated guardrail stopped the same failure from returning?' }
+            ],
+            rubricAnchors: { strong: ['Clear debugging story with disproven hypotheses, blast-radius containment, and lasting prevention.'], mixed: ['Fixed the symptom with trial-and-error; light on prevention.'], concern: ['Claims no real bugs ever occurred or cannot recall how it was diagnosed.'] }
+          },
+          {
             id: 105, stageType: 'core', categoryId: 'unverified-claims', categoryLabel: 'Unverified Claims', minutes: 7,
-            resumeClaimTag: 'Unverified Claim · Trade-off Depth',
-            title: 'Unverified Claim: Shortcut Under Multi-Region Load',
+            resumeClaimTag: 'Inventory Sync Service · Trade-offs',
+            title: 'Unverified Claim: Inventory Sync Service Multi-Region Shortcut',
             competencies: ['rollout-cicd-safety', 'code-clarity-modularity'],
-            candidatePrompt: 'Looking back at your biggest resume system, which early shortcut would break first, under multi-region writes?',
+            candidatePrompt: 'Looking back at your Inventory Sync Service on your resume, which early shortcut would break first, under multi-region writes?',
             generalizedPrompt: 'All good — in a messy codebase with few tests, which live shortcut do you fix, before you ship features?',
             candidateConstraints: ['Probe self-awareness and technical judgment over defensiveness.'],
             probes: [
-              { depth: 'Follow-Up 1', question: 'Fair point — how would you ship a breaking schema refactor, without forcing downtime on old API clients?' },
-              { depth: 'Follow-Up 2', question: 'And if the new refactor fails halfway through rollout, how do you roll back without losing writes?' }
+              { depth: 'Follow-Up 1', question: 'Fair point — how would you ship a breaking schema refactor in your Inventory Sync Service, without forcing downtime on old API clients?' },
+              { depth: 'Follow-Up 2', question: 'And if that Inventory Sync Service refactor fails halfway through rollout, how do you roll back that schema change without losing writes?' }
             ],
             rubricAnchors: { strong: ['Candidly critiques own design with concrete failure mode and safe rollback/migration path.'], mixed: ['Gives mild surface tweak without deeper architectural lesson.'], concern: ['Defensive or claims nothing needed improvement.'] }
           },
@@ -6119,14 +6009,14 @@
         { id: 'testing-ci-rollouts', label: 'Testing, CI & K8s Rollouts', selected: false, color: 'teal', reason: 'Optional JD bonus — flaky test isolation, canary deploys & safe rollbacks.' }
       ],
       resumeClaims: [
-        { id: 'claim-ownership', label: 'Solo Architecture Ownership of Core RAG Pipeline', selected: true, reason: 'Resume claims end-to-end ownership — verify what candidate personally coded vs. team.' },
-        { id: 'claim-latency', label: 'Claimed 70% API Latency Reduction', selected: true, reason: 'Bold unverified speedup claim; check baseline isolation & p99 latency impact.' },
-        { id: 'claim-scale', label: '120M-Row Postgres Table Optimization', selected: true, reason: 'High-scale SQL claim; probe exact EXPLAIN ANALYZE findings and write trade-offs.' },
-        { id: 'gap-acl-revocation', label: 'JD Gap: Instant RAG ACL Revocation', selected: true, reason: 'JD requires strict enterprise isolation not detailed on resume.' },
-        { id: 'claim-outage', label: 'Zero-Downtime Migration & Prod Incident Recovery', selected: false, reason: 'Optional claim probe — check root-cause proof and lasting guardrails.' },
-        { id: 'claim-stack', label: 'Why Heavy Microservices Stack Was Chosen', selected: false, reason: 'Optional claim probe — verify real trade-off judgment vs. buzzwords.' },
-        { id: 'gap-testing', label: 'JD Gap: CI Query-Budget & Eval Automation', selected: false, reason: 'JD asks for automated CI eval gates missing from resume.' },
-        { id: 'gap-mcp-auth', label: 'JD Gap: Production MCP Tool Scoping', selected: false, reason: 'JD asks for scoped agent tools; resume only mentions basic function calling.' }
+        { id: 'claim-ownership', label: 'Enterprise Docs RAG Pipeline: Solo Architecture Ownership', selected: true, reason: 'Resume claims end-to-end ownership of this project — verify what candidate personally coded vs. team.' },
+        { id: 'claim-latency', label: 'Order Checkout API: Claimed 70% Latency Reduction', selected: true, reason: 'Bold unverified speedup claim on this project; check baseline isolation & p99 latency impact.' },
+        { id: 'claim-scale', label: 'Billing Ledger Postgres Service: 120M-Row Optimization', selected: true, reason: 'High-scale SQL claim on this project; probe exact EXPLAIN ANALYZE findings and write trade-offs.' },
+        { id: 'gap-acl-revocation', label: 'Enterprise Docs RAG Pipeline: Instant ACL Revocation Gap', selected: true, reason: 'JD requires strict enterprise isolation not detailed in this resume project.' },
+        { id: 'claim-outage', label: 'Multi-Tenant Webhook Worker: Zero-Downtime Outage Recovery', selected: false, reason: 'Optional project claim probe — check root-cause proof and lasting guardrails.' },
+        { id: 'claim-stack', label: 'Billing Ledger Service: Why Microservices Over Monolith', selected: false, reason: 'Optional project claim probe — verify real trade-off judgment vs. buzzwords.' },
+        { id: 'gap-testing', label: 'Inventory Sync Service: CI Query-Budget & Eval Automation Gap', selected: false, reason: 'JD asks for automated CI eval gates missing from this resume project.' },
+        { id: 'gap-mcp-auth', label: 'Enterprise Docs RAG Pipeline: Production MCP Tool Scoping Gap', selected: false, reason: 'JD asks for scoped agent tools; project only mentions basic function calling.' }
       ]
     });
 
@@ -6140,8 +6030,8 @@
         ? `\nJOB DESCRIPTION (JD — MAIN SOURCE FOR DISCOVERY PILLS — EXTRACT WIDE MENU OF OPTIONS):\n${jdClean.slice(0, 10000)}\n`
         : `\nJOB DESCRIPTION (JD): [Not pasted yet — propose a wide menu of 14–18 balanced backend/systems category pills from Discovery Notes & Difficulty.]\n`;
       const resumeBlock = resumeClean
-        ? `\nCANDIDATE PROFILE / RESUME (SECONDARY — USE FOR UNVERIFIED CLAIMS & JD-VS-RESUME GAPS ONLY; DO NOT CROWD OUT JD PILLS — NEVER ECHO PII):\n${resumeClean.slice(0, 6000)}\n`
-        : `\nCANDIDATE PROFILE / RESUME: [Not pasted yet — propose general ownership, production-debugging, and metric-verification claim probes.]\n`;
+        ? `\nCANDIDATE PROFILE / RESUME (SECONDARY — USE FOR PROJECT-ANCHORED UNVERIFIED CLAIMS & JD-VS-RESUME GAPS; DO NOT CROWD OUT JD PILLS — NEVER ECHO PERSONAL PII):\n${resumeClean.slice(0, 8000)}\n`
+        : `\nCANDIDATE PROFILE / RESUME: [Not pasted yet — propose general project-ownership, production-debugging, and metric-verification claim probes.]\n`;
       const notesBlock = notesClean
         ? `\nINTERVIEWER DISCOVERY NOTES (HIGHEST PRIORITY STEERING — USE ALONGSIDE JD TO DECIDE SELECTED VS. UNSELECTED PILLS):\n${notesClean.slice(0, 2500)}\n`
         : `\nINTERVIEWER DISCOVERY NOTES: [None provided yet.]\n`;
@@ -6165,9 +6055,10 @@
         `   - MANDATORY BASIC/CORE JD CATEGORIES (ALWAYS "selected": true AT ${diffObj.label.toUpperCase()} DIFFICULTY): ALWAYS include 2–3 dedicated "selected": true core/basic categories covering: (a) the Main Programming Language(s) in the JD (e.g., Python Core, Java Core, C++ Core, Go Core, TypeScript Core), (b) the Main Framework(s) in the JD (e.g., Django / FastAPI Core, Spring Boot Core, React / Next.js Core, PyTorch Core), and (c) Core Database / SQL if applicable — EVEN when the JD focuses heavily on Agentic AI or high-level architecture, so real coding & framework fundamentals are ALWAYS tested at ${diffObj.label} difficulty!`,
         `   - LATEST AGENTIC AI STACK (IF JD INVOLVES AI / AGENTS / GENAI): Break agentic JD topics into separate crisp pills reflecting the LATEST 2025–2026 production stack (e.g., MCP & Tool Auth, A2A & Multi-Agent Handoffs, Durable Agent State & Checkpointing, LangGraph / ADK / Agent SDKs, Agentic RAG & Hybrid Search, Live RAG ACLs, Trajectory Evals & LLM Judge, Indirect Prompt-Injection Defense, Token Cost & Latency Routing) — mark the top 1–2 JD-core ones "selected": true and expose the rest as "selected": false options! NEVER propose outdated 2023 toy chaining.`,
         `   - Each selected pill in "jdCategories" will become a Live Interview category tab (with >= 5 crisp 1-by-1 questions at ${diffObj.label} difficulty in Stage 2). Assign distinct colors from: ["blue","emerald","amber","violet","teal","rose"].`,
-        `2. CANDIDATE RESUME CLAIMS & JD GAPS ("resumeClaims" — SECONDARY TO JD PILLS):`,
+        `2. CANDIDATE RESUME CLAIMS & JD GAPS ("resumeClaims" — SECONDARY TO JD PILLS, ALWAYS PROJECT-ANCHORED):`,
         `   - Cross-check the Candidate Profile against the JD requirements and Interviewer Discovery Notes.`,
-        `   - Extract 3–5 highest-signal unverified resume claims or critical JD-vs-Resume gaps with "selected": true, plus 4–7 optional secondary claim/gap pills with "selected": false (so the interviewer can also toggle extra probes without overshadowing the JD pill menu).`,
+        `   - MANDATORY PROJECT NAME IN EVERY RESUME CLAIM LABEL: Pair every claim/gap with the EXACT project, product, or system name from the resume (format: "<Resume Project / System Name>: <Specific Claim or Gap>", e.g., "Order Checkout API: Claimed 70% Latency Reduction") so Stage 2 Unverified Claims questions directly reference the candidate's real resume projects. (Include project/system names only — NEVER echo candidate personal names, emails, phone numbers, or street addresses.)`,
+        `   - Extract 3–5 highest-signal project-anchored unverified resume claims or critical JD-vs-Resume gaps with "selected": true, plus 4–7 optional secondary project claim/gap pills with "selected": false (so the interviewer can also toggle extra probes without overshadowing the JD pill menu).`,
         `3. CLEAR 1-LINE REASONING + ZERO PII:`,
         `   - Every pill in BOTH arrays MUST include a crisp 1-line "reason" (<= 22 words) in the simplest everyday English (keeping exact technical terms unchanged) explaining why you marked it selected or unselected.`,
         `   - STRICT ZERO PII: NEVER include candidate names, emails, phone numbers, employer street addresses, or protected-class attributes anywhere in the JSON.`,
@@ -6275,33 +6166,33 @@
         easy: {
           core: 'Easy',
           f1: 'Easy',
-          f2: 'Medium',
-          f1Tip: 'foundational concepts & clear practical check',
-          f2Tip: 'production-grade trade-off or realistic edge case',
+          f2: 'Easy',
+          f1Tip: 'foundational concept or clear practical check at Easy difficulty',
+          f2Tip: 'second practical check or simple edge case — strictly at Easy difficulty (do NOT escalate above Easy)',
           allowLongF2: false
         },
         medium: {
           core: 'Medium',
           f1: 'Medium',
-          f2: 'Hard',
-          f1Tip: 'practical production scenario & solid edge-case handling',
-          f2Tip: 'deep scale, tricky concurrency/locking, or subtle failure mode',
+          f2: 'Medium',
+          f1Tip: 'practical production scenario & solid edge-case handling at Medium difficulty',
+          f2Tip: 'second realistic production trade-off or failure check — strictly at Medium difficulty (do NOT escalate above Medium)',
           allowLongF2: false
         },
         hard: {
           core: 'Hard',
           f1: 'Hard',
-          f2: 'Expert',
-          f1Tip: 'deep scale, concurrency, or subtle production internals',
-          f2Tip: 'bar-raiser architecture, novel failure cascade, or runtime/distributed limit',
+          f2: 'Hard',
+          f1Tip: 'deep scale, concurrency, or subtle production internals at Hard difficulty',
+          f2Tip: 'second Hard-level bottleneck, locking, or recovery angle — strictly at Hard difficulty (do NOT escalate above Hard)',
           allowLongF2: false
         },
         expert: {
           core: 'Expert',
           f1: 'Expert',
-          f2: 'Absolute In-Depth',
-          f1Tip: 'bar-raiser architecture, cross-system trade-offs & deep runtime internals',
-          f2Tip: 'absolute in-depth principal-level internals, exact failure cascades, consistency/memory/kernel proof, and end-to-end recovery — expand the question length naturally whenever needed to explain the scenario clearly',
+          f2: 'Expert',
+          f1Tip: 'bar-raiser architecture, cross-system trade-offs & deep runtime internals at Expert difficulty',
+          f2Tip: 'second Expert-level failure cascade, consistency/memory proof, or end-to-end recovery angle — strictly at Expert difficulty (expand length naturally whenever needed to explain the scenario clearly)',
           allowLongF2: true
         }
       };
@@ -6324,10 +6215,10 @@
         ? `\nJOB DESCRIPTION (JD):\n${jdText.trim().slice(0, 5000)}\n`
         : '';
       const resumeBlock = (includeFullCtx && (sessionState.candidate?.resumeRaw || '').trim())
-        ? `\nCANDIDATE PROFILE / RESUME (USE TO TAILOR PROBES — NEVER ECHO CANDIDATE PII INTO JSON OUTPUT):\n${sessionState.candidate.resumeRaw.trim().slice(0, 5000)}\n`
+        ? `\nCANDIDATE PROFILE / RESUME (USE EXACT PROJECT & SYSTEM NAMES TO ANCHOR UNVERIFIED CLAIMS — NEVER ECHO PERSONAL PII INTO JSON OUTPUT):\n${sessionState.candidate.resumeRaw.trim().slice(0, 8000)}\n`
         : '';
       const sameChatNote = (hasDiscovery && !includeFullCtx)
-        ? `\nCONTEXT MODE: SAME CHAT (COMPACT) — Use the Job Description and Candidate Profile already shared in Step 1 of this conversation, strictly applying the final pill selections and Interviewer Discovery Notes below.\n`
+        ? `\nCONTEXT MODE: SAME CHAT (COMPACT) — Use the Job Description and Candidate Profile already shared in Step 1 of this conversation, strictly applying the final pill selections, exact resume project names from Step 1 (NEVER replace them with vague "your project" phrasing), and Interviewer Discovery Notes below.\n`
         : '';
       const discoverySelectionBlock = hasDiscovery ? [
         '',
@@ -6340,7 +6231,7 @@
           `- EXCLUDED / UNSELECTED JD Topics (DO NOT include as categories or waste questions on these):`,
           `  * ${unselJd.map(p => p.label).join(' · ')}`
         ] : []),
-        `- Selected Candidate Resume Claims & JD Gaps to Verify (MANDATORY — anchor the "Unverified Claims" category and >= 20%–35% resume-referenced questions around these):`,
+        `- Selected Candidate Resume Claims & JD Gaps to Verify (MANDATORY — every question in the "Unverified Claims" category MUST explicitly reference the specific resume project/system by name):`,
         ...(selClaims.length
           ? selClaims.map(p => `  * ${p.label}${p.reason ? ` — ${p.reason}` : ''}`)
           : [`  * (Probe core ownership, claimed metrics, and production failures from resume)`]),
@@ -6358,10 +6249,10 @@
         '',
         `INTERVIEW PROFILE:`,
         ...(hasDiscovery && discoveryState.inferredTitle ? [`- Target Title: ${discoveryState.inferredTitle}`] : []),
-        `- Selected Difficulty (Core Question Bar — EXACT MATCH): ${ladder.core} (${diffObj.tip})`,
-        `- Stepped Follow-Up Difficulty Ladder (MANDATORY): Follow-Up 1 = ${ladder.f1} (${ladder.f1Tip}) · Follow-Up 2 = ${ladder.f2} (${ladder.f2Tip})`,
+        `- Selected Difficulty (EXACT MATCH FOR CORE, FOLLOW-UP 1 & FOLLOW-UP 2 — NEVER EXCEED): ${ladder.core} (${diffObj.tip})`,
+        `- Follow-Up Difficulty Rule (MANDATORY SAME HARDNESS): Follow-Up 1 = ${ladder.f1} (${ladder.f1Tip}) · Follow-Up 2 = ${ladder.f2} (${ladder.f2Tip}) — keep BOTH follow-ups strictly at ${ladder.core} difficulty!`,
         `- Total Interview Time Budget: ${planState.durationMins} minutes (this is the live interview slot; your generated JSON is a pick-from live question bank so the panelist can navigate categories dynamically)`,
-        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 STEPPED FOLLOW-UPS ("probes" length = 2: Follow-Up 1 at ${ladder.f1}, Follow-Up 2 at ${ladder.f2}). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
+        `- Question Bank Size (MANDATORY MINIMUM): Generate AT LEAST 5 DISTINCT QUESTIONS PER SELECTED CATEGORY, EACH WITH STRICTLY 2 FOLLOW-UPS ("probes" length = 2: BOTH Follow-Up 1 and Follow-Up 2 strictly at ${ladder.core} difficulty). Give each question a realistic 6–10 min pacing estimate — NEVER shrink below 5 questions per category to squeeze the sum under ${planState.durationMins}m!`,
         `- Rubric Scale: ${RUBRIC_SCALES[planState.rubricScale].label}`,
         sameChatNote,
         discoverySelectionBlock,
@@ -6370,7 +6261,7 @@
         resumeBlock,
         `STRICT RULES FOR LIVE INTERVIEW PANEL (SCHEMA v2.1):`,
         `1. UNVERIFIED RESUME CLAIMS + MANDATORY MAIN LANGUAGE, MAIN FRAMEWORK & LATEST AGENTIC CATEGORIES (>= 5 Qs EACH):`,
-        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 short, sharp spoken questions challenging the selected Resume Claims & JD Gaps (benchmark isolation, solo vs team ownership, failure cascades, stack trade-offs, and outage proof) matched strictly to ${diffObj.label} difficulty.`,
+        `   - ALWAYS create a dedicated first category {"id":"unverified-claims","label":"Unverified Claims","color":"rose"} with AT LEAST 5 sharp spoken questions challenging the selected Resume Claims & JD Gaps (benchmark isolation, solo vs team ownership, failure cascades, stack trade-offs, and outage proof) matched strictly to ${diffObj.label} difficulty. MANDATORY RESUME PROJECT REFERENCE: EVERY question in "unverified-claims" (BOTH the main "candidatePrompt" AND Follow-Up 1 & Follow-Up 2) MUST explicitly name and reference a SPECIFIC project, product, or system from the candidate's resume (e.g., "In your <Resume Project Name> project on your resume, when you claimed <metric or architecture>, ...?" — NEVER vague generic wording like "your main project" or "your resume stack" when a resume is provided!). Repeat that exact project/service name as the subject in Follow-Up 1 and Follow-Up 2 too, and set "resumeClaimTag": "<Project Name> · <Claim Focus>" (project/system names only — NEVER echo personal candidate PII like name, email, phone, or street address!).`,
         `   - Create one category per Selected JD Skill & Topic pill above (using the exact "id", "label", and "color"), each with AT LEAST 5 progressive questions matched STRICTLY to ${diffObj.label} difficulty (${diffObj.tip} — NEVER push harder than ${diffObj.label}!). ALWAYS include dedicated basic/core categories for the Main Programming Language(s) (e.g., Python, Java, C++, Go, TypeScript) and Main Framework(s) (e.g., Django/FastAPI, Spring Boot, React/Next.js) — calibrated strictly to ${diffObj.label} difficulty (NOT harder than selected, NOT below selected).`,
         `   - LATEST AGENTIC / GENAI DEPTH (IF APPLICABLE): Whenever any selected category covers Agentic AI, LLMs, or RAG, write questions grounded in the LATEST 2025–2026 production agentic stack — MCP (Model Context Protocol) tool contracts & auth scoping, A2A multi-agent handoffs, durable state/checkpointing & idempotent write tools, runaway-loop & token-budget caps, modern agent runtimes (LangGraph / ADK / Agent SDKs), hybrid agentic RAG with live ACLs, trajectory/faithfulness evals, and indirect prompt-injection defense — NOT outdated 2023 prompt-chaining trivia.`,
         `   - Across the ENTIRE question bank, AT LEAST 20%–35% of all questions MUST directly reference specific projects, metrics, or technologies from the Candidate Profile (tag them with "resumeClaimTag": "Unverified Resume Claim" or "Resume Ref · <Tech>").`,
@@ -6397,12 +6288,12 @@
         `   - Write EVERY "candidatePrompt", "generalizedPrompt", and "probes[].question" as a DIRECT, INTERROGATIVE spoken question ending with "?" — NEVER an imperative statement ending in ".".`,
         `   - NATURAL CONTINUATION & VARIED TRANSITIONS (DO NOT START EVERY QUESTION WITH "Okay,"): Mix natural conversational transitions across questions — e.g., "Let’s start with...", "Moving into SQL, ...", "Now suppose...", "Imagine...", "Next up, ...", "Turning to...", "Switching over to...", "Sticking with...", and use "Okay," sparingly (at most 1–2 times total, NEVER on consecutive questions!).`,
         `   - EVERY question and follow-up must be 100% SELF-CONTAINED. STRICTLY FORBIDDEN: vague back-references like "what if an earlier step succeeded?", "what happens if we change that?", "how do you fix it?", or "in that case"!`,
-        `3. CORE DIFFICULTY CALIBRATION (${ladder.core.toUpperCase()}) + STEPPED FOLLOW-UPS & ZERO PII:`,
-        `   - Match ALL core questions strictly to ${ladder.core} (${diffObj.tip}) — do NOT artificially jump core questions above ${ladder.core}. Reserve the +1 step-up strictly for Follow-Up 2 (${ladder.f2}) as specified in Rule 4 below.`,
+        `3. UNIFORM DIFFICULTY CALIBRATION (${ladder.core.toUpperCase()} ACROSS MAIN + FOLLOW-UPS) & ZERO PII:`,
+        `   - Match ALL core questions, Follow-Up 1, AND Follow-Up 2 strictly to ${ladder.core} (${diffObj.tip}) — NEVER push main questions or either follow-up harder than ${ladder.core}.`,
         `   - Include 3–6 anonymized verification checks in "suggestedClaimsToProbe": [...]. NEVER output real candidate names, emails, phone numbers, or protected-class questions anywhere in the JSON.`,
         isDeep
-          ? `4. STRICTLY TWO STEPPED FOLLOW-UPS ON EVERY QUESTION (F1 = ${ladder.f1.toUpperCase()}, F2 = ${ladder.f2.toUpperCase()}, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 sense-making, self-contained interrogative follow-ups (ONE clear ask each, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1 · ${ladder.f1}", "question": "...?"}, {"depth": "Follow-Up 2 · ${ladder.f2}", "question": "...?"}]:\n   - Follow-Up 1 (${ladder.f1}): ${ladder.f1Tip}.\n   - Follow-Up 2 (${ladder.f2}): ${ladder.f2Tip}.${ladder.allowLongF2 ? '\n   - LENGTH NOTE FOR ABSOLUTE IN-DEPTH: Because Expert is selected, Follow-Up 2 MAY BE LONGER (multiple clean comma-separated clauses if needed) so you fully explain the deep production failure, internals, or constraint without any ambiguity.' : '\n   - LENGTH NOTE: Keep both follow-ups natural and clear — do NOT cut words awkwardly short if extra context is needed to make sense.'}\n   - Use natural sense-making breakup (~5–8 word chunks, never tiny choppy pieces), repeat the real subject as a subject again (NO object pronouns like "it"/"them" or indirect "one ...") along with all required helping verbs & main verbs, use simple everyday English + exact technical terms, varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Wait, when...", "Right, so ...") — NEVER repeating "Okay," — with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
-          : `4. STRICTLY TWO STEPPED FOLLOW-UPS ON EVERY QUESTION (F1 = ${ladder.f1.toUpperCase()}, F2 = ${ladder.f2.toUpperCase()}, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 sense-making follow-ups (ONE clear ask each, BOTH ending with "?") in "probes": [{"depth": "Follow-Up 1 · ${ladder.f1}", "question": "...?"}, {"depth": "Follow-Up 2 · ${ladder.f2}", "question": "...?"}] — Follow-Up 1 at ${ladder.f1} (${ladder.f1Tip}) and Follow-Up 2 at ${ladder.f2} (${ladder.f2Tip}).${ladder.allowLongF2 ? ' Follow-Up 2 may be longer whenever needed to explain the deep scenario clearly.' : ' Do not force artificially short wording if extra context is needed for clarity.'} Use natural sense-making breakup (~5–8 word chunks), repeat the real subject as a subject with all required helping verbs & main verbs, simple everyday English + exact technical terms, varied bridges, and ZERO answers or hints.`,
+          ? `4. STRICTLY TWO SAME-DIFFICULTY FOLLOW-UPS ON EVERY QUESTION (F1 = ${ladder.f1.toUpperCase()}, F2 = ${ladder.f2.toUpperCase()}, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 sense-making, self-contained interrogative follow-ups (ONE clear ask each, BOTH ending with "?", BOTH strictly at ${ladder.core} difficulty — do NOT make Follow-Up 2 harder than ${ladder.core}!) in "probes": [{"depth": "Follow-Up 1 · ${ladder.f1}", "question": "...?"}, {"depth": "Follow-Up 2 · ${ladder.f2}", "question": "...?"}]:\n   - Follow-Up 1 (${ladder.f1}): ${ladder.f1Tip}.\n   - Follow-Up 2 (${ladder.f2}): ${ladder.f2Tip}.${ladder.allowLongF2 ? '\n   - LENGTH NOTE FOR EXPERT: Because Expert is selected, Follow-Up 2 MAY BE LONGER (multiple clean comma-separated clauses if needed) so you fully explain the Expert production failure, internals, or constraint without any ambiguity.' : '\n   - LENGTH NOTE: Keep both follow-ups natural and clear — do NOT cut words awkwardly short if extra context is needed to make sense.'}\n   - Use natural sense-making breakup (~5–8 word chunks, never tiny choppy pieces), repeat the real subject as a subject again (NO object pronouns like "it"/"them" or indirect "one ...") along with all required helping verbs & main verbs, use simple everyday English + exact technical terms, varied bridges ("Got it — ...", "Makes sense — ...", "And if...", "Wait, when...", "Right, so ...") — NEVER repeating "Okay," — with ZERO answers, ZERO solutions, ZERO hints! Include concise rubricAnchors (strong, mixed, concern) for offline scoring.`
+          : `4. STRICTLY TWO SAME-DIFFICULTY FOLLOW-UPS ON EVERY QUESTION (F1 = ${ladder.f1.toUpperCase()}, F2 = ${ladder.f2.toUpperCase()}, NO ANSWERS): For EVERY core question, ALWAYS include EXACTLY 2 sense-making follow-ups (ONE clear ask each, BOTH ending with "?", BOTH strictly at ${ladder.core} difficulty — do NOT escalate Follow-Up 2 harder than ${ladder.core}!) in "probes": [{"depth": "Follow-Up 1 · ${ladder.f1}", "question": "...?"}, {"depth": "Follow-Up 2 · ${ladder.f2}", "question": "...?"}] — Follow-Up 1 at ${ladder.f1} (${ladder.f1Tip}) and Follow-Up 2 at ${ladder.f2} (${ladder.f2Tip}).${ladder.allowLongF2 ? ' Follow-Up 2 may be longer whenever needed to explain the Expert scenario clearly.' : ' Do not force artificially short wording if extra context is needed for clarity.'} Use natural sense-making breakup (~5–8 word chunks), repeat the real subject as a subject with all required helping verbs & main verbs, simple everyday English + exact technical terms, varied bridges, and ZERO answers or hints.`,
         `5. Output ONLY one valid \`\`\`json\`\`\` block matching schemaVersion "2.1" with keys: schemaVersion, title, subtitle, interviewProfile (include role, seniorityLevel, difficultyLevel, interviewFormat, durationMins, rubricScale, techStack, selectedCompetencies, levelExpectationSummary), categories [{id, label, color}], suggestedClaimsToProbe [], openingWarmup {minutes, script, icebreakerPrompt, interviewerCue}, questions [{id, stageType:"core", categoryId, categoryLabel, resumeClaimTag?, title, minutes, competencies[], candidatePrompt, generalizedPrompt?, candidateConstraints[], probes:[{depth, question}], rubricAnchors:{strong[], mixed[], concern[]}}], candidateQa {minutes, guidance, sampleTopics[]}, wrapUp {minutes, closingScript, calibrationChecklist[]}.`
       ].filter(Boolean).join('\n');
     }
@@ -7177,8 +7068,8 @@
       const containerW = (deckNavEl && deckNavEl.clientWidth > 0)
         ? deckNavEl.clientWidth - 40
         : Math.max(320, (window.innerWidth || 1280) - 40);
-      const estAvail = Math.max(120, containerW - 200);
-      return Math.max(3, Math.floor(estAvail / 28));
+      const estAvail = Math.max(120, containerW - 220);
+      return Math.max(3, Math.floor(estAvail / 48));
     }
 
     function fitDeckJumpChips() {
@@ -7251,19 +7142,11 @@
           replacedDom = true;
         }
 
-        // Step 1: keep 100% of Q1..QN visible by stepping through progressive density + nav-button compaction tiers
+        // Step 1: try comfortable normal size, then one gentle compact step (never tiny sub-0.70rem chips)
         const ladder = [
           { tier: '', navCompact: '' },
           { tier: 'compact', navCompact: '' },
           { tier: 'compact', navCompact: '1' },
-          { tier: 'dense', navCompact: '' },
-          { tier: 'dense', navCompact: '1' },
-          { tier: 'dense', navCompact: '2' },
-          { tier: 'tight', navCompact: '1' },
-          { tier: 'tight', navCompact: '2' },
-          { tier: 'snug', navCompact: '2' },
-          { tier: 'snug', navCompact: '3' },
-          { tier: 'micro', navCompact: '3' },
         ];
         let lastNavCompact = null;
         let availW = 0;
@@ -7290,7 +7173,7 @@
           }
         }
 
-        // Step 2: ultra-narrow viewports — stay in the densest tier (no abrupt cliff revert) and binary-search max chips
+        // Step 2: keep chips at comfortable compact size and fit the maximum count on one line (pinning the focused category + Q1 + QN)
         if (availW <= 40) {
           setDensity(prevDensity);
           setNavCompact(prevNavCompact);
@@ -7301,8 +7184,8 @@
           }
           return;
         }
-        setDensity('micro');
-        setNavCompact('3');
+        setDensity('compact');
+        setNavCompact('1');
         availW = measureAvailW();
         let lo = 1;
         let hi = totalN - 1;

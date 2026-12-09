@@ -1332,7 +1332,7 @@
       z-index: 120;
     }
 
-    /* Sticky Top Header + Zero-Shift Navbar Pill Inspector */
+    /* Sticky Top Header */
     .site-header {
       position: sticky;
       top: 3px;
@@ -1343,22 +1343,7 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .site-header.is-pill-inspecting {
-      border-bottom-color: color-mix(in srgb, var(--g-blue) 55%, var(--border-subtle));
-      box-shadow: var(--shadow-md);
-    }
-
-    .site-header .header-inner {
-      transition: opacity 0.12s ease;
-    }
-
-    .site-header.is-pill-inspecting .header-inner {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: none;
-    }
-
+    /* Zero-Layout-Shift Pill Explanation Overlay (lives inside #cw-page-head) */
     .navbar-pill-inspector {
       position: absolute;
       inset: 0;
@@ -1367,7 +1352,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 6px 20px;
+      padding: 8px 16px;
+      border-radius: inherit;
       background: var(--bg-surface);
       opacity: 0;
       transform: translateY(-3px);
@@ -1376,7 +1362,7 @@
       overflow: hidden;
     }
 
-    .site-header.is-pill-inspecting .navbar-pill-inspector {
+    #cw-page-head.is-pill-inspecting .navbar-pill-inspector {
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
@@ -1387,7 +1373,7 @@
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
-      max-width: 32%;
+      max-width: 34%;
       min-width: 0;
     }
 
@@ -1412,7 +1398,7 @@
     }
 
     .npi-title {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--ink-primary);
       white-space: nowrap;
@@ -1437,21 +1423,22 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     .npi-desc {
-      font-size: 0.8rem;
-      line-height: 1.3;
+      font-size: 0.82rem;
+      line-height: 1.32;
       color: var(--ink-primary);
-      white-space: nowrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .npi-meta-hint {
-      font-size: 0.72rem;
-      line-height: 1.3;
+      font-size: 0.73rem;
+      line-height: 1.28;
       color: var(--g-blue-text);
       white-space: nowrap;
       overflow: hidden;
@@ -1486,7 +1473,7 @@
     }
 
     .npi-close-btn {
-      display: none;
+      display: inline-flex;
       width: 26px;
       height: 26px;
       border-radius: 50%;
@@ -1496,16 +1483,17 @@
       cursor: pointer;
       align-items: center;
       justify-content: center;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
-    .site-header.is-pill-touch .npi-close-btn {
+    .npi-close-btn:hover {
+      background: var(--bg-tonal);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    #cw-page-head.is-pill-touch .npi-close-btn {
       display: inline-flex;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      .npi-close-btn {
-        display: inline-flex;
-      }
     }
 
     @media (max-width: 860px) {
@@ -1515,7 +1503,8 @@
         height: auto;
         padding: 10px 14px;
         flex-wrap: wrap;
-        border-bottom: 1px solid var(--g-blue);
+        border: 1px solid color-mix(in srgb, var(--g-blue) 48%, var(--border-subtle));
+        border-radius: var(--radius-lg);
         box-shadow: var(--shadow-md);
       }
       .npi-left {
@@ -1524,9 +1513,8 @@
       .npi-desc,
       .npi-meta-hint {
         white-space: normal;
-      }
-      .npi-close-btn {
-        display: inline-flex;
+        display: block;
+        -webkit-line-clamp: unset;
       }
     }
 
@@ -6522,14 +6510,51 @@
       gap: 20px;
     }
 
-    /* Clean, borderless page header */
+    /* Clean sticky Host & Designer header bar + zero-shift pill inspector host */
     .cw-page-head {
+      position: sticky;
+      top: var(--sticky-top, 61px);
+      z-index: 45;
+      background: var(--bg-page);
+      margin: -10px -8px -4px;
+      padding: 10px 10px 10px;
+      border-radius: var(--radius-lg);
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cw-page-head.is-pill-inspecting {
+      background: var(--bg-surface);
+      border-color: color-mix(in srgb, var(--g-blue) 48%, var(--border-subtle));
+      box-shadow: var(--shadow-md);
+    }
+
+    .cw-page-head-inner {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px 20px;
       flex-wrap: wrap;
-      padding: 4px 2px 2px;
+      transition: opacity 0.12s ease;
+    }
+
+    .cw-page-head.is-pill-inspecting .cw-page-head-inner {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: none;
+    }
+
+    @media (max-width: 720px) {
+      .cw-page-head {
+        position: relative;
+        top: auto;
+      }
+      .cw-page-head.is-pill-inspecting {
+        position: sticky;
+        top: var(--sticky-top, 61px);
+        z-index: 45;
+      }
     }
 
     .cw-page-head h1 {
@@ -6635,7 +6660,7 @@
       flex-direction: column;
       gap: 16px;
       min-width: 0;
-      scroll-margin-top: 84px;
+      scroll-margin-top: var(--sticky-total, 152px);
     }
 
     .wd-step-card.is-loaded {
@@ -8425,7 +8450,7 @@
       </div>
 
       <nav class="nav-mode-switch" aria-label="Main views">
-        <button class="nav-mode-btn is-active" id="btn-nav-steps" type="button" data-btn-name="Nav · Workshop">
+        <button class="nav-mode-btn" id="btn-nav-steps" type="button" data-btn-name="Nav · Workshop">
           <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4M9 17h6"/></svg>
           <span>Workshop</span>
         </button>
@@ -8434,11 +8459,11 @@
           <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>
           <span>Cheat Book</span>
         </button>
-        <button class="nav-mode-btn" id="btn-nav-host" type="button" aria-expanded="false" aria-controls="host-switch-pop"
-                data-btn-name="Nav · Host & Designer"
-                data-tip="Customize workshop context, skills, AI prompts, and share links.">
+        <button class="nav-mode-btn is-active" id="btn-nav-host" type="button" aria-expanded="false" aria-controls="host-switch-pop"
+                data-btn-name="Nav · Planner"
+                data-tip="Customize workshop context, skills, Gemini & AGY prompts, and share links.">
           <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2.2" fill="currentColor"/></svg>
-          <span>Host</span>
+          <span>Planner</span>
         </button>
       </nav>
 
@@ -8564,38 +8589,35 @@
       </div>
     </div>
 
-    <!-- Sibling Passcode / Host Switch Popover (never hidden under #btn-nav-host) -->
-    <div class="dropdown-pop host-switch-pop" id="host-switch-pop" role="dialog" aria-label="Host Access">
+    <!-- Sibling Passcode / Planner Switch Popover (never hidden under #btn-nav-host) -->
+    <div class="dropdown-pop host-switch-pop" id="host-switch-pop" role="dialog" aria-label="Planner Access">
       <div id="host-pop-open-panel">
-        <p class="host-pop-text" id="host-pop-summary">Open <strong>Host &amp; Designer</strong> <span class="mono" id="host-pop-shortcut" style="font-size:0.74rem">(Ctrl+Shift+H)</span></p>
+        <p class="host-pop-text" id="host-pop-summary">Open <strong>Planner</strong> <span class="mono" id="host-pop-shortcut" style="font-size:0.74rem">(Ctrl+Shift+H)</span></p>
         <div style="display:flex;flex-direction:column;gap:6px">
           <button class="btn btn-primary btn-sm" id="btn-confirm-host-view" type="button" style="width:100%;justify-content:center"
-                  data-btn-name="Host Popover · Open Host & Designer">
-            <span>Open Host &amp; Designer</span>
+                  data-btn-name="Planner Popover · Open Planner">
+            <span>Open Planner</span>
           </button>
           <button class="btn btn-sm hidden" id="btn-host-pop-go-workshop" type="button" style="width:100%;justify-content:center"
-                  data-btn-name="Host Popover · Go to Workshop">
+                  data-btn-name="Planner Popover · Go to Workshop">
             <span>Go to Workshop →</span>
           </button>
           <button class="btn btn-sm hidden" id="btn-host-pop-exit" type="button" style="width:100%;justify-content:center"
-                  data-btn-name="Host Popover · Exit Host Mode">
-            <span>Exit Host Mode</span>
+                  data-btn-name="Planner Popover · Exit Planner Mode">
+            <span>Exit Planner Mode</span>
           </button>
         </div>
       </div>
       <form id="host-pop-pass-panel" class="hidden" onsubmit="return false" autocomplete="off">
-        <p class="host-pop-text">Enter Host Passcode:</p>
+        <p class="host-pop-text">Enter Planner Passcode:</p>
         <input id="input-host-passcode" type="password" class="host-pop-input" placeholder="Passcode" autocomplete="off">
         <div id="host-pop-error" class="host-pop-error hidden">Incorrect passcode.</div>
         <button class="btn btn-primary btn-sm" id="btn-unlock-host-view" type="submit" style="width:100%;justify-content:center;margin-top:8px"
-                data-btn-name="Host Popover · Unlock">
+                data-btn-name="Planner Popover · Unlock">
           <span>Unlock</span>
         </button>
       </form>
     </div>
-
-    <!-- Zero-Layout-Shift Navbar Pill Explanation Overlay -->
-    <div class="navbar-pill-inspector" id="navbar-pill-inspector" role="region" aria-live="polite" aria-label="Pill explanation" aria-hidden="true"></div>
   </header>
 
   <!-- Slim Sticky Progress Strip (Steps Page) -->
@@ -8631,23 +8653,27 @@
     <section id="track-content" aria-live="polite"></section>
   </main>
 
-  <!-- Page 2: Merged Host & Designer (1. Context & Skills -> 2. Curate with AI -> 3. Run Workshop) -->
-  <section class="custom-page" id="page-custom" data-view="host" aria-label="Host and Workshop Designer">
-    <div class="cw-page-head">
-      <div>
-        <h1>Host &amp; Designer</h1>
-        <p>Configure your workshop, curate prompts with AI, launch live, or export a shareable PDF.</p>
+  <!-- Page 2: Workshop Planner (1. Context & Skills -> 2. Curate with AI -> 3. Run Workshop) -->
+  <section class="custom-page" id="page-custom" data-view="planner" aria-label="Workshop Planner">
+    <div class="cw-page-head" id="cw-page-head">
+      <div class="cw-page-head-inner">
+        <div>
+          <h1>Planner</h1>
+          <p>Configure your workshop, curate prompts with Gemini &amp; AGY, launch live, or export a shareable PDF.</p>
+        </div>
+        <div class="wd-head-right">
+          <nav class="wd-flow-ribbon" id="wd-flow-ribbon" aria-label="Workshop curation workflow steps"></nav>
+          <button class="btn btn-tonal btn-sm" id="btn-host-export-pdf" type="button" data-btn-name="Planner · Export PDF">
+            <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">picture_as_pdf</span>
+            <span>Export PDF</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-go-to-workshop-top" type="button" data-btn-name="Planner · Go to Workshop">
+            <span>Go to Workshop →</span>
+          </button>
+        </div>
       </div>
-      <div class="wd-head-right">
-        <nav class="wd-flow-ribbon" id="wd-flow-ribbon" aria-label="Workshop curation workflow steps"></nav>
-        <button class="btn btn-tonal btn-sm" id="btn-host-export-pdf" type="button" data-btn-name="Host · Export PDF">
-          <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">picture_as_pdf</span>
-          <span>Export PDF</span>
-        </button>
-        <button class="btn btn-primary btn-sm" id="btn-go-to-workshop-top" type="button" data-btn-name="Host · Go to Workshop">
-          <span>Go to Workshop →</span>
-        </button>
-      </div>
+      <!-- Zero-Layout-Shift Pill Explanation Overlay (replaces Planner header bar on pill hover/focus) -->
+      <div class="navbar-pill-inspector" id="navbar-pill-inspector" role="region" aria-live="polite" aria-label="Pill explanation" aria-hidden="true"></div>
     </div>
 
     <!-- Studio View 1: Calm 3-Step Flow -->
@@ -8786,7 +8812,7 @@
 
             <div class="wd-intake-grid-3">
               <div class="cw-field">
-                <label for="f-hostpass">Host Passcode</label>
+                <label for="f-hostpass">Planner Passcode</label>
                 <input id="f-hostpass" type="text" placeholder="Blank = 1-click access" autocomplete="off">
               </div>
               <div class="cw-field" style="grid-column: span 2">
@@ -8823,8 +8849,8 @@
                 </label>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="cw-util-btn" id="btn-reset-studio" type="button" data-btn-name="Host · Reset Defaults">Reset Defaults</button>
-                <button class="cw-util-btn" id="btn-exit-host-mode" type="button" data-btn-name="Host · Exit Host Mode">Exit Host Mode</button>
+                <button class="cw-util-btn" id="btn-reset-studio" type="button" data-btn-name="Planner · Reset Defaults">Reset Defaults</button>
+                <button class="cw-util-btn" id="btn-exit-host-mode" type="button" data-btn-name="Planner · Exit Planner Mode">Exit Planner Mode</button>
               </div>
             </div>
           </div>
@@ -8846,8 +8872,8 @@
                 <input id="cw-skill-filter" class="cw-filter-input" type="search" autocomplete="off"
                        placeholder="Filter skills or /commands..." aria-label="Filter skill catalog">
               </div>
-              <button class="cw-util-btn" id="btn-wd-match-pains" type="button" data-btn-name="Host · Auto-Match Skills">Auto-match</button>
-              <button class="cw-util-btn" id="btn-cw-clear-all" type="button" data-btn-name="Host · Clear Skills">Clear</button>
+              <button class="cw-util-btn" id="btn-wd-match-pains" type="button" data-btn-name="Planner · Auto-Match Skills">Auto-match</button>
+              <button class="cw-util-btn" id="btn-cw-clear-all" type="button" data-btn-name="Planner · Clear Skills">Clear</button>
             </div>
           </div>
 
@@ -8960,7 +8986,7 @@
       <span id="footer-host"></span>
       <a href="../index.html" style="font-size:0.74rem;opacity:0.8">← All Builders</a>
       <a href="../live-interview/live-interview.html" style="font-size:0.74rem;opacity:0.75">Live Interview</a>
-      <a href="?view=host" id="footer-unlock-link">Host &amp; Designer</a>
+      <a href="?view=planner" id="footer-unlock-link">Planner</a>
     </div>
   </footer>
 
@@ -9542,7 +9568,7 @@
       },
       custom: {
         id: 'custom',
-        label: 'Custom Industry (Use Overrides in Host Studio)',
+        label: 'Custom Industry (Use Overrides in Planner)',
         short: 'Custom Industry',
         keywords: 'custom other niche bespoke',
         appName: 'Executive Operations Command Dashboard',
@@ -9557,7 +9583,7 @@
         stages: ['Discovery', 'Design', 'Pilot', 'Rollout', 'Live'],
         statuses: ['On Track', 'Watch', 'At Risk'],
         auditFocus: 'XSS prevention, prototype-safe lookups, strict CSP headers, WCAG 2.1 AA contrast, and hardened static serving',
-        analogy: 'Tailor the app name, entity, and key filter in Host Studio to match your exact customer domain.',
+        analogy: 'Tailor the app name, entity, and key filter in Planner to match your exact customer domain.',
         sampleFirms: ['Alpha Corp', 'Meridian Systems', 'Vertex Labs', 'Horizon Group', 'Summit Global', 'Beacon Tech', 'Solstice Partners', 'Crestline Co', 'Atlas Ventures', 'Pinnacle Ops']
       }
     };
@@ -10845,9 +10871,9 @@
     // 2. STATE MANAGEMENT (Opaque URL State + Host Flag + Baked JSON + localStorage)
     // -------------------------------------------------------------------------
     // Explicit View Flag:
-    //   0 = Participant View (DEFAULT — clean Hands-On Masterclass)
-    //   1 = Host Studio View (enable via ?admin=1, opaque &m=, Ctrl+Shift+H, or header toggle)
-    const DEFAULT_ADMIN_VIEW = 0;
+    //   0 = Participant View (shared attendee links or ?admin=0)
+    //   1 = Planner View (DEFAULT on direct first-time visits unless passcode/attendee-locked)
+    const DEFAULT_ADMIN_VIEW = 1;
 
     function detectDefaultOs() {
       try {
@@ -11102,6 +11128,7 @@
     const STORAGE_KEY_CURATED_JSON = 'agy_designer_curated_workshop_v1';
     const STORAGE_KEY_AUTH_SESSION = 'agy_workshop_auth_session_v1';
     const STORAGE_KEY_HOSTED_BASE_URL = 'agy_workshop_hosted_base_url_v1';
+    const STORAGE_KEY_ACTIVE_VIEW = 'agy_workshop_v2_active_view';
 
     // Resilient Storage Wrappers (never throw SecurityError/QuotaExceededError in strict private/webview contexts)
     const _memLocalFallback = new Map();
@@ -11541,7 +11568,7 @@
 
       let adminVal = typeof baked.admin === 'number'
         ? (baked.admin === 1 ? 1 : 0)
-        : DEFAULT_ADMIN_VIEW;
+        : (hasConfiguredPasscode ? 0 : DEFAULT_ADMIN_VIEW);
       if (explicitAttendeeLocked) adminVal = 0;
 
       let bootNeedsPasscodePrompt = false;
@@ -11793,10 +11820,25 @@
       return gate;
     }
 
+    function loadSavedActiveView() {
+      const v = (safeStorageGet(STORAGE_KEY_ACTIVE_VIEW, '') || '').toLowerCase();
+      if (v === 'planner' || v === 'host' || v === 'designer' || v === 'custom') return 'planner';
+      if (v === 'steps' || v === 'workshop') return 'steps';
+      if (v === 'cheatbook') return 'cheatbook';
+      return '';
+    }
+
+    function persistActiveView(view) {
+      if (state.attendeeLocked && view === 'planner') return;
+      const norm = (view === 'planner' || view === 'cheatbook') ? view : 'steps';
+      safeStorageSet(STORAGE_KEY_ACTIVE_VIEW, norm);
+    }
+
     evaluateAccessGate();
     const _bootView = (_bootParams.get('view') || '').toLowerCase();
+    const _savedActiveView = (!_bootHasSharedToken || state.admin === 1) ? loadSavedActiveView() : '';
     const _explicitCheatBook = state.showCheatBook !== false && _bootView === 'cheatbook';
-    const _explicitHostDesigner = ['host', 'designer', 'custom'].includes(_bootView);
+    const _explicitHostDesigner = ['planner', 'host', 'designer', 'custom'].includes(_bootView);
     const _explicitWorkshop = _bootView === 'steps' || _bootView === 'workshop';
     const _hasBootPasscode = hasConfiguredHostPasscode(state);
     let _promptPasscodeOnBoot = Boolean(state._bootNeedsPasscodePrompt);
@@ -11810,8 +11852,27 @@
         _promptPasscodeOnBoot = true;
       }
     }
-    let cheatBookOpen = _explicitCheatBook;
-    let hostDesignerOpen = !state.attendeeLocked && state.admin === 1 && !cheatBookOpen && !_explicitWorkshop;
+    const _canOpenPlanner = !state.attendeeLocked && state.admin === 1;
+    let cheatBookOpen = false;
+    let hostDesignerOpen = false;
+    if (_explicitCheatBook) {
+      cheatBookOpen = true;
+    } else if (_explicitWorkshop) {
+      hostDesignerOpen = false;
+      cheatBookOpen = false;
+    } else if (_explicitHostDesigner) {
+      hostDesignerOpen = _canOpenPlanner;
+    } else if (_savedActiveView === 'cheatbook' && state.showCheatBook !== false) {
+      cheatBookOpen = true;
+    } else if (_savedActiveView === 'steps') {
+      hostDesignerOpen = false;
+      cheatBookOpen = false;
+    } else if (_savedActiveView === 'planner') {
+      hostDesignerOpen = _canOpenPlanner;
+    } else {
+      // First-time landing (no URL view & no saved tab): open Planner by default when permitted
+      hostDesignerOpen = _canOpenPlanner;
+    }
     let cwSkillFilter = '';
     const wdUi = {
       activeTab: 'builder',     // 'builder' | 'proposal'
@@ -11957,7 +12018,7 @@
           qs += `&q=${encodeURIComponent(cbState.query.trim())}`;
         }
       } else if (isAdmin && hostDesignerOpen) {
-        qs += '&view=host';
+        qs += '&view=planner';
       } else if (isAdmin && !hostDesignerOpen) {
         qs += '&view=steps';
       }
@@ -15273,11 +15334,15 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
     function syncStickyOffset() {
       const hdr = document.getElementById('site-header');
       const prog = document.getElementById('sticky-progress-bar');
+      const cwHead = document.getElementById('cw-page-head');
       if (!hdr) return;
       const h = hdr.offsetHeight || 58;
       const p = (prog && getComputedStyle(prog).display !== 'none') ? (prog.offsetHeight || 46) : 0;
+      const cwh = (hostDesignerOpen && cwHead && getComputedStyle(cwHead).display !== 'none' && getComputedStyle(cwHead).position === 'sticky')
+        ? (cwHead.offsetHeight || 72)
+        : 0;
       document.documentElement.style.setProperty('--sticky-top', `${h + 3}px`);
-      document.documentElement.style.setProperty('--sticky-total', `${h + p + 16}px`);
+      document.documentElement.style.setProperty('--sticky-total', `${h + p + cwh + 16}px`);
     }
 
     function checkIconsLoadedOffline() {
@@ -15608,8 +15673,8 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
         navHostBtn.classList.toggle('is-active', showHostDesignerPage);
         navHostBtn.classList.toggle('is-host-active', isAdmin);
         navHostBtn.setAttribute('data-tip', showHostDesignerPage
-          ? `Host & Designer active (${hostShortcut}). Click for quick options.`
-          : `Open Host & Designer (${hostShortcut}).`);
+          ? `Planner active (${hostShortcut}). Click for quick options.`
+          : `Open Planner (${hostShortcut}).`);
       }
 
       const focusBtn = document.getElementById('btn-focus-toggle');
@@ -15673,7 +15738,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       document.getElementById('header-title').textContent = mainTitle;
       const designerTrackObj = FIXED_TRACKS.find(t => t.id === (state.designerFamiliarity || 'medium')) || FIXED_TRACKS[1];
       document.getElementById('header-sub').textContent = showHostDesignerPage
-        ? `${c.ind.short} · Host & Designer (${designerTrackObj.label})`
+        ? `${c.ind.short} · Planner (${designerTrackObj.label})`
         : (state.workshopSource === 'curated'
             ? `${c.ind.short} · Custom Workshop`
             : `${c.ind.short} · ${c.trackObj.label}`);
@@ -16101,8 +16166,8 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
             <span>Export PDF</span>
           </button>
           ${!state.attendeeLocked ? `
-            <button class="btn btn-sm" id="btn-back-to-host" type="button" data-btn-name="Workshop · Edit in Host">
-              <span>← Edit in Host</span>
+            <button class="btn btn-sm" id="btn-back-to-host" type="button" data-btn-name="Workshop · Edit in Planner">
+              <span>← Edit in Planner</span>
             </button>
           ` : ''}
         </div>
@@ -17134,7 +17199,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
                   <span>Standard Tracks</span>
                 </button>
                 <button class="btn btn-primary btn-sm" type="button" id="btn-recap-back-host">
-                  <span>← Edit in Host</span>
+                  <span>← Edit in Planner</span>
                 </button>
               </div>
             ` : (bridge.nextTrack && !state.trackLocked ? `
@@ -17292,7 +17357,7 @@ Use \`/owl\` to audit and polish frontend-to-backend state synchronization and k
       if (!keys.length) {
         if (metaEl) metaEl.innerHTML = '<span><strong>Easy Workbook</strong> uses <code>BRD.md</code> directly inside Antigravity Web.</span>';
         document.getElementById('kit-tabs').innerHTML = '';
-        if (destBarEl) destBarEl.innerHTML = '<div>Select <strong>Medium</strong>, <strong>Hard</strong>, <strong>Pro</strong>, or <strong>All Levels</strong> in Host Studio to browse canonical <code>.agents/</code> Reference Templates.</div>';
+        if (destBarEl) destBarEl.innerHTML = '<div>Select <strong>Medium</strong>, <strong>Hard</strong>, <strong>Pro</strong>, or <strong>All Levels</strong> in Planner to browse canonical <code>.agents/</code> Reference Templates.</div>';
         document.getElementById('kit-file-path').textContent = 'BRD.md';
         document.getElementById('kit-file-content').textContent = 'Open BRD.md in the top header to preview, copy, or download your Easy workbook brief.';
         if (osCmdWrap) osCmdWrap.innerHTML = '';
@@ -19974,7 +20039,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         `1. Diagnose Transition & Environment Fit: Analyze the client's maturity stage ("${i.clientStage.label}"), current AI tool habits (${i.aiToolsPhrase}), target platform (${i.platformPhrase}), cloud (${i.cloudObj.full}), security posture (${i.securityObj.label}), top pain points (${i.painPhrase}), and tech stack (${i.stackPhrase}) to identify the most natural opening bridge and highest-impact native proof moments.`,
         deepStep2,
         '3. Craft Live Facilitation Depth: Write concrete, copy-paste-ready prompts using platform-native verification commands, observable expected outcomes, crisp attendee steps, conversational host talk tracks, tactical pacing cues, and fast /rewind recovery tips.',
-        '4. Self-Verify Before Output: Confirm minimal sense-making prompt structure, 100% selected-skill coverage, strict adherence to cloud/platform/security constraints, realistic timing within the target duration, positive public-safe wording, and strict RFC 8259 JSON validity — then emit ONE clean ```json code block ready to paste directly into Host & Designer.',
+        '4. Self-Verify Before Output: Confirm minimal sense-making prompt structure, 100% selected-skill coverage, strict adherence to cloud/platform/security constraints, realistic timing within the target duration, positive public-safe wording, and strict RFC 8259 JSON validity — then emit ONE clean ```json code block ready to paste directly into Planner.',
         '',
         '=== CLIENT DISCOVERY BRIEF ===',
         `- Client / Team: ${clientDisplay}`,
@@ -20451,10 +20516,15 @@ document.getElementById('q').addEventListener('input',async e=>{
       });
     }
 
-    // Zero-Layout-Shift Navbar Pill Explanation Overlay (#navbar-pill-inspector)
+    // Zero-Layout-Shift Host & Designer Pill Explanation Overlay (#navbar-pill-inspector inside #cw-page-head)
+    const NPI_AUTO_HIDE_MS = 30000;
+    const NPI_TOUCH_HIDE_MS = 4000;
     let _npiHideTimer = null;
-    let _npiTouchDismissTimer = null;
+    let _npiAutoHideTimer = null;
     let _npiActiveEntry = null;
+    let _npiLastPointerType = 'mouse';
+    let _npiLastPtrX = NaN;
+    let _npiLastPtrY = NaN;
 
     function resolvePillInspectorEntry(el) {
       if (!el || !el.getAttribute) return null;
@@ -20638,19 +20708,18 @@ document.getElementById('q').addEventListener('input',async e=>{
       if (!entry || !hostDesignerOpen) return;
       clearTimeout(_npiHideTimer);
       _npiHideTimer = null;
-      clearTimeout(_npiTouchDismissTimer);
-      _npiTouchDismissTimer = null;
+      clearTimeout(_npiAutoHideTimer);
+      _npiAutoHideTimer = null;
       _npiActiveEntry = entry;
-      const hdr = document.getElementById('site-header');
+      const hostBar = document.getElementById('cw-page-head');
       const bar = document.getElementById('navbar-pill-inspector');
-      if (!hdr || !bar) return;
+      if (!hostBar || !bar) return;
       bar.innerHTML = buildNavbarInspectorHtml(entry);
       bar.setAttribute('aria-hidden', 'false');
-      hdr.classList.add('is-pill-inspecting');
-      hdr.classList.toggle('is-pill-touch', Boolean(isTouch));
-      if (isTouch) {
-        _npiTouchDismissTimer = setTimeout(() => hideNavbarPillInspector({ immediate: true }), 4000);
-      }
+      hostBar.classList.add('is-pill-inspecting');
+      hostBar.classList.toggle('is-pill-touch', Boolean(isTouch));
+      const autoHideMs = isTouch ? NPI_TOUCH_HIDE_MS : NPI_AUTO_HIDE_MS;
+      _npiAutoHideTimer = setTimeout(() => hideNavbarPillInspector({ immediate: true }), autoHideMs);
     }
 
     function scheduleHideNavbarPillInspector(delayMs = 120) {
@@ -20663,12 +20732,12 @@ document.getElementById('q').addEventListener('input',async e=>{
     function hideNavbarPillInspector({ immediate = false } = {}) {
       clearTimeout(_npiHideTimer);
       _npiHideTimer = null;
-      clearTimeout(_npiTouchDismissTimer);
-      _npiTouchDismissTimer = null;
+      clearTimeout(_npiAutoHideTimer);
+      _npiAutoHideTimer = null;
       _npiActiveEntry = null;
-      const hdr = document.getElementById('site-header');
+      const hostBar = document.getElementById('cw-page-head');
       const bar = document.getElementById('navbar-pill-inspector');
-      if (hdr) hdr.classList.remove('is-pill-inspecting', 'is-pill-touch');
+      if (hostBar) hostBar.classList.remove('is-pill-inspecting', 'is-pill-touch');
       if (bar) {
         bar.setAttribute('aria-hidden', 'true');
         if (immediate) bar.innerHTML = '';
@@ -20772,7 +20841,7 @@ document.getElementById('q').addEventListener('input',async e=>{
             <div class="cw-action-btns wd-proposal-actions">
               <button class="btn btn-sm" type="button" data-wd-tab="builder">
                 <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">arrow_back</span>
-                <span>Back to Host &amp; Designer</span>
+                <span>Back to Planner</span>
               </button>
               <button class="btn btn-primary btn-sm" type="button" data-wd-print-proposal="1">
                 <span class="material-symbols-outlined" style="font-size:15px" aria-hidden="true">picture_as_pdf</span>
@@ -21344,8 +21413,8 @@ document.getElementById('q').addEventListener('input',async e=>{
                     <button class="dropdown-item" id="btn-copy-student-link" type="button" role="menuitem" data-btn-name="Share · Copy Attendee Link">
                       <span>Copy Attendee Link</span>
                     </button>
-                    <button class="dropdown-item" id="btn-copy-admin-link" type="button" role="menuitem" data-btn-name="Share · Copy Host Link">
-                      <span>Copy Host Link</span>
+                    <button class="dropdown-item" id="btn-copy-admin-link" type="button" role="menuitem" data-btn-name="Share · Copy Planner Link">
+                      <span>Copy Planner Link</span>
                     </button>
                     <div class="tools-sep"></div>
                     <button class="dropdown-item" id="btn-step3-export-runbook-pdf" type="button" role="menuitem" data-btn-name="Share · Export Host Runbook PDF">
@@ -21708,9 +21777,13 @@ document.getElementById('q').addEventListener('input',async e=>{
     function getStickyChromeHeight() {
       const hdr = document.getElementById('site-header');
       const prog = document.querySelector('.sticky-progress-bar');
+      const cwHead = document.getElementById('cw-page-head');
       const h1 = hdr ? hdr.getBoundingClientRect().height : 0;
       const h2 = (prog && getComputedStyle(prog).display !== 'none') ? prog.getBoundingClientRect().height : 0;
-      return 3 + h1 + h2 + 16;
+      const h3 = (hostDesignerOpen && cwHead && getComputedStyle(cwHead).display !== 'none' && getComputedStyle(cwHead).position === 'sticky')
+        ? cwHead.getBoundingClientRect().height
+        : 0;
+      return 3 + h1 + h2 + h3 + 16;
     }
 
     function triggerFocusArrive(el) {
@@ -21882,6 +21955,7 @@ document.getElementById('q').addEventListener('input',async e=>{
           cheatBookOpen = false;
         }
       }
+      persistActiveView(hostDesignerOpen ? 'planner' : (cheatBookOpen ? 'cheatbook' : 'steps'));
       syncUrlWithState();
       syncCustomFormFromState();
       renderAll();
@@ -21894,6 +21968,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       hideNavbarPillInspector({ immediate: true });
       hostDesignerOpen = false;
       cheatBookOpen = false;
+      persistActiveView('steps');
       syncUrlWithState();
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -21916,6 +21991,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       cheatBookOpen = false;
       hostDesignerOpen = true;
       closeAllModals();
+      persistActiveView('planner');
       syncCustomFormFromState();
       syncUrlWithState();
       renderAll();
@@ -21936,6 +22012,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       hostDesignerOpen = false;
       cheatBookOpen = false;
       closeAllModals();
+      persistActiveView('steps');
       persistState();
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -21949,6 +22026,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       hostDesignerOpen = false;
       cheatBookOpen = true;
       closeAllModals();
+      persistActiveView('cheatbook');
       syncUrlWithState();
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -22405,7 +22483,7 @@ document.getElementById('q').addEventListener('input',async e=>{
       }
       url.hash = '';
       if (adminVal === 1) {
-        url.search = `?${buildOpaqueQueryString(true, { lockSingleTrack: false, attendeeLock: false, compact: true })}&view=host`;
+        url.search = `?${buildOpaqueQueryString(true, { lockSingleTrack: false, attendeeLock: false, compact: true })}&view=planner`;
       } else {
         const effExp = state.attendeeLocked
           ? (state.linkExpiresOn || getLocalIsoDate(0))
@@ -23827,14 +23905,14 @@ document.getElementById('q').addEventListener('input',async e=>{
         if (isUnlocked) {
           if (hostOpenPanel) hostOpenPanel.classList.remove('hidden');
           if (hostPassPanel) hostPassPanel.classList.add('hidden');
-          if (hostPopSummary) hostPopSummary.innerHTML = '<strong>Host Mode Active</strong>';
+          if (hostPopSummary) hostPopSummary.innerHTML = '<strong>Planner Active</strong>';
           if (btnConfirmHostView) btnConfirmHostView.classList.toggle('hidden', hostDesignerOpen);
           if (btnHostPopGoWorkshop) btnHostPopGoWorkshop.classList.remove('hidden');
           if (btnHostPopExit) btnHostPopExit.classList.remove('hidden');
         } else {
           if (hostOpenPanel) hostOpenPanel.classList.toggle('hidden', hasPass);
           if (hostPassPanel) hostPassPanel.classList.toggle('hidden', !hasPass);
-          if (hostPopSummary) hostPopSummary.innerHTML = 'Open <strong>Host &amp; Designer</strong> <span class="mono" style="font-size:0.74rem">(Ctrl+Shift+H)</span>';
+          if (hostPopSummary) hostPopSummary.innerHTML = 'Open <strong>Planner</strong> <span class="mono" style="font-size:0.74rem">(Ctrl+Shift+H)</span>';
           if (btnConfirmHostView) btnConfirmHostView.classList.remove('hidden');
           if (btnHostPopGoWorkshop) btnHostPopGoWorkshop.classList.add('hidden');
           if (btnHostPopExit) btnHostPopExit.classList.add('hidden');
@@ -23854,7 +23932,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         const entered = hostPassInput ? hostPassInput.value.trim() : '';
         if (!hasConfiguredHostPasscode(state) || verifyHostPasscode(entered, state)) {
           closeHostPopover();
-          setAdminMode(1, 'Host & Designer open', { openHostDesigner: true });
+          setAdminMode(1, 'Planner open', { openHostDesigner: true });
         } else if (hostPassErr) {
           hostPassErr.classList.remove('hidden');
           if (hostPassInput) hostPassInput.focus();
@@ -24330,9 +24408,8 @@ document.getElementById('q').addEventListener('input',async e=>{
 
       function isCoarseTouchPointer() {
         return Boolean(
-          (window.matchMedia && (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches)) ||
-          (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) ||
-          (window.innerWidth && window.innerWidth <= 860)
+          _npiLastPointerType === 'touch' ||
+          (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches)
         );
       }
 
@@ -24340,10 +24417,24 @@ document.getElementById('q').addEventListener('input',async e=>{
         const touch = isCoarseTouchPointer();
         if (!touch && !_npiActiveEntry) return;
         const freshEl = document.querySelector(`#page-custom [${attrName}="${CSS.escape(String(attrVal || ''))}"]`);
-        if (freshEl) {
-          const entry = resolvePillInspectorEntry(freshEl);
-          if (entry) showNavbarPillInspector(entry, { isTouch: touch });
+        if (!freshEl) {
+          hideNavbarPillInspector({ immediate: true });
+          return;
         }
+        const hitEl = (!touch && Number.isFinite(_npiLastPtrX) && Number.isFinite(_npiLastPtrY) && typeof document.elementFromPoint === 'function')
+          ? document.elementFromPoint(_npiLastPtrX, _npiLastPtrY)
+          : null;
+        const pointerStillOnPill = Boolean(hitEl && hitEl.closest && hitEl.closest(INSPECTABLE_PILL_SELECTOR));
+        const stillHoveredOrFocused = touch ||
+          pointerStillOnPill ||
+          (typeof freshEl.matches === 'function' && freshEl.matches(':hover')) ||
+          document.activeElement === freshEl;
+        if (!stillHoveredOrFocused) {
+          hideNavbarPillInspector({ immediate: true });
+          return;
+        }
+        const entry = resolvePillInspectorEntry(freshEl);
+        if (entry) showNavbarPillInspector(entry, { isTouch: touch });
       }
 
       function toggleDesignerSkill(sid) {
@@ -24367,12 +24458,14 @@ document.getElementById('q').addEventListener('input',async e=>{
       const npiBarEl = document.getElementById('navbar-pill-inspector');
 
       if (npiBarEl) {
-        npiBarEl.addEventListener('mouseenter', () => {
+        npiBarEl.addEventListener('pointerenter', e => {
+          if (e.pointerType === 'touch') return;
           clearTimeout(_npiHideTimer);
           _npiHideTimer = null;
         });
-        npiBarEl.addEventListener('mouseleave', () => {
-          if (!isCoarseTouchPointer()) scheduleHideNavbarPillInspector(120);
+        npiBarEl.addEventListener('pointerleave', e => {
+          if (e.pointerType === 'touch') return;
+          scheduleHideNavbarPillInspector(120);
         });
         npiBarEl.addEventListener('click', e => {
           if (e.target.closest('#btn-npi-close')) {
@@ -24400,9 +24493,14 @@ document.getElementById('q').addEventListener('input',async e=>{
         }
       });
 
-      // Zero-layout-shift Navbar Pill Explanation Takeover on hover & keyboard focus
+      // Zero-layout-shift Host & Designer Header Pill Explanation Takeover on hover & keyboard focus
       customPageEl?.addEventListener('pointerover', e => {
+        _npiLastPointerType = e.pointerType || 'mouse';
         if (e.pointerType === 'touch') return;
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          _npiLastPtrX = e.clientX;
+          _npiLastPtrY = e.clientY;
+        }
         const pill = e.target && e.target.closest ? e.target.closest(INSPECTABLE_PILL_SELECTOR) : null;
         if (!pill) return;
         const entry = resolvePillInspectorEntry(pill);
@@ -24415,6 +24513,11 @@ document.getElementById('q').addEventListener('input',async e=>{
         if (!leftPill) return;
         const rel = e.relatedTarget;
         if (rel && rel.closest && (rel.closest(INSPECTABLE_PILL_SELECTOR) || rel.closest('#navbar-pill-inspector'))) return;
+        scheduleHideNavbarPillInspector(120);
+      });
+
+      customPageEl?.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'touch' || !_npiActiveEntry) return;
         scheduleHideNavbarPillInspector(120);
       });
 
@@ -24431,6 +24534,50 @@ document.getElementById('q').addEventListener('input',async e=>{
         const rel = e.relatedTarget;
         if (rel && rel.closest && (rel.closest(INSPECTABLE_PILL_SELECTOR) || rel.closest('#navbar-pill-inspector'))) return;
         scheduleHideNavbarPillInspector(120);
+      });
+
+      // Bulletproof stuck-hover guards: catches missed pointerout after innerHTML re-renders, clicks outside pills, window blur & Esc
+      document.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        _npiLastPointerType = e.pointerType || 'mouse';
+        if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          _npiLastPtrX = e.clientX;
+          _npiLastPtrY = e.clientY;
+        }
+        if (!_npiActiveEntry) return;
+        const target = e.target;
+        if (target && target.closest && (target.closest(INSPECTABLE_PILL_SELECTOR) || target.closest('#navbar-pill-inspector'))) {
+          return;
+        }
+        if (!_npiHideTimer) scheduleHideNavbarPillInspector(120);
+      }, { passive: true });
+
+      document.addEventListener('pointerdown', e => {
+        _npiLastPointerType = e.pointerType || 'mouse';
+        if (e.pointerType !== 'touch' && typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+          _npiLastPtrX = e.clientX;
+          _npiLastPtrY = e.clientY;
+        }
+        if (!_npiActiveEntry) return;
+        const target = e.target;
+        if (target && target.closest && (target.closest(INSPECTABLE_PILL_SELECTOR) || target.closest('#navbar-pill-inspector'))) {
+          return;
+        }
+        hideNavbarPillInspector({ immediate: true });
+      }, { passive: true });
+
+      document.documentElement.addEventListener('mouseleave', () => {
+        if (_npiActiveEntry) scheduleHideNavbarPillInspector(120);
+      });
+
+      window.addEventListener('blur', () => {
+        if (_npiActiveEntry) hideNavbarPillInspector({ immediate: true });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && _npiActiveEntry) {
+          hideNavbarPillInspector({ immediate: true });
+        }
       });
 
       customPageEl?.addEventListener('keydown', e => {
@@ -24516,7 +24663,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         if (copyAdminBtn) {
           closeShareExportMenu();
           copyText(buildShareUrl(1), copyAdminBtn);
-          showToast('Host Link copied');
+          showToast('Planner Link copied');
           return;
         }
 
@@ -25157,7 +25304,7 @@ document.getElementById('q').addEventListener('input',async e=>{
         syncCustomFormFromState();
         persistState();
         renderAll();
-        showToast('Host & Designer reset to defaults');
+        showToast('Planner reset to defaults');
       });
 
       // Share & Projector QR Studio (#modal-qr) + Legal Modal (#modal-legal) Controls

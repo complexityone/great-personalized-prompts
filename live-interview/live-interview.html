@@ -3146,7 +3146,7 @@
     }
   </style>
 </head>
-<body class="is-auth-gated view-live">
+<body class="is-auth-gated view-planner">
   <div class="top-accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
   <!-- Zero-Flash Landing Access Gate -->
@@ -3206,7 +3206,7 @@
       </div>
 
       <nav class="nav-mode-switch" aria-label="Interview Studio Views">
-        <button class="nav-mode-btn is-active" id="btn-nav-live" type="button">
+        <button class="nav-mode-btn" id="btn-nav-live" type="button">
           <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M8 13h2l1.5-3 2 6 1.5-3h1"/></svg>
           <span>Live Interview</span>
         </button>
@@ -3214,7 +3214,7 @@
           <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 11h5M16 15h5M16 7h3"/></svg>
           <span>Candidate Overview</span>
         </button>
-        <button class="nav-mode-btn" id="btn-nav-planner" type="button" aria-expanded="false" aria-controls="planner-switch-pop">
+        <button class="nav-mode-btn is-active" id="btn-nav-planner" type="button" aria-expanded="false" aria-controls="planner-switch-pop">
           <svg class="inline-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2.2" fill="currentColor"/></svg>
           <span>Interview Planner</span>
         </button>
@@ -5417,7 +5417,7 @@
     const savedUiPrefs = safeJsonParse(safeStorageGet(STORAGE_KEY_UI_PREFS, '{}') || '{}', {});
     const isNarrowBoot = (window.innerWidth || 1280) < 640;
     const uiState = {
-      activeView: 'live', // 'live' | 'overview' | 'planner'
+      activeView: 'planner', // 'live' | 'overview' | 'planner'
       focusMode: Boolean(savedUiPrefs.focusMode),
       contentScale: Math.max(0.85, Math.min(1.25, Number(savedUiPrefs.contentScale) || 1)),
       contextDrawerOpen: false,
@@ -5504,13 +5504,31 @@
       }
     }
 
-    function persistPlanState() {
-      const toStore = { ...planState };
-      delete toStore.planLocked;
-      delete toStore.linkExpiresOn;
-      delete toStore.linkValidFrom;
-      safeStorageSet(STORAGE_KEY_PLAN, JSON.stringify(toStore));
+    function syncViewParamInUrl(view) {
+      if (!view) return;
+      try {
+        const url = new URL(window.location.href);
+        let changed = false;
+        if (url.searchParams.has('view')) {
+          url.searchParams.set('view', view);
+          changed = true;
+        }
+        const rawHash = (url.hash || '').replace(/^#/, '');
+        if (rawHash && rawHash.includes('view=')) {
+          const hp = new URLSearchParams(rawHash);
+          if (hp.has('view')) {
+            hp.set('view', view);
+            url.hash = `#${hp.toString()}`;
+            changed = true;
+          }
+        }
+        if (changed) window.history.replaceState(null, '', url.toString());
+      } catch { /* ignore */ }
+    }
+
+    function persistUiPrefs() {
       safeStorageSet(STORAGE_KEY_UI_PREFS, JSON.stringify({
+        activeView: uiState.activeView,
         theme: planState.theme,
         focusMode: uiState.focusMode,
         contentScale: uiState.contentScale,
@@ -5522,6 +5540,15 @@
         cornerTimerSide: uiState.cornerTimerSide,
         clipboardMode: uiState.clipboardMode
       }));
+    }
+
+    function persistPlanState() {
+      const toStore = { ...planState };
+      delete toStore.planLocked;
+      delete toStore.linkExpiresOn;
+      delete toStore.linkValidFrom;
+      safeStorageSet(STORAGE_KEY_PLAN, JSON.stringify(toStore));
+      persistUiPrefs();
     }
 
     let _sessionSaveTimer = null;
@@ -5625,11 +5652,23 @@
 
     evaluateAccessGate();
     const _bootView = (_bootParams.get('view') || '').toLowerCase();
-    if (_bootView === 'overview') uiState.activeView = 'overview';
-    else if (_bootView === 'planner' && !planState.planLocked && (!hasConfiguredPlannerPasscode() || planState.plannerUnlocked)) {
-      uiState.activeView = 'planner';
-    } else {
+    const _canAccessPlanner = !planState.planLocked && (!hasConfiguredPlannerPasscode() || planState.plannerUnlocked);
+    const _savedActiveView = ['live', 'overview', 'planner'].includes(savedUiPrefs.activeView) ? savedUiPrefs.activeView : '';
+    if (_bootView === 'live') {
       uiState.activeView = 'live';
+    } else if (_bootView === 'overview') {
+      uiState.activeView = 'overview';
+    } else if (_bootView === 'planner') {
+      uiState.activeView = _canAccessPlanner ? 'planner' : 'live';
+    } else if (_savedActiveView === 'live') {
+      uiState.activeView = 'live';
+    } else if (_savedActiveView === 'overview') {
+      uiState.activeView = 'overview';
+    } else if (_savedActiveView === 'planner') {
+      uiState.activeView = _canAccessPlanner ? 'planner' : 'live';
+    } else {
+      // First-time landing (no URL view & no saved tab): open Interview Planner by default when permitted
+      uiState.activeView = _canAccessPlanner ? 'planner' : 'live';
     }
 
     // ─── 6. BLUEPRINT BUILDER, CATEGORIES, SPEAK-THEN-PAUSE BEATS & RESILIENT JSON v2.1 PARSER ───
@@ -9633,6 +9672,8 @@
         }
       }
       uiState.activeView = nextView;
+      persistUiPrefs();
+      syncViewParamInUrl(nextView);
       renderAll();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -9733,9 +9774,10 @@
         const entered = document.getElementById('input-planner-passcode')?.value || '';
         if (verifyPlannerPasscode(entered)) {
           planState.plannerUnlocked = true;
-          persistPlanState();
           closeAllPopovers();
           uiState.activeView = 'planner';
+          persistPlanState();
+          syncViewParamInUrl('planner');
           renderAll();
           showToast('Interview Planner unlocked');
         } else {
@@ -9845,6 +9887,8 @@
         startNewInterview({ keepJd });
         closeModalById('modal-new-interview');
         uiState.activeView = 'planner';
+        persistUiPrefs();
+        syncViewParamInUrl('planner');
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         showToast(keepJd ? 'New Interview ready — JD preserved, Discovery Notes & Candidate cleared' : 'New Interview ready — all context & Discovery Notes cleared');
@@ -9945,6 +9989,8 @@
         uiState.importError = '';
         uiState.importNotice = `Loaded "${curatedBlueprint.title}" (${curatedBlueprint.questions.length} questions across ${catCount} categories${addedClaims ? ` · +${addedClaims} probe items` : ''}).`;
         uiState.activeView = 'live';
+        persistUiPrefs();
+        syncViewParamInUrl('live');
         showToast(`Loaded ${curatedBlueprint.questions.length} fresh questions — previous live notes cleared`);
       };
 
@@ -10762,26 +10808,32 @@
         const jumpBtn = e.target.closest('[data-jump-stage], [data-jump-live-stage]');
         if (jumpBtn) {
           const sk = jumpBtn.getAttribute('data-jump-stage') || jumpBtn.getAttribute('data-jump-live-stage');
-          if (uiState.activeView !== 'live') uiState.activeView = 'live';
           if (sk === 'decision') {
             switchView('overview');
-          } else if (sk === 'warmup' || sk === 'qa' || sk === 'wrapup') {
-            selectCategoryPill(`stage:${sk}`);
-            document.getElementById(`stage-${sk}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           } else {
-            const bp = getActiveBlueprint();
-            const coreStages = getStageListForBlueprint(bp).filter(s => s.kind === 'core');
-            const targetIdx = coreStages.findIndex(s => s.key === sk);
-            if (targetIdx >= 0) {
-              uiState.activeCategoryId = 'all';
-              uiState.deckCursorByCategory['all'] = targetIdx;
+            if (uiState.activeView !== 'live') {
+              uiState.activeView = 'live';
+              persistUiPrefs();
+              syncViewParamInUrl('live');
             }
-            const sData = getStageSession(sk);
-            sData.folded = false;
-            flushActiveStageElapsed();
-            sessionState.timer.activeStageKey = sk;
-            renderAll();
-            document.getElementById(`stage-${sk}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (sk === 'warmup' || sk === 'qa' || sk === 'wrapup') {
+              selectCategoryPill(`stage:${sk}`);
+              document.getElementById(`stage-${sk}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              const bp = getActiveBlueprint();
+              const coreStages = getStageListForBlueprint(bp).filter(s => s.kind === 'core');
+              const targetIdx = coreStages.findIndex(s => s.key === sk);
+              if (targetIdx >= 0) {
+                uiState.activeCategoryId = 'all';
+                uiState.deckCursorByCategory['all'] = targetIdx;
+              }
+              const sData = getStageSession(sk);
+              sData.folded = false;
+              flushActiveStageElapsed();
+              sessionState.timer.activeStageKey = sk;
+              renderAll();
+              document.getElementById(`stage-${sk}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
           return;
         }

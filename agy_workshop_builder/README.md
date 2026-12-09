@@ -4,7 +4,7 @@
 
 *"If you want to use AGY Workshop Builder as a product."*
 
-A standalone, zero-dependency, single-file HTML **Gemini & Google Antigravity (AGY)** workshop studio paired with reusable `.agents/` workspace starter templates (`templates/`). Built across **three clean views** — **Workshop**, **Cheat Book**, and **Host & Designer**.
+A standalone, zero-dependency, single-file HTML **Gemini & Google Antigravity (AGY)** workshop studio paired with reusable `.agents/` workspace starter templates (`templates/`). Built across **three clean views** — **Planner** (default landing), **Workshop**, and **Cheat Book**.
 
 ## Contents
 
@@ -22,8 +22,8 @@ A standalone, zero-dependency, single-file HTML **Gemini & Google Antigravity (A
 2. **Cheat Book (`?view=cheatbook`):**
    - **32 concise teaching cards** across **8 topics** (`Start`, `UI`, `Debug`, `Parallel`, `Prompts`, `Rules`, `Automate`, `Safety & Rescue`).
    - Multi-keyword search supporting space/comma `AND` and `|` / `OR` with live `<mark>` highlighting, clickable `/command` pills, bookmarks (`★`), starter snippets, deep links (`?view=cheatbook&q=dark+select`), and an **All 34 Commands** quick table.
-3. **Host & Designer (`?view=host` / `Ctrl+Shift+H` / `Cmd+Shift+H`):**
-   - **Step 1 — Context, Platform & 42 Skills:** Starter presets (`45m Exec` · `2h Hands-On` · `6h Full-Day` · `Multi-Day`), target platforms, pain points, collapsible environment constraints drawer (Cloud, Security, OS, Repo, CI/CD, Host Passcode), navbar pill explanation overlay, and **42 platform-aware skills** with inline `Auto-match` and `Clear`.
+3. **Planner (`?view=planner` / `Ctrl+Shift+H` / `Cmd+Shift+H`):**
+   - **Step 1 — Context, Platform & 42 Skills:** Starter presets (`45m Exec` · `2h Hands-On` · `6h Full-Day` · `Multi-Day`), target platforms, pain points, collapsible environment constraints drawer (Cloud, Security, OS, Repo, CI/CD, Planner Passcode), sticky Planner pill explanation overlay, and **42 platform-aware skills** with inline `Auto-match` and `Clear`.
    - **Step 2 — Curate with Gemini / AGY:** Copy a Deep Analysis or Quick curation prompt to run in **Gemini** or **AGY**, then paste/upload the single-sequence JSON reply (`schemaVersion: "2.0"`).
    - **Step 3 — Launch, Export & Share:** Toggle **Execution Prompts | Host Talk Track**, open **Live Prompter**, export exact **webpage-format PDF** (Workshop Guide or Host Runbook; HTML downloads disabled), or generate **per-day expiring Attendee QR codes** (built-in offline ISO/IEC 18004 QR generator with **Projector Mode**, PNG, and SVG export).
 
@@ -41,10 +41,10 @@ A standalone, zero-dependency, single-file HTML **Gemini & Google Antigravity (A
 
 | Parameter | Example | Effect |
 | :--- | :--- | :--- |
-| `w` | `<opaque_token>` | Opaque encoded Host & Designer setup (overrides `localStorage`; supports `#w=`) |
-| `m` | `<opaque_host_token>` | Unlocks Host Mode directly (Host Links only) |
-| `view` | `host`, `workshop`, `cheatbook` | Routes directly to Host & Designer, Workshop, or Cheat Book |
-| `locked` | `1` | Enables strict Attendee Locked Mode (hides Host tab & edit links) |
+| `w` | `<opaque_token>` | Opaque encoded Planner setup (overrides `localStorage`; supports `#w=`) |
+| `m` | `<opaque_host_token>` | Unlocks Planner directly (Planner Links only) |
+| `view` | `planner`, `workshop`, `cheatbook` | Routes directly to Planner, Workshop, or Cheat Book (legacy `host` also supported) |
+| `locked` | `1` | Enables strict Attendee Locked Mode (hides Planner tab & edit links) |
 | `q` | `dark+select` | Pre-fills the Cheat Book multi-keyword search bar |
 | `os` | `windows`, `mac`, `linux` | Selects OS shown across commands and paths |
 | `activeTab` | `easy`, `medium`, `hard`, `pro`, `all` | Selects active standard track |
